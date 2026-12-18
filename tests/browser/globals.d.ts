@@ -10,10 +10,12 @@ type StyleExpectations = OneStyleExpectation[] | OneStyleExpectation;
 
 declare global {
     const loadTestPage: (paths: PathsObject & {cors?: PathsObject}, gotoOptions?: WaitForOptions) => Promise<void>;
+    const inspectExtensionPage: <T>(pathname: string, inspect: () => T) => Promise<{result: T; pageErrors: string[]}>;
     const corsURL: string;
     const popupUtils: {
         click: (selector: string) => Promise<void>;
         exists: (selector: string) => Promise<void>;
+        select: (selector: string, value: string) => Promise<void>;
         saveFile: (name: string, content: string) => Promise<void>;
     };
     const devtoolsUtils: {

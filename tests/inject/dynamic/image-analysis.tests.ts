@@ -377,3 +377,36 @@ describe('IMAGE ANALYSIS', () => {
         });
     });
 });
+
+describe('NOCTIS BACKGROUND IMAGE MODES', () => {
+    function renderLargeLightBackground(): void {
+        container.innerHTML = multiline(
+            '<style>',
+            getSVGImageCSS(images.largeLightImage, 320, 320, 'h1'),
+            '</style>',
+            '<h1>Light background</h1>',
+        );
+    }
+
+    it('should keep the original image in "preserve" mode', async () => {
+        renderLargeLightBackground();
+        createOrUpdateDynamicTheme({...theme, backgroundImages: 'preserve'}, null, false);
+        await timeout(500);
+        // O motor pode trocar data: por blob: equivalente; o que importa é a
+        // imagem continuar presente e clara (não escondida, invertida ou escurecida).
+        const bgImageValue = getComputedStyle(container.querySelector('h1')!).backgroundImage;
+        expect(bgImageValue).not.toBe('none');
+        const info = await getBgImageInfo(bgImageValue);
+        expect(info.lightness).toBeGreaterThan(0.5);
+    });
+
+    it('should dim a large light image instead of hiding it in "dim" mode', async () => {
+        renderLargeLightBackground();
+        createOrUpdateDynamicTheme({...theme, backgroundImages: 'dim'}, null, false);
+        await waitForEvent('__darkreader__test__asyncQueueComplete');
+        await timeout(500);
+        const heading = container.querySelector('h1')!;
+        expect(getComputedStyle(heading).backgroundImage).not.toBe('none');
+        expect(getComputedStyle(heading).filter).not.toBe('none');
+    });
+});

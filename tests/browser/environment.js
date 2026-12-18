@@ -257,6 +257,22 @@ export default class CustomJestEnvironment extends TestEnvironment {
     }
 
     assignTestGlobals(global, testServer, corsServer, page) {
+        // Noctis: abre uma página da extensão (ex.: Configurações) numa aba nova,
+        // registra erros de execução e devolve o resultado de uma inspeção.
+        global.inspectExtensionPage = async (pathname, inspect) => {
+            const workerTarget = await this.browser.waitForTarget((target) => target.type() === 'service_worker');
+            // new URL().origin é "null" para chrome-extension:// no Node.
+            const extensionOrigin = workerTarget.url().match(/^chrome-extension:\/\/[a-p]{32}/)[0];
+            const extensionPage = await this.browser.newPage();
+            const pageErrors = [];
+            extensionPage.on('pageerror', (error) => pageErrors.push(error.message));
+            await extensionPage.goto(`${extensionOrigin}${pathname}`);
+            await new Promise((resolve) => setTimeout(resolve, 1000));
+            const result = await extensionPage.evaluate(inspect);
+            await extensionPage.close();
+            return {result, pageErrors};
+        };
+
         global.getColorScheme = async () => {
             if (global.product === 'firefox') {
                 return await global.backgroundUtils.getColorScheme();
@@ -403,6 +419,7 @@ export default class CustomJestEnvironment extends TestEnvironment {
                 saveFile: async (name, content) => sendToPopup('popup-saveFile', {name, content}),
                 click: async (selector) => await sendToPopup('popup-click', selector),
                 exists: async (selector) => await sendToPopup('popup-exists', selector),
+                select: async (selector, value) => await sendToPopup('popup-select', {selector, value}),
             };
 
             this.global.devtoolsUtils = {

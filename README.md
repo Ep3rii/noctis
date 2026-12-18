@@ -4,7 +4,7 @@ Extensão do Chrome que aplica modo escuro a todos os sites. É uma releitura in
 
 - **Nome no Chrome:** Noctis
 - **ID fixo:** `knhbfkhkepphmoplahjlhlallggiipeb`
-- **Versão:** 1.2.0
+- **Versão:** 1.3.0
 - **Ícone:** lua crescente sobre um disco azul-noite
 
 ## Painel e configurações
@@ -12,10 +12,13 @@ Extensão do Chrome que aplica modo escuro a todos os sites. É uma releitura in
 O painel do botão da extensão segue a ordem "site primeiro":
 
 - **Modo geral:** Ligado, Automático ou Desligado. "Automático" segue o modo escuro do sistema, ou a agenda configurada em Configurações → Automação.
-- **A lua** é o interruptor do site atual: cheia quando a página está escura, minguante quando não está. Ao clicar, ela muda na hora e mostra "Aplicando…" até a página acompanhar; cliques repetidos nesse intervalo são ignorados.
-- **Estados explicados:** site já escuro por conta própria ("toque na lua para escurecer mesmo assim"), aba aberta antes de recarregar a extensão (a lua recarrega a aba) e site desligado (os ajustes ficam esmaecidos e uma linha explica por quê).
+- **A lua** só indica o estado do site atual: cheia quando a página está escura, minguante quando não está.
+- **"Escurecer este site"** é o interruptor do site. Ele muda na hora e a lua mostra "Aplicando…" até a página acompanhar; fica desabilitado quando o Noctis está desligado e vira "Recarregar página" numa aba aberta antes de recarregar a extensão.
+- **Estados explicados:** site já escuro por conta própria, aba sem o script e site desligado (os ajustes ficam esmaecidos e uma linha explica por quê).
 - **Ajustes:** modo Escuro/Claro, modo de geração do site, brilho, contraste, sépia, tons de cinza e "Ajustes só para este site".
-- **Modo de geração:** Automático (usa o padrão das Configurações), Equilibrado (dinâmico), Rápido (filtro), Cores fiéis (filtro+) e Leve (estático). A escolha vale só para o site atual (`siteEngines`).
+- **Geração:** "Padrão: <modo em uso>" (segue o modo padrão das Configurações), Equilibrado (dinâmico), Rápido (filtro), Cores fiéis (filtro+) e Leve (estático). A escolha vale só para o site atual (`siteEngines`).
+
+**Desempenho:** um ajuste recalcula o tema na hora só nas abas visíveis; as abas em segundo plano recebem o tema quando são ativadas ([theme-update-scheduling.ts](src/background/theme-update-scheduling.ts)).
 
 As **Configurações** são uma página única em português, com índice lateral: Geral, Aparência, Sites, Automação, Atalhos, Avançado e Sobre.
 
@@ -116,3 +119,4 @@ A cada melhoria, atualize `extensionVersion` e `versionName` em `src/noctis/noct
 | 1.0.1 | Arquivos exportados com nome Noctis, segunda barreira para fetch de outras origens, CI, limpeza de código órfão |
 | 1.1.0 | Painel novo "site primeiro" com a lua como interruptor, aba Appearance nas Opções, paleta Noctis em toda a interface, sincronização desligada por padrão, remoção do modo Plus e dos alvos não MV3, barreira de fetch testada de ponta a ponta |
 | 1.2.0 | Lua com resposta imediata, estados explicados no painel, modo de geração por site com nomes simples, imagens de fundo e fotos configuráveis, Configurações em página única em português |
+| 1.3.0 | Lua só como indicador e interruptor "Escurecer este site", "Padrão" no lugar de "Automático" no modo de geração, ajustes recalculam só as abas visíveis, testes da página de Configurações, do modo por site e dos modos de imagem |

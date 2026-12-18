@@ -35,6 +35,14 @@ function handlePopupTestRequest({type, id, data}: PopupTestRequest, respond: Pop
         whenElementExists(data, () => respond({id, data: true}));
         return;
     }
+    if (type === 'popup-select') {
+        whenElementExists(data.selector, (element) => {
+            (element as HTMLSelectElement).value = data.value;
+            element.dispatchEvent(new Event('change', {bubbles: true}));
+            respond({id});
+        });
+        return;
+    }
     if (type === 'popup-saveFile') {
         saveFile(data.name, data.content);
         respond({id});
