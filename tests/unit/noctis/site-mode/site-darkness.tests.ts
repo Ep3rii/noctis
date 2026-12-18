@@ -13,6 +13,7 @@ function buildInput(overrides: Partial<SiteDarknessInput> = {}): SiteDarknessInp
         enableForPDF: true,
         enableForProtectedPages: false,
         isAllowedFileSchemeAccess: true,
+        isLightTheme: false,
         ...overrides,
     };
 }
@@ -31,6 +32,11 @@ describe('isSiteDarkNow', () => {
     test('a site that is already dark is respected when it only follows the default', () => {
         expect(isSiteDarkNow(buildInput({isDarkThemeDetected: true}))).toBe(false);
         expect(isSiteDarkNow(buildInput({isInDarkList: true}))).toBe(false);
+    });
+
+    test('no modo Claro, um site que já é escuro também é tratado, para ficar claro', () => {
+        expect(isSiteDarkNow(buildInput({isLightTheme: true, isDarkThemeDetected: true}))).toBe(true);
+        expect(isSiteDarkNow(buildInput({isLightTheme: true, isInDarkList: true}))).toBe(true);
     });
 
     test('choosing "on" for the site darkens it anyway', () => {

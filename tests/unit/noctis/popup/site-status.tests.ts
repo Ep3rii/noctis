@@ -7,6 +7,7 @@ const DARK_SITE: SiteState = {hostLabel: 'example.com', isPDF: false, isSiteDark
 describe('site status presentation', () => {
     test('every status has its own message', () => {
         expect(getSiteStatusMessageKey('dark')).toBe('site_status_dark');
+        expect(getSiteStatusMessageKey('light')).toBe('site_status_light');
         expect(getSiteStatusMessageKey('not-dark')).toBe('site_status_not_dark');
         expect(getSiteStatusMessageKey('site-off')).toBe('site_status_site_off');
         expect(getSiteStatusMessageKey('auto-light')).toBe('site_status_auto_light');

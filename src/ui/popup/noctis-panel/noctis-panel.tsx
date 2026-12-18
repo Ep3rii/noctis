@@ -22,8 +22,8 @@ function NoctisPanel(props: ViewProps): Malevic.Child {
             </body>
         );
     }
-    const siteState = buildSiteState(data);
     const {theme} = getCurrentThemePreset(props);
+    const siteState = buildSiteState(data, theme.mode);
     return (
         <body class={{'noctis-panel': true, 'noctis-panel--off': siteState.siteMode.mode === 'off'}}>
             <header class="panel-header">

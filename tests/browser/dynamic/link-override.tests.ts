@@ -26,10 +26,10 @@ describe('Link override', () => {
         });
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'background-color', 'rgb(96, 104, 108)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'background-color', 'rgb(102, 102, 102)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
+            ['h1', 'color', 'rgb(230, 230, 230)'],
             ['h1 strong', 'color', 'rgb(255, 26, 26)'],
         ]);
     });
@@ -56,10 +56,10 @@ describe('Link override', () => {
         });
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'background-color', 'rgb(96, 104, 108)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'background-color', 'rgb(102, 102, 102)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
+            ['h1', 'color', 'rgb(230, 230, 230)'],
             ['h1 strong', 'color', 'rgb(255, 26, 26)'],
         ]);
     });
@@ -100,21 +100,21 @@ describe('Link override', () => {
         });
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(232, 230, 227)'],
-            ['h1 strong', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
+            ['h1', 'color', 'rgb(230, 230, 230)'],
+            ['h1 strong', 'color', 'rgb(230, 230, 230)'],
         ]);
 
         styleResolvers.forEach((resolve) => resolve());
         didStyleResolve = true;
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'background-color', 'rgb(96, 104, 108)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'background-color', 'rgb(102, 102, 102)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
+            ['h1', 'color', 'rgb(230, 230, 230)'],
             ['h1 strong', 'color', 'rgb(255, 26, 26)'],
         ]);
     });

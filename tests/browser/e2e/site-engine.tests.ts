@@ -22,7 +22,7 @@ async function getRootFilter(): Promise<string> {
 describe('Site generation mode', () => {
     it('should switch this site to the fast filter and back to the default', async () => {
         await loadEnginePage();
-        await expectPageStyles(expect, [['body', 'background-color', 'rgb(24, 26, 27)']]);
+        await expectPageStyles(expect, [['body', 'background-color', 'rgb(18, 18, 18)']]);
         expect(await getRootFilter()).toBe('none');
 
         await syncPopupWithActiveTab();
@@ -34,6 +34,6 @@ describe('Site generation mode', () => {
         await popupUtils.select('#engine-choice', 'auto');
         await timeout(800);
         expect(await getRootFilter()).toBe('none');
-        await expectPageStyles(expect, [['body', 'background-color', 'rgb(24, 26, 27)']]);
+        await expectPageStyles(expect, [['body', 'background-color', 'rgb(18, 18, 18)']]);
     });
 });

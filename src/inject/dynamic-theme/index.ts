@@ -820,7 +820,9 @@ export function createOrUpdateDynamicThemeInternal(themeConfig: Theme, dynamicTh
         'sepia',
     ];
 
-    if (prevTheme && prevFixes) {
+    // Sem correções para o site (fixes nulo) a paleta também precisa ser
+    // refeita: senão as cores do modo anterior continuam valendo.
+    if (prevTheme) {
         const themeKeys = new Set<keyof Theme>([
             ...(Object.keys(theme) as Array<keyof Theme>),
             ...(Object.keys(prevTheme) as Array<keyof Theme>),

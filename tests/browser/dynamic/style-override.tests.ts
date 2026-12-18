@@ -22,10 +22,10 @@ describe('Style override', () => {
         });
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
-            ['body', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
+            ['body', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
         ]);
     });
@@ -49,10 +49,10 @@ describe('Style override', () => {
         });
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'background-color', 'rgb(96, 104, 108)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'background-color', 'rgb(102, 102, 102)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
+            ['h1', 'color', 'rgb(230, 230, 230)'],
             ['h1 strong', 'color', 'rgb(255, 26, 26)'],
         ]);
     });
@@ -80,7 +80,7 @@ describe('Style override', () => {
         });
 
         await expectStyles([
-            ['h1', 'color', 'rgb(152, 143, 129)'],
+            ['h1', 'color', 'rgb(141, 141, 141)'],
             ['h1 strong', 'color', 'rgb(255, 26, 26)'],
         ]);
 
@@ -128,7 +128,7 @@ describe('Style override', () => {
         }, product)).resolves.toBe(true);
 
         await expectStyles([
-            ['h1', 'color', 'rgb(152, 143, 129)'],
+            ['h1', 'color', 'rgb(141, 141, 141)'],
             ['strong', 'color', 'rgb(255, 26, 26)'],
         ]);
     });
@@ -167,8 +167,8 @@ describe('Style override', () => {
         }, product)).resolves.toBe(false);
 
         await expectStyles([
-            ['h1', 'color', 'rgb(232, 230, 227)'],
-            ['strong', 'color', 'rgb(232, 230, 227)'],
+            ['h1', 'color', 'rgb(230, 230, 230)'],
+            ['strong', 'color', 'rgb(230, 230, 230)'],
         ]);
     });
 
@@ -204,7 +204,7 @@ describe('Style override', () => {
         });
 
         await expectStyles([
-            ['body', 'background-color', 'rgb(89, 0, 16)'],
+            ['body', 'background-color', 'rgb(78, 0, 14)'],
         ]);
 
         if (product === 'edge') {
@@ -214,7 +214,7 @@ describe('Style override', () => {
         await expect(pageUtils.evaluateScript(async () => {
             const style = document.querySelector('.testcase-style')!;
             return (style.nextSibling as HTMLStyleElement).sheet!.cssRules[0].cssText;
-        })).resolves.toBe('body { background-color: var(--darkreader-background-ffc0cb, #590010); }');
+        })).resolves.toBe('body { background-color: var(--darkreader-background-ffc0cb, #4e000e); }');
     });
 
     it('should react to a new style', async () => {
@@ -240,7 +240,7 @@ describe('Style override', () => {
         });
 
         await expectStyles([
-            ['h1', 'color', 'rgb(255, 160, 177)'],
+            ['h1', 'color', 'rgb(255, 161, 177)'],
         ]);
 
         if (product === 'edge') {
@@ -290,7 +290,7 @@ describe('Style override', () => {
         });
 
         await expectStyles([
-            [['custom-element', 'p'], 'color', 'rgb(255, 160, 177)'],
+            [['custom-element', 'p'], 'color', 'rgb(255, 161, 177)'],
         ]);
     });
 
@@ -354,7 +354,7 @@ describe('Style override', () => {
         });
 
         await expectStyles([
-            ['.target', 'background-color', 'rgb(24, 26, 27)'],
+            ['.target', 'background-color', 'rgb(18, 18, 18)'],
         ]);
     });
 });

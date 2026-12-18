@@ -5,6 +5,8 @@ import type {RGBA, HSLA} from '../../utils/color';
 import {parseToHSLWithCache, rgbToHSL, hslToRGB, rgbToString, rgbToHexString} from '../../utils/color';
 import {scale} from '../../utils/math';
 
+import {modifyLightBgHSL, modifyLightBorderHSL, modifyLightFgHSL, scaleGrayFromBlack, scaleGrayFromWhite} from './scheme-hsl';
+
 
 type HSLModifyFunction = ((hsl: HSLA) => HSLA) | ((hsl: HSLA, pole: HSLA) => HSLA) | ((hsl: HSLA, pole: HSLA, anotherPole: HSLA) => HSLA);
 
@@ -104,39 +106,6 @@ function modifyAndRegisterColor(
     return registerColor(type, rgb, value);
 }
 
-function modifyLightSchemeColor(rgb: RGBA, theme: Theme): string {
-    const poleBg = getBgPole(theme);
-    const poleFg = getFgPole(theme);
-    return modifyColorWithCache(rgb, theme, modifyLightModeHSL, poleFg, poleBg);
-}
-
-function modifyLightModeHSL({h, s, l, a}: HSLA, poleFg: HSLA, poleBg: HSLA): HSLA {
-    const isDark = l < 0.5;
-    let isNeutral: boolean;
-    if (isDark) {
-        isNeutral = l < 0.2 || s < 0.12;
-    } else {
-        const isBlue = h > 200 && h < 280;
-        isNeutral = s < 0.24 || (l > 0.8 && isBlue);
-    }
-
-    let hx = h;
-    let sx = s;
-    if (isNeutral) {
-        if (isDark) {
-            hx = poleFg.h;
-            sx = poleFg.s;
-        } else {
-            hx = poleBg.h;
-            sx = poleBg.s;
-        }
-    }
-
-    const lx = scale(l, 0, 1, poleFg.l, poleBg.l);
-
-    return {h: hx, s: sx, l: lx, a};
-}
-
 const MAX_BG_LIGHTNESS = 0.4;
 
 function modifyBgHSL({h, s, l, a}: HSLA, pole: HSLA): HSLA {
@@ -144,22 +113,18 @@ function modifyBgHSL({h, s, l, a}: HSLA, pole: HSLA): HSLA {
     const isBlue = h > 200 && h < 280;
     const isNeutral = s < 0.12 || (l > 0.8 && isBlue);
     if (isDark) {
-        const lx = scale(l, 0, 0.5, 0, MAX_BG_LIGHTNESS);
         if (isNeutral) {
-            const hx = pole.h;
-            const sx = pole.s;
-            return {h: hx, s: sx, l: lx, a};
+            // Preto e quase preto vão para o fundo calibrado (#121212), como o branco.
+            return {h: pole.h, s: pole.s, l: scaleGrayFromBlack(l, pole.l, MAX_BG_LIGHTNESS), a};
         }
-        return {h, s, l: lx, a};
+        return {h, s, l: scale(l, 0, 0.5, 0, MAX_BG_LIGHTNESS), a};
+    }
+
+    if (isNeutral) {
+        return {h: pole.h, s: pole.s, l: scale(l, 0.5, 1, MAX_BG_LIGHTNESS, pole.l), a};
     }
 
     let lx = scale(l, 0.5, 1, MAX_BG_LIGHTNESS, pole.l);
-
-    if (isNeutral) {
-        const hx = pole.h;
-        const sx = pole.s;
-        return {h: hx, s: sx, l: lx, a};
-    }
 
     let hx = h;
     const isYellow = h > 60 && h < 180;
@@ -182,11 +147,8 @@ function modifyBgHSL({h, s, l, a}: HSLA, pole: HSLA): HSLA {
 }
 
 function _modifyBackgroundColor(rgb: RGBA, theme: Theme) {
-    if (theme.mode === 0) {
-        return modifyLightSchemeColor(rgb, theme);
-    }
     const pole = getBgPole(theme);
-    return modifyColorWithCache(rgb, theme, modifyBgHSL, pole);
+    return modifyColorWithCache(rgb, theme, theme.mode === 0 ? modifyLightBgHSL : modifyBgHSL, pole);
 }
 
 export function modifyBackgroundColor(rgb: RGBA, theme: Theme, shouldRegisterColorVariable = true): string {
@@ -207,12 +169,10 @@ function modifyFgHSL({h, s, l, a}: HSLA, pole: HSLA): HSLA {
     const isNeutral = l < 0.2 || s < 0.24;
     const isBlue = !isNeutral && h > 205 && h < 245;
     if (isLight) {
-        const lx = scale(l, 0.5, 1, MIN_FG_LIGHTNESS, pole.l);
         if (isNeutral) {
-            const hx = pole.h;
-            const sx = pole.s;
-            return {h: hx, s: sx, l: lx, a};
+            return {h: pole.h, s: pole.s, l: scaleGrayFromWhite(l, MIN_FG_LIGHTNESS, pole.l), a};
         }
+        const lx = scale(l, 0.5, 1, MIN_FG_LIGHTNESS, pole.l);
         let hx = h;
         if (isBlue) {
             hx = modifyBlueFgHue(h);
@@ -223,7 +183,7 @@ function modifyFgHSL({h, s, l, a}: HSLA, pole: HSLA): HSLA {
     if (isNeutral) {
         const hx = pole.h;
         const sx = pole.s;
-        const lx = scale(l, 0, 0.5, pole.l, MIN_FG_LIGHTNESS);
+        const lx = scaleGrayFromBlack(l, pole.l, MIN_FG_LIGHTNESS);
         return {h: hx, s: sx, l: lx, a};
     }
 
@@ -240,11 +200,8 @@ function modifyFgHSL({h, s, l, a}: HSLA, pole: HSLA): HSLA {
 }
 
 function _modifyForegroundColor(rgb: RGBA, theme: Theme) {
-    if (theme.mode === 0) {
-        return modifyLightSchemeColor(rgb, theme);
-    }
     const pole = getFgPole(theme);
-    return modifyColorWithCache(rgb, theme, modifyFgHSL, pole);
+    return modifyColorWithCache(rgb, theme, theme.mode === 0 ? modifyLightFgHSL : modifyFgHSL, pole);
 }
 
 export function modifyForegroundColor(rgb: RGBA, theme: Theme, shouldRegisterColorVariable = true): string {
@@ -278,7 +235,7 @@ function modifyBorderHSL({h, s, l, a}: HSLA, poleFg: HSLA, poleBg: HSLA): HSLA {
 
 function _modifyBorderColor(rgb: RGBA, theme: Theme) {
     if (theme.mode === 0) {
-        return modifyLightSchemeColor(rgb, theme);
+        return modifyColorWithCache(rgb, theme, modifyLightBorderHSL, getBgPole(theme));
     }
     const poleFg = getFgPole(theme);
     const poleBg = getBgPole(theme);

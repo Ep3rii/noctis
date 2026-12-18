@@ -4,6 +4,7 @@ import type {SiteState, SiteStatus} from './site-state';
 
 const SITE_STATUS_MESSAGE_KEYS: Readonly<Record<SiteStatus, string>> = {
     'dark': 'site_status_dark',
+    'light': 'site_status_light',
     'not-dark': 'site_status_not_dark',
     'site-off': 'site_status_site_off',
     'auto-light': 'site_status_auto_light',

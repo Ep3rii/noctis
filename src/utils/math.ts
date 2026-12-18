@@ -24,6 +24,11 @@ export function clamp(x: number, min: number, max: number): number {
     return Math.min(max, Math.max(min, x));
 }
 
+// scale que não sai do intervalo de saída (outLow pode ser maior que outHigh).
+export function scaleClamped(x: number, inLow: number, inHigh: number, outLow: number, outHigh: number): number {
+    return clamp(scale(x, inLow, inHigh, outLow, outHigh), Math.min(outLow, outHigh), Math.max(outLow, outHigh));
+}
+
 // Note: the caller is responsible for ensuring that matrix dimensions make sense
 export function multiplyMatrices<M extends Matrix>(m1: Matrix5x5, m2: Matrix5x5 | Matrix5x1): M {
     const result: number[][] = [];

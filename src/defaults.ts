@@ -6,14 +6,15 @@ import {isMacOS, isWindows, isCSSColorSchemePropSupported, isEdge, isMobile} fro
 
 declare const __CHROMIUM_MV3__: boolean;
 
+// Calibração do Noctis: cinzas puros, sem sépia. Escuro ≈ 15,6:1; Claro ≈ 16,1:1.
 export const DEFAULT_COLORS = {
     darkScheme: {
-        background: '#181a1b',
-        text: '#e8e6e3',
+        background: '#121212',
+        text: '#e6e6e6',
     },
     lightScheme: {
-        background: '#dcdad7',
-        text: '#181a1b',
+        background: '#ffffff',
+        text: '#1f1f1f',
     },
 };
 

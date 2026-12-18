@@ -1,4 +1,4 @@
-import {scale, clamp, multiplyMatrices} from '../../../src/utils/math';
+import {scale, scaleClamped, clamp, multiplyMatrices} from '../../../src/utils/math';
 
 test('Scale', () => {
     expect(scale(5, 0, 10, 0, 100)).toEqual(50);
@@ -45,4 +45,16 @@ test('Matrix multiplication', () => {
         [1315, 1430, 1545, 1660, 1775],
     ]);
 //    expect(multiplyMatrices([[1, 2, 3], [6, 5, 3]], [[1, 2], [7, 4], [6, 2]])).toEqual([[33, 16], [59, 38]]);
+});
+
+describe('scaleClamped', () => {
+    it('escala como scale dentro do intervalo de entrada', () => {
+        expect(scaleClamped(0.3, 0.1, 0.5, 1, 0.6)).toBeCloseTo(0.8, 5);
+    });
+
+    it('não passa dos limites de saída, em qualquer ordem', () => {
+        expect(scaleClamped(0, 0.1, 0.5, 1, 0.6)).toBe(1);
+        expect(scaleClamped(0.9, 0.1, 0.5, 1, 0.6)).toBe(0.6);
+        expect(scaleClamped(0, 0.1, 0.5, 0.07, 0.4)).toBe(0.07);
+    });
 });

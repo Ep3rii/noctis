@@ -591,6 +591,7 @@ export class Extension {
         }
         const defaultMode = getDefaultSiteMode(settings);
         const siteMode = resolveSiteMode(settings.siteModes, tab.url, defaultMode);
+        const {theme} = Extension.getSiteTheme(tab.url);
         const isDarkNow = isSiteDarkNow({
             url: tab.url,
             siteMode,
@@ -602,6 +603,7 @@ export class Extension {
             enableForPDF: settings.enableForPDF,
             enableForProtectedPages: settings.enableForProtectedPages,
             isAllowedFileSchemeAccess: true,
+            isLightTheme: theme.mode === 0,
         });
         const nextMode: SiteMode = isDarkNow ? 'off' : 'on';
         Extension.changeSettings({siteModes: buildSiteModeChange(settings.siteModes, tab.url, nextMode, defaultMode)});
@@ -654,10 +656,27 @@ export class Extension {
         };
     }
 
+    // Tema que vale para o site: o próprio do site, um preset ou o padrão, com
+    // o motor escolhido para o site e o modo do esquema do sistema, se houver.
+    private static getSiteTheme(tabURL: string): {theme: Theme; source: 'custom' | 'preset' | 'global'} {
+        const settings = UserStorage.settings;
+        const custom = settings.customThemes.find(({url: urlList}) => isURLInList(tabURL, urlList));
+        const preset = custom ? null : settings.presets.find(({urls}) => isURLInList(tabURL, urls));
+        let theme = custom ? custom.theme : preset ? preset.theme : settings.theme;
+        theme = {...theme, engine: resolveSiteThemeEngine(settings.siteEngines, tabURL, theme.engine)};
+        if (Extension.autoState === 'scheme-dark' || Extension.autoState === 'scheme-light') {
+            const mode = Extension.autoState === 'scheme-dark' ? 1 : 0;
+            theme = {...theme, mode};
+        }
+        return {theme, source: custom ? 'custom' : preset ? 'preset' : 'global'};
+    }
+
     private static getTabMessage = (tabURL: string, url: string, isTopFrame: boolean, topFrameHasDarkTheme?: boolean): TabData => {
         const settings = UserStorage.settings;
         const tabInfo = Extension.getTabInfo(tabURL);
         const siteMode = resolveSiteMode(settings.siteModes, tabURL, getDefaultSiteMode(settings));
+        const {theme, source: themeSource} = Extension.getSiteTheme(tabURL);
+        const isLightTheme = theme.mode === 0;
         const isSiteDark = isSiteDarkNow({
             url: tabURL,
             siteMode,
@@ -670,27 +689,21 @@ export class Extension {
             enableForPDF: settings.enableForPDF,
             enableForProtectedPages: settings.enableForProtectedPages,
             isAllowedFileSchemeAccess: true,
+            isLightTheme,
         });
-        if (isSiteDark && !topFrameHasDarkTheme) {
-            const custom = settings.customThemes.find(({url: urlList}) => isURLInList(tabURL, urlList));
-            const preset = custom ? null : settings.presets.find(({urls}) => isURLInList(tabURL, urls));
-            let theme = custom ? custom.theme : preset ? preset.theme : settings.theme;
-            theme = {...theme, engine: resolveSiteThemeEngine(settings.siteEngines, tabURL, theme.engine)};
-            if (Extension.autoState === 'scheme-dark' || Extension.autoState === 'scheme-light') {
-                const mode = Extension.autoState === 'scheme-dark' ? 1 : 0;
-                theme = {...theme, mode};
-            }
+        // No modo Claro, um site escuro (iframe incluído) também é clareado.
+        if (isSiteDark && (isLightTheme || !topFrameHasDarkTheme)) {
             const detectorHints = settings.detectDarkTheme ? getDetectorHintsFor(url, ConfigManager.DETECTOR_HINTS_RAW!, ConfigManager.DETECTOR_HINTS_INDEX!) : null;
             const detectDarkTheme = (
                 settings.detectDarkTheme &&
                 (isTopFrame || detectorHints?.some((h) => h.iframe)) &&
                 !siteMode.isExplicit &&
+                !isLightTheme &&
                 !isPDF(tabURL)
             );
 
             logInfo(`Creating CSS for url: ${url}`);
-            logInfo(`Custom theme ${custom ? 'was found' : 'was not found'}, Preset theme ${preset ? 'was found' : 'was not found'}
-            The theme(${custom ? 'custom' : preset ? 'preset' : 'global'} settings) used is: ${JSON.stringify(theme)}`);
+            logInfo(`The theme (${themeSource} settings) used is: ${JSON.stringify(theme)}`);
             switch (theme.engine) {
                 case ThemeEngine.cssFilter: {
                     return {

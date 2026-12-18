@@ -12,9 +12,9 @@ if (
 ) {
     const css = [
         'html, body, body :not(iframe) {',
-        '    background-color: #181a1b !important;',
-        '    border-color: #776e62 !important;',
-        '    color: #e8e6e3 !important;',
+        '    background-color: #121212 !important;',
+        '    border-color: #696969 !important;',
+        '    color: #e6e6e6 !important;',
         '}',
         'html, body {',
         '    opacity: 1 !important;',

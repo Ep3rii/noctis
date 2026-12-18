@@ -1,4 +1,5 @@
-import type {ExtensionData} from '../../../../definitions';
+import type {ExtensionData, Theme} from '../../../../definitions';
+import {FilterMode} from '../../../../generators/css-filter';
 import {isSiteDarkNow} from '../../../../utils/site-darkness';
 import type {ResolvedSiteMode} from '../../../../utils/site-mode';
 import {getDefaultSiteMode, resolveSiteMode} from '../../../../utils/site-mode';
@@ -6,6 +7,7 @@ import {getURLHostOrProtocol, isLocalFile, isPDF} from '../../../../utils/url';
 
 export type SiteStatus =
     | 'dark'
+    | 'light'
     | 'not-dark'
     | 'site-off'
     | 'auto-light'
@@ -18,6 +20,7 @@ export type SiteStatus =
 export interface SiteState {
     hostLabel: string;
     isPDF: boolean;
+    // O Noctis está tratando a página (no modo Escuro ou no Claro).
     isSiteDark: boolean;
     siteMode: ResolvedSiteMode;
     status: SiteStatus;
@@ -33,7 +36,7 @@ function buildHostLabel(tabUrl: string, isTabPDF: boolean): string {
     return host.startsWith('www.') ? host.substring(4) : host;
 }
 
-function findSiteStatus(input: SiteStateInput, siteMode: ResolvedSiteMode, isSiteDark: boolean): SiteStatus {
+function findSiteStatus(input: SiteStateInput, siteMode: ResolvedSiteMode, isSiteDark: boolean, themeMode: Theme['mode']): SiteStatus {
     const {activeTab, isAllowedFileSchemeAccess, siteAutoIsDark} = input;
     if (isLocalFile(activeTab.url) && !isAllowedFileSchemeAccess) {
         return 'local-files-forbidden';
@@ -45,7 +48,7 @@ function findSiteStatus(input: SiteStateInput, siteMode: ResolvedSiteMode, isSit
         return 'auto-light';
     }
     if (isSiteDark) {
-        return 'dark';
+        return themeMode === FilterMode.light ? 'light' : 'dark';
     }
     if (activeTab.isProtected) {
         return 'protected';
@@ -66,7 +69,8 @@ function findSiteStatus(input: SiteStateInput, siteMode: ResolvedSiteMode, isSit
 
 // Mesma decisão do background (isSiteDarkNow), para o painel mostrar o que a
 // página recebe. Uma página só conta como escura se o script já está nela.
-export function buildSiteState(input: SiteStateInput): SiteState {
+// themeMode: modo do tema que vale para o site (custom do site ou o padrão).
+export function buildSiteState(input: SiteStateInput, themeMode: Theme['mode'] = FilterMode.dark): SiteState {
     const {activeTab, settings, isAllowedFileSchemeAccess, siteAutoIsDark} = input;
     const isTabPDF = isPDF(activeTab.url);
     const siteMode = resolveSiteMode(settings.siteModes, activeTab.url, getDefaultSiteMode(settings));
@@ -81,12 +85,13 @@ export function buildSiteState(input: SiteStateInput): SiteState {
         enableForPDF: settings.enableForPDF,
         enableForProtectedPages: settings.enableForProtectedPages,
         isAllowedFileSchemeAccess,
+        isLightTheme: themeMode === FilterMode.light,
     });
     return {
         hostLabel: buildHostLabel(activeTab.url, isTabPDF),
         isPDF: isTabPDF,
         isSiteDark,
         siteMode,
-        status: findSiteStatus(input, siteMode, isSiteDark),
+        status: findSiteStatus(input, siteMode, isSiteDark, themeMode),
     };
 }

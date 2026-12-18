@@ -13,13 +13,15 @@ export interface SiteDarknessInput {
     enableForPDF: boolean;
     enableForProtectedPages: boolean;
     isAllowedFileSchemeAccess: boolean;
+    // Tema do site no modo Claro (theme.mode === 0).
+    isLightTheme: boolean;
 }
 
 function isModeDark({mode}: ResolvedSiteMode, isAutoDark: boolean): boolean {
     return mode === 'on' || (mode === 'auto' && isAutoDark);
 }
 
-// Decide se o Noctis escurece o site agora. Usada pelo background (o que
+// Decide se o Noctis trata o site agora (escurece ou, no modo Claro, clareia). Usada pelo background (o que
 // aplicar na aba) e pelo painel (o que mostrar), para os dois concordarem.
 export function isSiteDarkNow(input: SiteDarknessInput): boolean {
     if (!isModeDark(input.siteMode, input.isAutoDark)) {
@@ -34,8 +36,9 @@ export function isSiteDarkNow(input: SiteDarknessInput): boolean {
     if (isPDF(input.url)) {
         return input.enableForPDF;
     }
-    // "Ligado" escolhido para o site escurece mesmo um site que já é escuro.
-    if (input.siteMode.isExplicit) {
+    // "Ligado" escolhido para o site escurece mesmo um site que já é escuro, e
+    // o modo Claro existe justamente para clarear sites escuros.
+    if (input.siteMode.isExplicit || input.isLightTheme) {
         return true;
     }
     return !input.isInDarkList && !(input.detectDarkTheme && input.isDarkThemeDetected);

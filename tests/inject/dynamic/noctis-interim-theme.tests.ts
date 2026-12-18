@@ -25,12 +25,12 @@ describe('NOCTIS INTERIM THEME', () => {
         const interimStyle = document.querySelector('[data-noctis-interim]')!;
         expect(interimStyle.textContent).toContain('!important');
         expect(document.querySelector('.darkreader--sync')).toBeNull();
-        expect(getComputedStyle(document.querySelector('.card')!).backgroundColor).toBe('rgb(24, 26, 27)');
+        expect(getComputedStyle(document.querySelector('.card')!).backgroundColor).toBe('rgb(18, 18, 18)');
 
         await afterNextPaint();
         expect(document.querySelector('.darkreader--sync')).not.toBeNull();
         expect(document.querySelector('[data-noctis-interim]')).toBeNull();
-        expect(getComputedStyle(document.querySelector('.card')!).backgroundColor).toBe('rgb(24, 26, 27)');
+        expect(getComputedStyle(document.querySelector('.card')!).backgroundColor).toBe('rgb(18, 18, 18)');
     });
 
     it('should not build the full theme if it is turned off before the paint', async () => {

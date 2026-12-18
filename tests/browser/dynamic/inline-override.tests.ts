@@ -37,6 +37,6 @@ describe('Inline style override', () => {
             span.style.color = 'green';
             await new Promise((resolve) => setTimeout(resolve));
             return getComputedStyle(span).color;
-        })).resolves.toBe('rgb(114, 255, 114)');
+        })).resolves.toBe('rgb(115, 255, 115)');
     });
 });

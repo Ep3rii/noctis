@@ -30,10 +30,10 @@ describe('Modifying config via Developer tools', () => {
         await loadBasicPage();
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
-            ['body', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
+            ['body', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
             ['h1', 'color', 'rgb(255, 26, 26)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
         ]);
@@ -59,10 +59,10 @@ describe('Modifying config via Developer tools', () => {
         ].join('\n'));
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
-            ['body', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
+            ['body', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
             ['h1', 'background-color', 'rgb(0, 0, 0)'],
             ['h1', 'color', 'rgb(255, 255, 255)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
@@ -71,10 +71,10 @@ describe('Modifying config via Developer tools', () => {
         await devtoolsUtils.reset();
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
-            ['body', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
+            ['body', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
             ['h1', 'color', 'rgb(255, 26, 26)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
         ]);

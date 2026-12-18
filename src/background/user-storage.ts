@@ -2,6 +2,7 @@ import {ThemeEngine} from '../generators/theme-engines';
 import {DEFAULT_SETTINGS, DEFAULT_THEME} from '../defaults';
 import type {UserSettings} from '../definitions';
 import {debounce} from '../utils/debounce';
+import {migrateLegacySchemeColors} from '../utils/legacy-scheme-colors';
 import {PromiseBarrier} from '../utils/promise-barrier';
 import {migrateSiteListsToSiteModes} from '../utils/site-modes-migration';
 import {isURLMatched} from '../utils/url';
@@ -24,8 +25,10 @@ export default class UserStorage {
             // Configurações de versões anteriores: listas de sites viram modos
             // por site uma única vez, e o resultado já é salvo.
             const siteModesMigration = migrateSiteListsToSiteModes(UserStorage.settings);
-            if (siteModesMigration) {
-                Object.assign(UserStorage.settings, siteModesMigration);
+            // Cores padrão antigas salvas em cada tema dão lugar às calibradas.
+            const schemeColorsMigration = migrateLegacySchemeColors(UserStorage.settings);
+            if (siteModesMigration || schemeColorsMigration) {
+                Object.assign(UserStorage.settings, siteModesMigration, schemeColorsMigration);
                 UserStorage.saveSettings();
             }
         }
@@ -252,6 +255,10 @@ export default class UserStorage {
         const siteModesMigration = migrateSiteListsToSiteModes(updatedSettings);
         if (siteModesMigration) {
             Object.assign(updatedSettings, siteModesMigration);
+        }
+        const schemeColorsMigration = migrateLegacySchemeColors(updatedSettings);
+        if (schemeColorsMigration) {
+            Object.assign(updatedSettings, schemeColorsMigration);
         }
 
         UserStorage.settings = updatedSettings;

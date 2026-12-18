@@ -59,7 +59,7 @@ describe('Background fetch guard (production path)', () => {
         });
 
         await expectPageStyles(expect, [
-            ['body', 'background-color', 'rgb(96, 104, 108)'],
+            ['body', 'background-color', 'rgb(102, 102, 102)'],
             ['h1 strong', 'color', 'rgb(255, 26, 26)'],
         ]);
     });

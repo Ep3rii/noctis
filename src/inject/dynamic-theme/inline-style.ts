@@ -362,7 +362,14 @@ function getSVGElementRoot(svgElement: SVGElement): SVGSVGElement | null {
     return root;
 }
 
+// Valor já calculado por propriedade e valor original. A chave inclui o tema:
+// ao trocar de Escuro para Claro na mesma página, o valor escuro guardado
+// deixaria células com estilo inline (como faixas de tabelas) escuras.
 const inlineStringValueCache = new Map<string, Map<string, string>>();
+
+function getInlineValueCacheKey(theme: Theme, cssVal: string): string {
+    return `${getThemeKey(theme)}${cssVal}`;
+}
 
 const MAX_LOOP_TEARDOWNS = 10;
 const inlineStyleParents = new Map<HTMLElement, Node>();
@@ -424,7 +431,7 @@ export function overrideInlineStyle(element: HTMLElement, theme: Theme, ignoreIn
     const unsetProps = new Set(Object.keys(overrides));
 
     function overrideValue(sourceAttr: string, sourceCSSProp: string, targetCSSProp: string, modifierCSSProp: string, srcVal: string, cssVal: string) {
-        const cachedStringValue = inlineStringValueCache.get(modifierCSSProp)?.get(cssVal);
+        const cachedStringValue = inlineStringValueCache.get(modifierCSSProp)?.get(getInlineValueCacheKey(theme, cssVal));
         if (cachedStringValue) {
             setStaticValue(cachedStringValue);
             return;
@@ -494,7 +501,7 @@ export function overrideInlineStyle(element: HTMLElement, theme: Theme, ignoreIn
             if (!inlineStringValueCache.has(modifierCSSProp)) {
                 inlineStringValueCache.set(modifierCSSProp, new Map());
             }
-            inlineStringValueCache.get(modifierCSSProp)!.set(cssVal, value);
+            inlineStringValueCache.get(modifierCSSProp)!.set(getInlineValueCacheKey(theme, cssVal), value);
         } else if (value instanceof Promise) {
             setAsyncValue(value, cssVal);
         } else if (typeof value === 'object') {

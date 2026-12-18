@@ -39,10 +39,10 @@ describe('Toggling the extension', () => {
         await syncPopupWithActiveTab();
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
-            ['body', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
+            ['body', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
             ['h1', 'color', 'rgb(255, 26, 26)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
         ]);
@@ -63,10 +63,10 @@ describe('Toggling the extension', () => {
         await timeout(500);
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
-            ['body', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
+            ['body', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
             ['h1', 'color', 'rgb(255, 26, 26)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
         ]);
@@ -80,10 +80,10 @@ describe('Toggling the extension', () => {
         await emulateColorScheme('light');
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
-            ['body', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
+            ['body', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
             ['h1', 'color', 'rgb(255, 26, 26)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
         ]);
@@ -107,10 +107,10 @@ describe('Toggling the extension', () => {
         await emulateColorScheme('dark');
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
-            ['body', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
+            ['body', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
             ['h1', 'color', 'rgb(255, 26, 26)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
         ]);
@@ -129,10 +129,10 @@ describe('Toggling the extension', () => {
         await popupUtils.click(globalOnSelector);
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
-            ['body', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
+            ['body', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
             ['h1', 'color', 'rgb(255, 26, 26)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
         ]);
@@ -143,10 +143,10 @@ describe('Toggling the extension', () => {
     // Note: this test is relevant only to Firefox and Thunderbird
     it('should ignore color watcher messages from subframes', async () => {
         const darkPageExpectations: StyleExpectations = [
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
-            ['body', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
+            ['body', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
             ['h1', 'color', 'rgb(255, 26, 26)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
         ];

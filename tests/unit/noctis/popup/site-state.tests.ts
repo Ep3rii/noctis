@@ -37,6 +37,12 @@ describe('buildSiteState', () => {
         });
     });
 
+    test('no modo Claro, o site tratado aparece como "light", mesmo se já for escuro', () => {
+        expect(buildSiteState(buildInput(), 0)).toMatchObject({isSiteDark: true, status: 'light'});
+        expect(buildSiteState(buildInput({}, {isInDarkList: true}), 0)).toMatchObject({isSiteDark: true, status: 'light'});
+        expect(buildSiteState(buildInput({}, {isDarkThemeDetected: true}), 0)).toMatchObject({isSiteDark: true, status: 'light'});
+    });
+
     test('a site turned off reports "site-off"', () => {
         const siteModes = [{url: 'www.example.com', mode: 'off' as const}];
         expect(buildSiteState(buildInput({siteModes}))).toMatchObject({isSiteDark: false, siteMode: {mode: 'off', isExplicit: true}, status: 'site-off'});

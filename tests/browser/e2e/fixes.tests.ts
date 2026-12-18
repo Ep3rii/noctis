@@ -29,10 +29,10 @@ describe('Correct fixes are chosen', () => {
         await loadBasicPage();
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
-            ['body', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
+            ['body', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
             ['h1', 'color', 'rgb(255, 26, 26)'],
         ]);
 
@@ -68,8 +68,8 @@ describe('Correct fixes are chosen', () => {
         ));
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
             ['body', 'background-color', 'rgb(0, 0, 128)'],
             ['body', 'color', 'rgb(255, 255, 255)'],
             ['h1', 'color', 'rgb(255, 165, 0)'],
@@ -82,10 +82,10 @@ describe('Correct fixes are chosen', () => {
         await loadBasicPage();
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
-            ['body', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
+            ['body', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
             ['h1', 'color', 'rgb(255, 26, 26)'],
         ]);
 
@@ -121,8 +121,8 @@ describe('Correct fixes are chosen', () => {
         ));
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
             ['body', 'background-color', 'rgb(0, 0, 128)'],
             ['body', 'color', 'rgb(255, 255, 255)'],
             ['h1', 'color', 'rgb(255, 165, 0)'],
@@ -135,10 +135,10 @@ describe('Correct fixes are chosen', () => {
         await loadBasicPage();
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
-            ['body', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
+            ['body', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
             ['h1', 'color', 'rgb(255, 26, 26)'],
         ]);
 
@@ -176,8 +176,8 @@ describe('Correct fixes are chosen', () => {
         ));
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
             ['body', 'background-color', 'rgb(0, 0, 128)'],
             ['body', 'color', 'rgb(255, 255, 255)'],
             ['h1', 'color', 'rgb(255, 165, 0)'],
@@ -190,10 +190,10 @@ describe('Correct fixes are chosen', () => {
         await loadBasicPage();
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
-            ['body', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
+            ['body', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
             ['h1', 'color', 'rgb(255, 26, 26)'],
         ]);
 
@@ -229,8 +229,8 @@ describe('Correct fixes are chosen', () => {
         ));
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
             ['body', 'background-color', 'rgb(0, 0, 128)'],
             ['body', 'color', 'rgb(255, 255, 255)'],
             ['h1', 'color', 'rgb(255, 165, 0)'],

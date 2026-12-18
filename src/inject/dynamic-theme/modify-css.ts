@@ -143,12 +143,15 @@ export function getModifiedUserAgentStyle(theme: Theme, isIFrame: boolean, style
     }
     // color-scheme can change the background of an iframe
     // that is supposed to be transparent
-    if ((__CHROMIUM_MV3__ || isCSSColorSchemePropSupported) && theme.mode === 1) {
+    // Noctis: no modo Claro, um site escuro também recebe controles nativos e
+    // barras de rolagem claros, para não sobrar nada escuro na página.
+    if (__CHROMIUM_MV3__ || isCSSColorSchemePropSupported) {
+        const colorScheme = theme.mode === 1 ? 'dark' : 'light';
         lines.push('html {');
-        lines.push(`    color-scheme: dark !important;`);
+        lines.push(`    color-scheme: ${colorScheme} !important;`);
         lines.push('}');
         lines.push('iframe {');
-        lines.push(`    color-scheme: dark !important;`);
+        lines.push(`    color-scheme: ${colorScheme} !important;`);
         lines.push('}');
     }
     const bgSelectors = joinSelectors(isIFrame ? '' : 'html, body', styleSystemControls ? 'input, textarea, select, button, dialog' : '');
@@ -767,7 +770,7 @@ export function getScrollbarColorModifier(value: string): string | CSSValueModif
 }
 
 export function getColorSchemeModifier(): CSSValueModifier {
-    return (theme: Theme) => theme.mode === 0 ? 'dark light' : 'dark';
+    return (theme: Theme) => theme.mode === 0 ? 'light' : 'dark';
 }
 
 function getVariableModifier(

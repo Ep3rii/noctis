@@ -65,22 +65,22 @@ describe('Different paths in URL patterns', () => {
         ]);
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
-            ['body', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
+            ['body', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
+            ['h1', 'color', 'rgb(230, 230, 230)'],
 
             [['iframe#red', 'document'], 'background-color', 'rgba(0, 0, 0, 0)'],
-            [['iframe#red', 'document'], 'color', 'rgb(232, 230, 227)'],
+            [['iframe#red', 'document'], 'color', 'rgb(230, 230, 230)'],
             [['iframe#red', 'body'], 'background-color', 'rgba(0, 0, 0, 0)'],
-            [['iframe#red', 'body'], 'color', 'rgb(232, 230, 227)'],
+            [['iframe#red', 'body'], 'color', 'rgb(230, 230, 230)'],
             [['iframe#red', 'h1'], 'color', 'rgb(255, 26, 26)'],
 
             [['iframe#blue', 'document'], 'background-color', 'rgba(0, 0, 0, 0)'],
-            [['iframe#blue', 'document'], 'color', 'rgb(232, 230, 227)'],
+            [['iframe#blue', 'document'], 'color', 'rgb(230, 230, 230)'],
             [['iframe#blue', 'body'], 'background-color', 'rgba(0, 0, 0, 0)'],
-            [['iframe#blue', 'body'], 'color', 'rgb(232, 230, 227)'],
+            [['iframe#blue', 'body'], 'color', 'rgb(230, 230, 230)'],
             [['iframe#blue', 'h1'], 'color', 'rgb(51, 125, 255)'],
         ]);
 
@@ -129,23 +129,23 @@ describe('Different paths in URL patterns', () => {
         ].join('\n'));
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
-            ['body', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(232, 230, 227)'],
-            ['h2', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
+            ['body', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
+            ['h1', 'color', 'rgb(230, 230, 230)'],
+            ['h2', 'color', 'rgb(230, 230, 230)'],
 
             [['iframe#red', 'document'], 'background-color', 'rgba(0, 0, 0, 0)'],
-            [['iframe#red', 'document'], 'color', 'rgb(232, 230, 227)'],
+            [['iframe#red', 'document'], 'color', 'rgb(230, 230, 230)'],
             [['iframe#red', 'body'], 'background-color', 'rgb(0, 0, 0)'],
-            [['iframe#red', 'body'], 'color', 'rgb(232, 230, 227)'],
+            [['iframe#red', 'body'], 'color', 'rgb(230, 230, 230)'],
             [['iframe#red', 'h1'], 'color', 'rgb(75, 0, 130)'],
 
             [['iframe#blue', 'document'], 'background-color', 'rgba(0, 0, 0, 0)'],
-            [['iframe#blue', 'document'], 'color', 'rgb(232, 230, 227)'],
+            [['iframe#blue', 'document'], 'color', 'rgb(230, 230, 230)'],
             [['iframe#blue', 'body'], 'background-color', 'rgb(0, 0, 0)'],
-            [['iframe#blue', 'body'], 'color', 'rgb(232, 230, 227)'],
+            [['iframe#blue', 'body'], 'color', 'rgb(230, 230, 230)'],
             [['iframe#blue', 'h1'], 'color', 'rgb(0, 0, 128)'],
         ]);
 
@@ -158,22 +158,22 @@ describe('Different paths in URL patterns', () => {
         ]);
 
         await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['document', 'color', 'rgb(232, 230, 227)'],
-            ['body', 'background-color', 'rgb(24, 26, 27)'],
-            ['body', 'color', 'rgb(232, 230, 227)'],
-            ['h1', 'color', 'rgb(232, 230, 227)'],
+            ['document', 'background-color', 'rgb(18, 18, 18)'],
+            ['document', 'color', 'rgb(230, 230, 230)'],
+            ['body', 'background-color', 'rgb(18, 18, 18)'],
+            ['body', 'color', 'rgb(230, 230, 230)'],
+            ['h1', 'color', 'rgb(230, 230, 230)'],
 
             [['iframe#red', 'document'], 'background-color', 'rgba(0, 0, 0, 0)'],
-            [['iframe#red', 'document'], 'color', 'rgb(232, 230, 227)'],
+            [['iframe#red', 'document'], 'color', 'rgb(230, 230, 230)'],
             [['iframe#red', 'body'], 'background-color', 'rgba(0, 0, 0, 0)'],
-            [['iframe#red', 'body'], 'color', 'rgb(232, 230, 227)'],
+            [['iframe#red', 'body'], 'color', 'rgb(230, 230, 230)'],
             [['iframe#red', 'h1'], 'color', 'rgb(255, 26, 26)'],
 
             [['iframe#blue', 'document'], 'background-color', 'rgba(0, 0, 0, 0)'],
-            [['iframe#blue', 'document'], 'color', 'rgb(232, 230, 227)'],
+            [['iframe#blue', 'document'], 'color', 'rgb(230, 230, 230)'],
             [['iframe#blue', 'body'], 'background-color', 'rgba(0, 0, 0, 0)'],
-            [['iframe#blue', 'body'], 'color', 'rgb(232, 230, 227)'],
+            [['iframe#blue', 'body'], 'color', 'rgb(230, 230, 230)'],
             [['iframe#blue', 'h1'], 'color', 'rgb(51, 125, 255)'],
         ]);
     });
