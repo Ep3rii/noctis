@@ -1,6 +1,6 @@
 import type {Theme, DynamicThemeFix} from '../../definitions';
 import {getCSSFilterValue} from '../../generators/css-filter';
-import {createTextStyle} from '../../generators/text-style';
+import {createTextStyle, hasTextStyle} from '../../generators/text-style';
 import {forEach, push, toArray} from '../../utils/array';
 import {clearColorCache, getSRGBLightness, parseColorWithCache} from '../../utils/color';
 import {clamp} from '../../utils/math';
@@ -284,7 +284,7 @@ function createStaticStyleOverrides() {
 
     staticStyleInjector.inject('fallback', getModifiedFallbackStyle(theme!, {strict: true}), 'beginning');
     staticStyleInjector.inject('user-agent', getModifiedUserAgentStyle(theme!, isIFrame!, theme!.styleSystemControls), 'beginning');
-    staticStyleInjector.inject('text', theme!.useFont || theme!.textStroke > 0 ? createTextStyle(theme!) : '', 'beginning');
+    staticStyleInjector.inject('text', hasTextStyle(theme!) ? createTextStyle(theme!) : '', 'beginning');
     staticStyleInjector.inject('invert', getInversionStyleValue(), 'beginning');
     staticStyleInjector.inject('inline', getInlineOverrideStyle(), 'beginning');
 
@@ -819,6 +819,7 @@ export function createOrUpdateDynamicThemeInternal(themeConfig: Theme, dynamicTh
         'lightSchemeBackgroundColor',
         'lightSchemeTextColor',
         'sepia',
+        'textContrast',
     ];
 
     // Sem correções para o site (fixes nulo) a paleta também precisa ser

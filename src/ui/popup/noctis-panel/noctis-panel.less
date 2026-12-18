@@ -25,8 +25,9 @@
     padding: 0 0.25rem;
     transition: background-color @motion-quick, color @motion-quick;
 
-    // A opção ativa tem fundo claro: o realce de hover (texto claro) não vale nela.
-    &:hover:not([aria-checked="true"]) {
+    // A opção ativa (rádio ou botão ligado) tem fundo claro: o realce de hover
+    // (texto claro) não vale nela.
+    &:hover:not([aria-checked="true"]):not([aria-pressed="true"]) {
         color: @noctis-mist;
     }
 }

@@ -9,9 +9,13 @@ import {getModifiableCSSDeclaration} from './modify-css';
 import {variablesStore} from './variables';
 import type {CSSVariableModifier} from './variables';
 
+// Além das chaves de cor, o que muda declarações que não são de cor: sem isso
+// a folha não é refeita ao ligar ou desligar o tamanho mínimo da fonte.
+const sheetThemeKeys: Array<keyof Theme> = [...themeCacheKeys, 'minFontSize'];
+
 function getThemeKey(theme: Theme) {
     let resultKey = '';
-    themeCacheKeys.forEach((key) => {
+    sheetThemeKeys.forEach((key) => {
         resultKey += `${key}:${theme[key]};`;
     });
     return resultKey;

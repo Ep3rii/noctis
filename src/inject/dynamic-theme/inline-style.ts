@@ -88,6 +88,12 @@ const overrides: Overrides = {
         cssProp: 'stop-color',
         dataAttr: 'data-darkreader-inline-stopcolor',
     },
+    // Noctis: tamanho mínimo da fonte também em style="font-size: ...".
+    'font-size': {
+        customProp: '--darkreader-inline-font-size',
+        cssProp: 'font-size',
+        dataAttr: 'data-darkreader-inline-font-size',
+    },
 };
 
 const shorthandOverrides: Overrides = {
@@ -290,7 +296,7 @@ export function stopWatchingForInlineStyles(): void {
 let inlineStyleCache = new WeakMap<HTMLElement, string>();
 let svgInversionCache = new WeakSet<SVGSVGElement>();
 let svgAnalysisConditionCache = new WeakMap<SVGSVGElement, boolean>();
-const themeProps: Array<keyof Theme> = ['brightness', 'contrast', 'grayscale', 'sepia', 'mode'];
+const themeProps: Array<keyof Theme> = ['brightness', 'contrast', 'grayscale', 'sepia', 'mode', 'textContrast', 'minFontSize'];
 
 function shouldAnalyzeSVGAsImage(svg: SVGSVGElement) {
     if (svgAnalysisConditionCache.has(svg)) {
@@ -479,16 +485,13 @@ export function overrideInlineStyle(element: HTMLElement, theme: Theme, ignoreIn
             mod.onTypeChange.addListener(setProps);
         }
 
-        function setAsyncValue(promise: Promise<string | null>, sourceValue: string) {
+        function setAsyncValue(promise: Promise<string | null>) {
             promise.then((value) => {
                 if (value && targetCSSProp === 'background' && value.startsWith('var(--darkreader-bg--')) {
                     setStaticValue(value);
                 }
+                // Noctis: imagens não são alteradas; a de fundo da página fica como está.
                 if (value && targetCSSProp === 'background-image') {
-                    if ((element === document.documentElement || element === document.body) && value === sourceValue) {
-                        // Remove big bright backgrounds from root or body
-                        value = 'none';
-                    }
                     setStaticValue(value);
                 }
                 inlineStyleCache.set(element, getInlineStyleCacheKey(element, theme));
@@ -496,6 +499,11 @@ export function overrideInlineStyle(element: HTMLElement, theme: Theme, ignoreIn
         }
 
         const value = typeof mod.value === 'function' ? mod.value(theme) : mod.value;
+        // Valor vazio = nada a mudar (ex.: tamanho mínimo desligado). Gravá-lo
+        // deixaria a variável vazia e anularia o valor do próprio site.
+        if (value === '') {
+            return;
+        }
         if (typeof value === 'string') {
             setStaticValue(value);
             if (!inlineStringValueCache.has(modifierCSSProp)) {
@@ -503,7 +511,7 @@ export function overrideInlineStyle(element: HTMLElement, theme: Theme, ignoreIn
             }
             inlineStringValueCache.get(modifierCSSProp)!.set(getInlineValueCacheKey(theme, cssVal), value);
         } else if (value instanceof Promise) {
-            setAsyncValue(value, cssVal);
+            setAsyncValue(value);
         } else if (typeof value === 'object') {
             setVarDeclaration(value);
         }

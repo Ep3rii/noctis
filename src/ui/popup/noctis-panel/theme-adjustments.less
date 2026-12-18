@@ -16,7 +16,8 @@
     .theme-mode__label,
     .theme-mode__option,
     .engine-choice,
-    .adjustment {
+    .adjustment,
+    .text-options {
         opacity: 0.55;
     }
 
@@ -58,31 +59,76 @@
     }
 }
 
-.engine-choice {
+// Linha "rótulo + seletor" (geração e tamanho mínimo do texto).
+.select-row(@select-width) {
     align-items: center;
     display: grid;
     gap: 0.5rem;
-    grid-template-columns: minmax(0, 1fr) 11.75rem;
+    grid-template-columns: minmax(0, 1fr) @select-width;
     min-width: 0;
+}
+
+.panel-select() {
+    background-color: @noctis-night;
+    border: 1px solid @noctis-line;
+    border-radius: 0.375rem;
+    color: @noctis-mist;
+    font-size: @size-text-normal;
+    height: 1.75rem;
+    min-width: 0;
+    padding: 0 0.25rem;
+    width: 100%;
+
+    &:disabled {
+        opacity: 0.45;
+    }
+}
+
+.engine-choice {
+    .select-row(11.75rem);
 
     &__label {
         font-size: @size-text-normal;
     }
 
     &__select {
-        background-color: @noctis-night;
-        border: 1px solid @noctis-line;
-        border-radius: 0.375rem;
-        color: @noctis-mist;
-        font-size: @size-text-normal;
-        height: 1.75rem;
-        min-width: 0;
-        padding: 0 0.25rem;
-        width: 100%;
+        .panel-select();
+    }
+}
 
-        &:disabled {
-            opacity: 0.45;
-        }
+.text-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+
+    &__row {
+        align-items: center;
+        display: grid;
+        gap: 0.25rem;
+        grid-template-columns: minmax(0, 1fr) repeat(3, 3.75rem);
+        min-width: 0;
+    }
+
+    &__label {
+        font-size: @size-text-normal;
+    }
+
+    &__toggle {
+        .segmented-option();
+        border: 1px solid @noctis-line;
+    }
+
+    &__toggle--on {
+        .segmented-option-active();
+        border-color: @noctis-moonlight;
+    }
+
+    &__size {
+        .select-row(6.5rem);
+    }
+
+    &__select {
+        .panel-select();
     }
 }
 

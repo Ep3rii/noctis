@@ -44,6 +44,9 @@ test('Settings Validation', () => {
         immediateModify: 1,
         backgroundImages: 'blur',
         photoDimming: 80,
+        textContrast: 'aaaa',
+        lineHeight: 9,
+        minFontSize: -2,
     };
     themeValidation = validateTheme(wonkyTheme as any);
     expect(themeValidation.errors.length).toBeGreaterThan(0);
@@ -80,6 +83,9 @@ test('Settings Validation', () => {
             immediateModify: 1,
             backgroundImages: 'blur',
             photoDimming: 80,
+            textContrast: 'aaaa',
+            lineHeight: 9,
+            minFontSize: -2,
         },
         presets: [
             {id: '', name: 'P1', urls: ['a.com'], theme: {brightness: 100}},
@@ -179,6 +185,9 @@ test('Settings Validation', () => {
             immediateModify: true,
             backgroundImages: 'dim',
             photoDimming: 20,
+            textContrast: 'aaa',
+            lineHeight: 1.6,
+            minFontSize: 14,
         },
         presets: [
             {id: 'p5', name: 'P5', urls: ['a.com'], theme: {brightness: 100} as Theme},

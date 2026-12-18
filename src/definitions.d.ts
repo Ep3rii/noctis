@@ -72,6 +72,11 @@ export interface Theme {
     // Noctis: tratamento das imagens de fundo e escurecimento de fotos (0–50%).
     backgroundImages: 'smart' | 'preserve' | 'dim';
     photoDimming: number;
+    // Noctis: contraste mínimo do texto, espaçamento de leitura (0 = do site)
+    // e tamanho mínimo da fonte em px (0 = desligado).
+    textContrast: 'aa' | 'aaa';
+    lineHeight: number;
+    minFontSize: number;
 }
 
 export interface CustomSiteConfig {

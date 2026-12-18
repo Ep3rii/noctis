@@ -232,6 +232,9 @@ export function validateTheme(theme: Partial<Theme> | null | undefined): ThemeVa
     validateProperty(theme, 'immediateModify', isBoolean, DEFAULT_THEME);
     validateProperty(theme, 'backgroundImages', isOneOf('smart', 'preserve', 'dim'), DEFAULT_THEME);
     validateProperty(theme, 'photoDimming', isNumberBetween(0, 50), DEFAULT_THEME);
+    validateProperty(theme, 'textContrast', isOneOf('aa', 'aaa'), DEFAULT_THEME);
+    validateProperty(theme, 'lineHeight', isNumberBetween(0, 3), DEFAULT_THEME);
+    validateProperty(theme, 'minFontSize', isNumberBetween(0, 32), DEFAULT_THEME);
 
     return {errors, theme};
 }

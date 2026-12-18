@@ -12,6 +12,7 @@ import SelectionColorEditor from './selection';
 import Sepia from './sepia';
 import StyleSystemControls from './style-system-controls';
 import TextColor from './text-color';
+import TextLegibility from './text-legibility';
 import TextStroke from './text-stroke';
 import UseFont from './use-font';
 
@@ -30,6 +31,7 @@ export {
     Sepia,
     StyleSystemControls,
     TextColor,
+    TextLegibility,
     TextStroke,
     UseFont,
 };

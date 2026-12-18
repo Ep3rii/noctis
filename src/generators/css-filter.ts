@@ -3,7 +3,7 @@ import {compareChromeVersions, chromiumVersion, isFirefox, firefoxVersion} from 
 import {parseArray, formatArray} from '../utils/text';
 import {compareURLPatterns, isURLInList} from '../utils/url';
 
-import {createTextStyle} from './text-style';
+import {createTextStyle, hasTextStyle} from './text-style';
 import {formatSitesFixesConfig} from './utils/format';
 import {applyColorMatrix, createFilterMatrix} from './utils/matrix';
 import {parseSitesFixesConfig, getSitesFixesFor} from './utils/parse';
@@ -70,7 +70,7 @@ export function cssFilterStyleSheetTemplate(filterRoot: string, filterValue: str
         lines.push(createReverseRule(reverseFilterValue, fix));
     }
 
-    if (config.useFont || config.textStroke > 0) {
+    if (hasTextStyle(config)) {
         // Add text rule
         lines.push('');
         lines.push('/* Font */');

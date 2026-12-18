@@ -1,8 +1,8 @@
 {
     "extensionName": "Noctis",
     "extensionDescription": "Modo escuro para todos os sites. Releitura independente, para uso local, baseada no código aberto (MIT) da versão 4.9.135 de outra extensão de modo escuro.",
-    "extensionVersion": "1.7.0",
-    "versionName": "1.7.0",
+    "extensionVersion": "1.8.0",
+    "versionName": "1.8.0",
     "manifestPublicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwo1gRXdXN9VLkakkeu4+Ki0lNG4UY2RGnYTcDzgC6qX/4RjUXsVCtt8vdPzO4ikeyQfKhfug7GZsDbo+vMiGGbT01pY3VJI6pz37fDvN+ORZrCGmJr8abDv4Js0dlZ2QldGmkl8dxAoDbFYxUeNviKQOX3Fz+uxq16C1fkmtTd36I8rNsbKioN/4cB7eEWo2Qn2OkwHuAUyNJ3D2J6ThyYDifvIBiN7wNRXP85y7/2YsLgo3q9ZSQ17q/hhazbe5PvyfC18X0R6Fdrx/ka5m95G6dneav1rZI6AGbc+gtIz3K349Bh9fuhRa9aE2ON+sy5d/ip2HqpEi2x70m7HALwIDAQAB",
     "expectedExtensionId": "knhbfkhkepphmoplahjlhlallggiipeb"
 }

@@ -12,6 +12,7 @@ import type {SiteState} from './model/site-state';
 import {areAdjustmentsActiveOnPage, shouldExplainInactiveAdjustments} from './model/site-status';
 import {buildSiteThemeChange, buildSiteThemeReset, hasSiteTheme} from './model/site-theme';
 import type {ThemeAdjustmentKind} from './model/theme-adjustment';
+import TextOptions from './text-options';
 import ThemeModeSwitch from './theme-mode-switch';
 
 const ADJUSTMENT_KINDS: readonly ThemeAdjustmentKind[] = ['brightness', 'contrast', 'sepia', 'grayscale'];
@@ -40,6 +41,7 @@ export default function ThemeAdjustments({data, actions, siteState}: ThemeAdjust
             {ADJUSTMENT_KINDS.map((kind) => (
                 <AdjustmentSlider kind={kind} value={theme[kind]} onChange={(value) => changeSiteTheme({[kind]: value})} />
             ))}
+            <TextOptions theme={theme} onChange={changeSiteTheme} />
             {hasSiteTheme(data.settings.customThemes, tabUrl) ? (
                 <button class="theme-adjustments__reset" data-site-theme-reset onclick={() => actions.changeSettings(buildSiteThemeReset(data.settings.customThemes, tabUrl))}>
                     {getLocalMessage('reset_site_adjustments')}

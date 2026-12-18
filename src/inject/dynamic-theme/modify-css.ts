@@ -13,6 +13,7 @@ import {logWarn, logInfo} from '../utils/log';
 import {cssURLRegex, getCSSURLValue, getCSSBaseBath, getRuleMediaText} from './css-rules';
 import type {ImageDetails} from './image';
 import {getImageDetails, getFilteredImageURL, cleanImageProcessingCache, requestBlobURLCheck, isBlobURLCheckResultReady, tryConvertDataURLToBlobURL} from './image';
+import {applyMinFontSize} from './min-font-size';
 import {modifyBackgroundColor, modifyBorderColor, modifyForegroundColor, modifyGradientColor, modifyShadowColor, clearColorModificationCache} from './modify-colors';
 import {getSheetScope} from './style-scope';
 import type {CSSVariableModifier, VariablesStore} from './variables';
@@ -84,6 +85,8 @@ export function getModifiableCSSDeclaration(
         modifier = getColorSchemeModifier();
     } else if (property === 'scrollbar-color') {
         modifier = getScrollbarColorModifier(value);
+    } else if (property === 'font-size') {
+        modifier = (theme: Theme) => applyMinFontSize(value, theme.minFontSize);
     } else if (
         (
             property.includes('color') &&

@@ -3,10 +3,11 @@ import {applyColorMatrix, createFilterMatrix} from '../../generators/utils/matri
 import {getRegisteredColor, registerColor} from '../../inject/dynamic-theme/palette';
 import type {RGBA, HSLA} from '../../utils/color';
 import {parseColorWithCache, parseToHSLWithCache, rgbToHSL, hslToRGB, rgbToString, rgbToHexString} from '../../utils/color';
-import {isLegibleOn} from '../../utils/contrast';
+import {getMinTextContrast, isLegibleOn} from '../../utils/contrast';
 import {scale} from '../../utils/math';
 
 import {modifyLightBgHSL, modifyLightBorderHSL, modifyLightFgHSL, scaleGrayFromBlack, scaleGrayFromWhite} from './scheme-hsl';
+import {withMinContrast} from './text-contrast';
 
 
 type HSLModifyFunction = ((hsl: HSLA) => HSLA) | ((hsl: HSLA, pole: HSLA) => HSLA) | ((hsl: HSLA, pole: HSLA, anotherPole: HSLA) => HSLA);
@@ -42,6 +43,7 @@ export const themeCacheKeys: Array<keyof Theme> = [
     'darkSchemeTextColor',
     'lightSchemeBackgroundColor',
     'lightSchemeTextColor',
+    'textContrast',
 ];
 
 function getCacheId(rgb: RGBA, theme: Theme, poleA?: string, poleB?: string): string {
@@ -200,19 +202,21 @@ function modifyFgHSL({h, s, l, a}: HSLA, pole: HSLA): HSLA {
     return {h: hx, s, l: lx, a};
 }
 
-// Texto que já é legível no fundo base do modo fica com a cor original (só
-// os ajustes de brilho, contraste etc. valem); o resto é recolorido.
-function isLegibleOnBase(rgb: RGBA, theme: Theme): boolean {
+// Texto que já tem o contraste mínimo escolhido (AA ou AAA) no fundo base do
+// modo fica com a cor original (só brilho, contraste etc. valem); o resto é
+// recolorido e levado até esse contraste.
+function isLegibleOnBase(rgb: RGBA, theme: Theme, minRatio: number): boolean {
     const base = parseColorWithCache(getBgPole(theme));
-    return base !== null && isLegibleOn(rgb, base);
+    return base !== null && isLegibleOn(rgb, base, minRatio);
 }
 
 function _modifyForegroundColor(rgb: RGBA, theme: Theme) {
-    if (isLegibleOnBase(rgb, theme)) {
+    const minRatio = getMinTextContrast(theme.textContrast);
+    if (isLegibleOnBase(rgb, theme, minRatio)) {
         return modifyColor(rgb, theme);
     }
-    const pole = getFgPole(theme);
-    return modifyColorWithCache(rgb, theme, theme.mode === 0 ? modifyLightFgHSL : modifyFgHSL, pole);
+    const modify = withMinContrast(theme.mode === 0 ? modifyLightFgHSL : modifyFgHSL, minRatio);
+    return modifyColorWithCache(rgb, theme, modify, getFgPole(theme), getBgPole(theme));
 }
 
 export function modifyForegroundColor(rgb: RGBA, theme: Theme, shouldRegisterColorVariable = true): string {

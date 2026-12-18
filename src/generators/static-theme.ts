@@ -2,7 +2,7 @@ import type {Theme, StaticTheme} from '../definitions';
 import {parseArray, formatArray} from '../utils/text';
 import {compareURLPatterns} from '../utils/url';
 
-import {createTextStyle} from './text-style';
+import {createTextStyle, hasTextStyle} from './text-style';
 import {formatSitesFixesConfig} from './utils/format';
 import {applyColorMatrix, createFilterMatrix} from './utils/matrix';
 import {parseSitesFixesConfig, getSitesFixesFor} from './utils/parse';
@@ -91,7 +91,7 @@ export default function createStaticStylesheet(config: Theme, url: string, isTop
         lines.push(...ruleGenerators.map((gen) => gen(siteTheme, theme)!));
     }
 
-    if (config.useFont || config.textStroke > 0) {
+    if (hasTextStyle(config)) {
         lines.push('/* Font */');
         lines.push(createTextStyle(config));
     }

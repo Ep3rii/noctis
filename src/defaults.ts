@@ -41,6 +41,9 @@ export const DEFAULT_THEME: Theme = {
     immediateModify: false,
     backgroundImages: 'smart',
     photoDimming: 0,
+    textContrast: 'aa',
+    lineHeight: 0,
+    minFontSize: 0,
 };
 
 export const DEFAULT_COLORSCHEME: ParsedColorSchemeConfig = {
