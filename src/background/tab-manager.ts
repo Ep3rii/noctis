@@ -8,6 +8,7 @@ import {getURLHostOrProtocol} from '../utils/url';
 import IconManager from './icon-manager';
 
 import {makeFirefoxHappy} from './make-firefox-happy';
+import {decideThemeUpdateTiming, isFrameThemeStale} from './theme-update-scheduling';
 import {findBackgroundFetchRejectionReason} from './utils/background-fetch-guard';
 import {ASSERT, logInfo, logWarn} from './utils/log';
 import type {FileLoader} from './utils/network';
@@ -92,6 +93,7 @@ export default class TabManager {
         TabManager.onColorSchemeChange = onColorSchemeChange;
         TabManager.getTabMessage = getTabMessage;
         TabManager.waitUntilReady = waitUntilReady;
+        chrome.tabs.onActivated.addListener(({tabId}) => TabManager.updateStaleFramesOfTab(tabId));
 
         const onMessage = (message: MessageCStoBG | MessageUItoBG, sender: chrome.runtime.MessageSender, sendResponse: (response: any) => any) => {
             if (isFirefox && makeFirefoxHappy(message, sender, sendResponse)) {
@@ -495,6 +497,9 @@ export default class TabManager {
     // this should be the expected behavior.
     static async sendMessage(onlyUpdateActiveTab = false): Promise<void> {
         TabManager.timestamp++;
+        // Persistido já: se o service worker reiniciar, abas adiadas ainda
+        // aparecem como desatualizadas e recebem o tema ao serem ativadas.
+        TabManager.stateManager.saveState();
 
         const activeTabHostname = onlyUpdateActiveTab ? getURLHostOrProtocol(await TabManager.getActiveTabURL()) : null;
 
@@ -507,27 +512,47 @@ export default class TabManager {
                     .forEach(async ([id, {url, documentId, scriptId, isTop}]) => {
                         const frameId = Number(id);
                         const tabURL = await TabManager.getTabURL(tab);
-
-                        // Check if hostname are equal when we only want to update active tab.
-                        if (onlyUpdateActiveTab && getURLHostOrProtocol(tabURL) !== activeTabHostname) {
+                        const updateTiming = decideThemeUpdateTiming({
+                            isTabActive: Boolean(tab.active),
+                            onlyUpdateActiveTab,
+                            isSameHostAsActiveTab: getURLHostOrProtocol(tabURL) === activeTabHostname,
+                        });
+                        // 'when-activated': o frame fica desatualizado (timestamp antigo)
+                        // e recebe o tema em updateStaleFramesOfTab ao ser ativado.
+                        if (updateTiming === 'when-activated') {
                             return;
                         }
-
-                        const message = TabManager.getTabMessage(tabURL, url!, isTop || false);
-                        message.scriptId = scriptId;
-
-                        if (tab.active && isTop) {
+                        if (updateTiming === 'now') {
+                            const message = TabManager.getTabMessage(tabURL, url!, isTop || false);
+                            message.scriptId = scriptId;
                             TabManager.sendDocumentMessage(tab!.id!, documentId!, message, frameId);
-                        } else {
-                            setTimeout(() => {
-                                TabManager.sendDocumentMessage(tab!.id!, documentId!, message, frameId);
-                            });
                         }
                         if (TabManager.tabs[tab.id!][frameId]) {
                             TabManager.tabs[tab.id!][frameId].timestamp = TabManager.timestamp;
                         }
                     });
             });
+    }
+
+    // Envia o tema atual aos frames que perderam atualizações enquanto a aba
+    // estava em segundo plano (ver decideThemeUpdateTiming).
+    private static async updateStaleFramesOfTab(tabId: number): Promise<void> {
+        await TabManager.stateManager.loadState();
+        const frames = TabManager.tabs[tabId];
+        if (!frames) {
+            return;
+        }
+        const tab = await chrome.tabs.get(tabId);
+        const tabURL = await TabManager.getTabURL(tab);
+        Object.entries(frames)
+            .filter(([, frame]) => (frame.state === DocumentState.ACTIVE || frame.state === DocumentState.PASSIVE) && isFrameThemeStale(frame.timestamp, TabManager.timestamp))
+            .forEach(([id, frame]) => {
+                const message = TabManager.getTabMessage(tabURL, frame.url!, frame.isTop || false);
+                message.scriptId = frame.scriptId;
+                TabManager.sendDocumentMessage(tabId, frame.documentId!, message, Number(id));
+                frame.timestamp = TabManager.timestamp;
+            });
+        TabManager.stateManager.saveState();
     }
 
     static canAccessTab(tab: chrome.tabs.Tab | null): boolean {
