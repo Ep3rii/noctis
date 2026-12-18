@@ -33,6 +33,7 @@ export default function ThemeAdjustments({data, actions, siteState}: ThemeAdjust
             <ThemeModeSwitch mode={theme.mode} onChange={(mode) => change({mode})} />
             <EngineChoiceSelect
                 choice={getSiteEngineChoice(data.settings.siteEngines, data.activeTab.url)}
+                globalEngine={data.settings.theme.engine}
                 isDisabled={siteState.status === 'protected' || siteState.status === 'local-files-forbidden'}
                 onChange={(choice) => actions.changeSettings({siteEngines: buildSiteEngineChange(data.settings.siteEngines, data.activeTab.url, choice)})}
             />

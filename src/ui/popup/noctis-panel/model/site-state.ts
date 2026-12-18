@@ -69,7 +69,8 @@ export function buildSiteState(input: SiteStateInput): SiteState {
     const isSiteDark = input.isEnabled &&
         isURLEnabled(activeTab.url, settings, activeTab, isAllowedFileSchemeAccess) &&
         Boolean(activeTab.isInjected);
-    const canToggle = !isFileForbidden && (
+    // Com o Noctis desligado em todos os sites, ligar um site não teria efeito.
+    const canToggle = input.isEnabled && !isFileForbidden && (
         settings.enableForProtectedPages ||
         (!activeTab.isProtected && !isTabPDF) ||
         Boolean(activeTab.isInjected)

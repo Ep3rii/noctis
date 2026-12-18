@@ -11,7 +11,7 @@ import AppearanceFontGroup from './appearance-font-group';
 import AppearanceImagesGroup from './appearance-images-group';
 import {ResetButton, Scheme} from './controls';
 
-// "Automático" é escolha do painel (por site); aqui define-se o padrão que ele usa.
+// "Padrão" é a opção do painel (por site) que segue este modo global.
 const DEFAULT_ENGINE_OPTIONS = ENGINE_CHOICE_OPTIONS.filter(({choice}) => choice !== 'auto');
 
 function AppearanceSubsection({title}: {title: string}, ...children: Malevic.Child[]): Malevic.Child {
@@ -32,7 +32,7 @@ export function AppearanceTab(props: ViewProps): Malevic.Child {
             <AppearanceSubsection title="Modo">
                 <Scheme isDark={theme.mode === 1} onChange={(isDark) => change({mode: isDark ? 1 : 0})} />
                 <label class="appearance-field">
-                    <span class="appearance-field__label">Modo de geração padrão (usado por "Automático")</span>
+                    <span class="appearance-field__label">Modo de geração padrão (usado por "Padrão" no painel)</span>
                     <select
                         class="appearance-field__select"
                         onchange={(event: Event & {target: HTMLSelectElement}) => change({engine: event.target.value as ThemeEngine})}

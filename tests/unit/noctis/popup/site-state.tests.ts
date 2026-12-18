@@ -37,8 +37,8 @@ describe('buildSiteState', () => {
         expect(siteState).toMatchObject({isSiteDark: false, canToggle: true, status: 'not-dark'});
     });
 
-    test('when Noctis is off everywhere the site reports "all-off"', () => {
-        expect(buildSiteState(buildInput({isEnabled: false}))).toMatchObject({isSiteDark: false, status: 'all-off'});
+    test('when Noctis is off everywhere the site switch is disabled ("all-off")', () => {
+        expect(buildSiteState(buildInput({isEnabled: false}))).toMatchObject({isSiteDark: false, canToggle: false, status: 'all-off'});
     });
 
     test('a protected browser page cannot be toggled', () => {
@@ -61,13 +61,13 @@ describe('buildSiteState', () => {
         expect(siteState).toMatchObject({canToggle: false, status: 'local-files-forbidden'});
     });
 
-    test('a page opened before Noctis was (re)loaded needs a reload, and the moon reloads it', () => {
+    test('a page opened before Noctis was (re)loaded needs a reload, and the switch reloads it', () => {
         const siteState = buildSiteState(buildInput({}, {isInjected: false}));
         expect(siteState).toMatchObject({isSiteDark: false, canToggle: true, status: 'needs-reload'});
         expect(getSiteMoonAction(siteState)).toBe('reload-tab');
     });
 
-    test('the moon toggles the site list for regular pages and enableForPDF for PDFs', () => {
+    test('the switch toggles the site list for regular pages and enableForPDF for PDFs', () => {
         expect(getSiteMoonAction(buildSiteState(buildInput()))).toBe('toggle-site');
         expect(getSiteMoonAction(buildSiteState(buildInput({}, {url: 'https://example.com/report.pdf'})))).toBe('toggle-pdf');
     });
