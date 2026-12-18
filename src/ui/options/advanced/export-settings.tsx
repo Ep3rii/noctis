@@ -16,11 +16,11 @@ export function ExportSettings(props: ViewProps): Malevic.Child {
                     onclick={exportSettings}
                     class="advanced__export-settings-button"
                 >
-                    Export Settings
+                    Exportar configurações
                 </Button>
             </ControlGroup.Control>
             <ControlGroup.Description>
-                Save settings to a JSON file
+                Salva as configurações num arquivo JSON
             </ControlGroup.Description>
         </ControlGroup>
     );

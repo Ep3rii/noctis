@@ -26,7 +26,7 @@ export function ClearSiteList(props: ViewProps): Malevic.Child {
 
     const dialog = store.isDialogVisible ? (
         <MessageBox
-            caption="Are you sure you want to remove all your sites from the list? You cannot restore them later"
+            caption="Remover todos os sites da lista? Não será possível recuperá-los."
             onOK={reset}
             onCancel={hideDialog}
         />
@@ -40,13 +40,13 @@ export function ClearSiteList(props: ViewProps): Malevic.Child {
                         <span class="clear-site-list-button__icon">
                             <DeleteIcon />
                         </span>
-                        Clear site list
+                        Limpar a lista
                     </span>
                     {dialog}
                 </Button>
             </ControlGroup.Control>
             <ControlGroup.Description>
-                Remove all sites from the list
+                Remove todos os sites da lista
             </ControlGroup.Description>
         </ControlGroup>
     );

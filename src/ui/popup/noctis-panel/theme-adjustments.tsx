@@ -7,7 +7,7 @@ import {getCurrentThemePreset} from '../../current-theme-preset';
 
 import AdjustmentSlider from './adjustment-slider';
 import EngineChoiceSelect from './engine-choice-select';
-import {getSiteEngineChoice} from './model/engine-choice';
+import {getSiteEngineChoice} from '../../engine-choice-options';
 import type {SiteState} from './model/site-state';
 import {buildSiteOnlyThemeToggle, hasSiteOnlyTheme} from './model/site-only-theme';
 import {areAdjustmentsActiveOnPage, shouldExplainInactiveAdjustments} from './model/site-status';

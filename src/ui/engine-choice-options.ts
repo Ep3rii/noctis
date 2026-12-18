@@ -1,6 +1,6 @@
-import {ThemeEngine} from '../../../../generators/theme-engines';
-import type {SiteEngineChoice, SiteEngineOverride} from '../../../../utils/site-theme-engine';
-import {findSiteEngineOverride} from '../../../../utils/site-theme-engine';
+import {ThemeEngine} from '../generators/theme-engines';
+import type {SiteEngineChoice, SiteEngineOverride} from '../utils/site-theme-engine';
+import {findSiteEngineOverride} from '../utils/site-theme-engine';
 
 export interface EngineChoiceOption {
     choice: SiteEngineChoice;

@@ -21,7 +21,7 @@ export function HotkeysTab(props: ViewProps): Malevic.Child {
                 />
             </ControlGroup.Control>
             <ControlGroup.Description>
-                Enable/disable the extension
+                Ligar e desligar o Noctis
             </ControlGroup.Description>
         </ControlGroup>
         <ControlGroup>
@@ -38,7 +38,7 @@ export function HotkeysTab(props: ViewProps): Malevic.Child {
                 />
             </ControlGroup.Control>
             <ControlGroup.Description>
-                Toggle the current website
+                Ligar e desligar o site atual
             </ControlGroup.Description>
         </ControlGroup>
     </div>;

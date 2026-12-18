@@ -13,11 +13,11 @@ export default function ResetButtonGroup(props: ViewProps) {
         <ControlGroup>
             <ControlGroup.Control>
                 <ResetButton onClick={reset}>
-                    Reset to defaults
+                    Voltar ao padrão
                 </ResetButton>
             </ControlGroup.Control>
             <ControlGroup.Description>
-                Restore current theme values to defaults
+                Volta o tema global aos valores padrão
             </ControlGroup.Description>
         </ControlGroup>
     );

@@ -14,7 +14,7 @@ interface ScrollbarEditorProps {
 
 export default function ScrollbarEditor(props: ScrollbarEditorProps) {
     return (
-        <ThemeControl label="Scrollbar">
+        <ThemeControl label="Barra de rolagem">
             <ColorDropDown
                 value={props.value}
                 colorSuggestion={'#959799'}

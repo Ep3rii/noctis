@@ -42,6 +42,8 @@ test('Settings Validation', () => {
         lightColorScheme: '',
         darkColorScheme: false,
         immediateModify: 1,
+        backgroundImages: 'blur',
+        photoDimming: 80,
     };
     themeValidation = validateTheme(wonkyTheme as any);
     expect(themeValidation.errors.length).toBeGreaterThan(0);
@@ -76,6 +78,8 @@ test('Settings Validation', () => {
             lightColorScheme: '',
             darkColorScheme: false,
             immediateModify: 1,
+            backgroundImages: 'blur',
+            photoDimming: 80,
         },
         presets: [
             {id: '', name: 'P1', urls: ['a.com'], theme: {brightness: 100}},
@@ -97,6 +101,7 @@ test('Settings Validation', () => {
             null,
         ],
         disabledFor: ['a.com', '', 'b.com'],
+        siteEngines: [{url: 'c.com', engine: 'cssFilter'}, {url: '', engine: 'cssFilter'}, {url: 'd.com', engine: 'rocket'}, null],
         enabledFor: {0: 'a.com', 1: 'b.com'},
         enabledByDefault: true,
         changeBrowserTheme: 1,
@@ -124,6 +129,7 @@ test('Settings Validation', () => {
     expect(wonkySet as any).toEqual({
         ...DEFAULT_SETTINGS,
         disabledFor: ['a.com', 'b.com'],
+        siteEngines: [{url: 'c.com', engine: 'cssFilter'}],
         presets: [{id: 'p5', name: 'P5', urls: ['a.com'], theme: {brightness: 100}}],
         customThemes: [{url: ['a.com'], theme: {brightness: 100}}],
     });
@@ -169,6 +175,8 @@ test('Settings Validation', () => {
             lightColorScheme: 'Lightness',
             darkColorScheme: 'Darkness',
             immediateModify: true,
+            backgroundImages: 'dim',
+            photoDimming: 20,
         },
         presets: [
             {id: 'p5', name: 'P5', urls: ['a.com'], theme: {brightness: 100} as Theme},
@@ -177,6 +185,7 @@ test('Settings Validation', () => {
             {url: ['a.com'], theme: {brightness: 100} as Theme},
         ],
         disabledFor: ['a.com', 'b.com'],
+        siteEngines: [{url: 'c.com', engine: ThemeEngine.cssFilter}],
         enabledFor: ['c.com'],
         enabledByDefault: false,
         changeBrowserTheme: true,

@@ -41,7 +41,7 @@ export function ImportSettings(props: ViewProps): Malevic.Child {
 
     const warningDialog = context.store.isWarningDialogVisible ? (
         <MessageBox
-            caption="Warning! Your current settings will be overwritten. Click OK to proceed."
+            caption="Atenção: as configurações atuais serão substituídas. Clique em OK para continuar."
             onOK={importSettings}
             onCancel={hideWarningDialog}
         />
@@ -55,14 +55,14 @@ export function ImportSettings(props: ViewProps): Malevic.Child {
                 const count = errors.length;
                 if (count) {
                     console.error('Could not validate imported settings', errors, result, content);
-                    showDialog(`The given file has incorrect JSON: ${count > 1 ? `${count} errors, including ${errors[0]}` : errors[0]}`);
+                    showDialog(`O arquivo tem configurações inválidas: ${count > 1 ? `${count} erros, entre eles ${errors[0]}` : errors[0]}`);
                     return;
                 }
                 props.actions.changeSettings(settings);
-                showDialog('Settings imported');
+                showDialog('Configurações importadas');
             } catch (err) {
                 console.error(err);
-                showDialog('Failed to read file');
+                showDialog('Não foi possível ler o arquivo (esperado um JSON de configurações exportado)');
             }
         });
     }
@@ -74,13 +74,13 @@ export function ImportSettings(props: ViewProps): Malevic.Child {
                     onclick={showWarningDialog}
                     class="advanced__import-settings-button"
                 >
-                    Import Settings
+                    Importar configurações
                     {dialog}
                     {warningDialog}
                 </Button>
             </ControlGroup.Control>
             <ControlGroup.Description>
-                Open settings from a JSON file
+                Carrega as configurações de um arquivo JSON
             </ControlGroup.Description>
         </ControlGroup>
     );

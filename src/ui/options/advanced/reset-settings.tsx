@@ -25,7 +25,7 @@ export function ResetSettings(props: ViewProps): Malevic.Child {
 
     const dialog = context.store.isDialogVisible ? (
         <MessageBox
-            caption="Are you sure you want to remove all your settings? You cannot restore them later"
+            caption="Apagar todas as suas configurações? Não será possível recuperá-las."
             onOK={reset}
             onCancel={hideDialog}
         />
@@ -35,12 +35,12 @@ export function ResetSettings(props: ViewProps): Malevic.Child {
         <ControlGroup>
             <ControlGroup.Control>
                 <ResetButton onClick={showDialog}>
-                    Reset settings
+                    Redefinir configurações
                     {dialog}
                 </ResetButton>
             </ControlGroup.Control>
             <ControlGroup.Description>
-                Restore settings to defaults
+                Volta todas as configurações ao padrão
             </ControlGroup.Description>
         </ControlGroup>
     );

@@ -1,14 +1,63 @@
 @import "../../theme";
-@import "./collapsible-panel";
 @import "./controls/theme-control";
-@import "./controls/mode";
 
 .appearance-tab {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
     .theme-control:not(:first-child) {
         margin-top: @indent-small;
     }
+}
 
-    .reset-button {
-        margin-top: @indent-small;
+.appearance-subsection {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    &__title {
+        color: @noctis-mist;
+        font-size: @size-text-large;
+        font-weight: bold;
+        margin: 0;
     }
+}
+
+.appearance-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+
+    &__label {
+        color: @noctis-mist;
+        font-size: @size-text-normal;
+    }
+
+    &__select {
+        background-color: @noctis-night;
+        border: 1px solid @noctis-line;
+        border-radius: 0.375rem;
+        color: @noctis-mist;
+        font-size: @size-text-normal;
+        height: 2rem;
+        padding: 0 0.5rem;
+    }
+
+    &__range {
+        accent-color: @noctis-moonlight;
+        width: 100%;
+    }
+
+    &__note {
+        color: @noctis-haze;
+        font-size: @size-text-small;
+        margin: 0;
+    }
+}
+
+.appearance-images {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
 }

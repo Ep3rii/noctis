@@ -112,7 +112,7 @@ export function SiteList(props: SiteListProps): Malevic.Child {
                 </div>
             </ControlGroup.Control>
             <ControlGroup.Description class="site-list-group__description">
-                Type in the domain name and press Enter
+                Digite o domínio e pressione Enter
             </ControlGroup.Description>
         </ControlGroup>
     );

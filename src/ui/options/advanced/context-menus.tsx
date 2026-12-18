@@ -31,10 +31,10 @@ export function ContextMenus(props: ViewProps): Malevic.Child {
     return isMobile ? null : (
         <CheckButton
             checked={props.data.settings.enableContextMenus}
-            label="Use context menus"
+            label="Menu do botão direito"
             description={props.data.settings.enableContextMenus ?
-                'Context menu integration is enabled' :
-                'Context menu integration is disabled'}
+                'O Noctis aparece no menu do botão direito' :
+                'O Noctis não aparece no menu do botão direito'}
             onChange={onContextMenusChange}
         />
     );

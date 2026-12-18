@@ -12,10 +12,10 @@ export function EnableForProtectedPages(props: ViewProps): Malevic.Child {
         <CheckButton
             checked={props.data.settings.enableForProtectedPages}
             onChange={onEnableForProtectedPages}
-            label={'Enable on restricted pages'}
+            label={'Ativar em páginas restritas'}
             description={props.data.settings.enableForProtectedPages ?
-                'You should enable it in browser flags too' :
-                'Disabled for web store and other pages'}
+                'Também é preciso liberar isso nas flags do Chrome' :
+                'Desligado na Chrome Web Store e em outras páginas restritas'}
         />
     );
 }

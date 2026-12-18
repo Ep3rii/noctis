@@ -15,7 +15,7 @@ interface BgColorEditorProps {
 
 export default function BackgroundColorEditor(props: BgColorEditorProps) {
     return (
-        <ThemeControl label="Background">
+        <ThemeControl label="Fundo">
             <ColorPicker
                 color={props.value}
                 onChange={props.onChange}

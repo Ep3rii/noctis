@@ -17,7 +17,7 @@ export function DevTools(): Malevic.Child {
                 </NavButton>
             </ControlGroup.Control>
             <ControlGroup.Description>
-                Make a fix for a website
+                Escreva correções de CSS para um site específico
             </ControlGroup.Description>
         </ControlGroup>
     );

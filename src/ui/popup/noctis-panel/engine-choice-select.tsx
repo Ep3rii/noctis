@@ -3,7 +3,7 @@ import {m} from 'malevic';
 import {getLocalMessage} from '../../../utils/locales';
 import type {SiteEngineChoice} from '../../../utils/site-theme-engine';
 
-import {ENGINE_CHOICE_OPTIONS} from './model/engine-choice';
+import {ENGINE_CHOICE_OPTIONS} from '../../engine-choice-options';
 
 interface EngineChoiceSelectProps {
     choice: SiteEngineChoice;

@@ -15,7 +15,7 @@ interface TextColorEditorProps {
 
 export default function TextColorEditor(props: TextColorEditorProps) {
     return (
-        <ThemeControl label="Text">
+        <ThemeControl label="Texto">
             <ColorPicker
                 color={props.value}
                 onChange={props.onChange}

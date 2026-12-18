@@ -14,7 +14,7 @@ interface SelectionEditorProps {
 
 export default function SelectionColorEditor(props: SelectionEditorProps) {
     return (
-        <ThemeControl label="Selection">
+        <ThemeControl label="Seleção de texto">
             <ColorDropDown
                 value={props.value}
                 colorSuggestion={'#005ccc'}

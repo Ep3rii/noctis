@@ -11,10 +11,10 @@ export function EnableForPDF(props: ViewProps): Malevic.Child {
     return (
         <CheckButton
             checked={props.data.settings.enableForPDF}
-            label="Enable for PDF files"
+            label="Escurecer PDFs"
             description={props.data.settings.enableForPDF ?
-                'Enabled for PDF documents' :
-                'Disabled for PDF documents'}
+                'PDFs abertos no Chrome são escurecidos' :
+                'PDFs ficam como estão'}
             onChange={onInvertPDFChange}
         />
     );

@@ -16,7 +16,7 @@ export default function ColorSchemeDropDown(props: ColorSchemeDropDownProps) {
     }
 
     return (
-        <ThemeControl label="Color Scheme">
+        <ThemeControl label="Esquema de cores">
             <DropDown
                 selected={props.selected}
                 options={props.values}

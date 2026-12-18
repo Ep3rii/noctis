@@ -1,9 +1,7 @@
 import {m} from 'malevic';
-import {getContext} from 'malevic/dom';
 
 import type {ViewProps} from '../../../definitions';
 import {Overlay} from '../../controls';
-import {AdvancedIcon, HelpIcon, KeyboardIcon, ListIcon, SettingsIcon, WatchIcon} from '../../icons';
 import {AboutTab} from '../about/about-tab';
 import {AdvancedTab} from '../advanced/advanced-tab';
 import {AppearanceTab} from '../appearance/appearance-tab';
@@ -11,51 +9,45 @@ import {AutomationTab} from '../automation/automation-tab';
 import {GeneralTab} from '../general/general-tab';
 import {HotkeysTab} from '../hotkeys/hotkeys-tab';
 import {SiteListTab} from '../site-list/site-list-tab';
-import TabPanel from '../tab-panel/tab-panel';
 
-type BodyProps = ViewProps;
+import SettingsSection from './settings-section';
 
-export default function Body(props: BodyProps): Malevic.Child {
-    const context = getContext();
-    const store = context.getStore({activeTabId: 'general'});
+interface SettingsSectionEntry {
+    sectionId: string;
+    title: string;
+    summary: string;
+    render: (props: ViewProps) => Malevic.Child;
+}
 
-    function onSettingsTabChange(tabId: string) {
-        store.activeTabId = tabId;
-        context.refresh();
-    }
+// Ordem = ordem de uso: primeiro o que vale para todos os sites, depois o
+// visual, as exceções por site e, por fim, o que raramente se muda.
+const SETTINGS_SECTIONS: readonly SettingsSectionEntry[] = [
+    {sectionId: 'geral', title: 'Geral', summary: 'Onde o Noctis age e como trata sites que já são escuros.', render: (props) => <GeneralTab {...props} />},
+    {sectionId: 'aparencia', title: 'Aparência', summary: 'Modo de geração, imagens, cores e fonte do tema global.', render: (props) => <AppearanceTab {...props} />},
+    {sectionId: 'sites', title: 'Sites', summary: 'Exceções: sites que não são escurecidos, ou os únicos que são.', render: (props) => <SiteListTab {...props} />},
+    {sectionId: 'automacao', title: 'Automação', summary: 'Ligar e desligar sozinho por horário, localização ou modo do sistema.', render: (props) => <AutomationTab {...props} />},
+    {sectionId: 'atalhos', title: 'Atalhos', summary: 'Teclas para ligar o Noctis ou o site atual.', render: (props) => <HotkeysTab {...props} />},
+    {sectionId: 'avancado', title: 'Avançado', summary: 'Sincronização, backup das configurações e ferramentas.', render: (props) => <AdvancedTab {...props} />},
+    {sectionId: 'sobre', title: 'Sobre', summary: 'Versão instalada.', render: () => <AboutTab />},
+];
 
-    const now = new Date();
-    const autoIcon = <WatchIcon hours={now.getHours()} minutes={now.getMinutes()} color="currentColor" />;
-
+export default function Body(props: ViewProps): Malevic.Child {
     return (
-        <body>
-            <header>
-                <img id="logo" src="../assets/images/noctis-wordmark.svg" alt="Noctis" />
-                <h1 id="title">Settings</h1>
-            </header>
-            <TabPanel activeTabId={store.activeTabId} onTabChange={onSettingsTabChange}>
-                <TabPanel.Tab id="general" label="General" icon={<SettingsIcon />} iconClass="settings-icon-general">
-                    <GeneralTab {...props} />
-                </TabPanel.Tab>
-                <TabPanel.Tab id="appearance" label="Appearance" icon={<SettingsIcon />} iconClass="settings-icon-appearance">
-                    <AppearanceTab {...props} />
-                </TabPanel.Tab>
-                <TabPanel.Tab id="site-list" label="Site List" icon={<ListIcon />} iconClass="settings-icon-list">
-                    <SiteListTab {...props} />
-                </TabPanel.Tab>
-                <TabPanel.Tab id="automation" label="Automation" icon={autoIcon} iconClass="settings-icon-auto">
-                    <AutomationTab {...props} />
-                </TabPanel.Tab>
-                <TabPanel.Tab id="hotkeys" label="Hotkeys" icon={<KeyboardIcon />} iconClass="settings-icon-hotkeys">
-                    <HotkeysTab {...props} />
-                </TabPanel.Tab>
-                <TabPanel.Tab id="advanced" label="Advanced" icon={<AdvancedIcon />} iconClass="settings-icon-advanced">
-                    <AdvancedTab {...props} />
-                </TabPanel.Tab>
-                <TabPanel.Tab id="about" label="About" icon={<HelpIcon />} iconClass="settings-icon-about">
-                    <AboutTab />
-                </TabPanel.Tab>
-            </TabPanel>
+        <body class="settings-page">
+            <nav class="settings-nav" aria-label="Seções das configurações">
+                <img class="settings-nav__wordmark" src="../assets/images/noctis-wordmark.svg" alt="Noctis" />
+                <span class="settings-nav__heading">Configurações</span>
+                {SETTINGS_SECTIONS.map(({sectionId, title}) => (
+                    <a class="settings-nav__link" href={`#${sectionId}`}>{title}</a>
+                ))}
+            </nav>
+            <main class="settings-content">
+                {SETTINGS_SECTIONS.map(({sectionId, title, summary, render}) => (
+                    <SettingsSection sectionId={sectionId} title={title} summary={summary}>
+                        {render(props)}
+                    </SettingsSection>
+                ))}
+            </main>
             <Overlay />
         </body>
     );

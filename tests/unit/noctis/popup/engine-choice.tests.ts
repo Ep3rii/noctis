@@ -1,5 +1,5 @@
 import {ThemeEngine} from '../../../../src/generators/theme-engines';
-import {ENGINE_CHOICE_OPTIONS, getSiteEngineChoice} from '../../../../src/ui/popup/noctis-panel/model/engine-choice';
+import {ENGINE_CHOICE_OPTIONS, getSiteEngineChoice} from '../../../../src/ui/engine-choice-options';
 
 describe('engine choice', () => {
     test('a site without override shows "auto"', () => {

@@ -6,7 +6,7 @@ import ThemeControl from './theme-control';
 
 export default function TextStroke(props: {value: number; onChange: (v: number) => void}) {
     return (
-        <ThemeControl label="Text stroke">
+        <ThemeControl label="Contorno do texto">
             <Slider
                 value={props.value}
                 min={0}

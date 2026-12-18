@@ -24,7 +24,7 @@ export default function MessageBox(props: MessageBoxProps) {
                     </Button>
                     {props.hideCancel ? null :
                         <Button class="message-box__button message-box__button-cancel" onclick={props.onCancel}>
-                            Cancel
+                            Cancelar
                         </Button>
                     }
                 </div>

@@ -13,7 +13,7 @@ interface FontPickerProps {
 
 export default function FontPicker(props: FontPickerProps) {
     return (
-        <ThemeControl label="Font name">
+        <ThemeControl label="Nome da fonte">
             <Select
                 class={{
                     'font-picker': true,

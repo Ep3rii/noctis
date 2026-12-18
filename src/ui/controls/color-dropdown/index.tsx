@@ -27,9 +27,9 @@ export default function ColorDropDown(props: ColorDropDownProps) {
     const store: ColorDropDownStore = context.store;
 
     const labels = {
-        DEFAULT: 'Default',
-        AUTO: 'Auto',
-        CUSTOM: 'Custom',
+        DEFAULT: 'Padrão',
+        AUTO: 'Automático',
+        CUSTOM: 'Personalizado',
     };
 
     const dropDownOptions = [

@@ -11,10 +11,10 @@ export function SyncSettings(props: ViewProps): Malevic.Child {
     return (
         <CheckButton
             checked={props.data.settings.syncSettings}
-            label="Enable settings sync"
+            label="Sincronizar com a conta Google"
             description={props.data.settings.syncSettings ?
-                'Synchronized across devices' :
-                'Not synchronized across devices'}
+                'As configurações vão para os navegadores logados na sua conta' :
+                'As configurações ficam só neste computador'}
             onChange={onSyncSettingsChange}
         />
     );

@@ -11,10 +11,10 @@ export function DetectDarkTheme(props: ViewProps): Malevic.Child {
     return (
         <CheckButton
             checked={props.data.settings.detectDarkTheme}
-            label="Detect dark theme"
+            label="Respeitar sites que já são escuros"
             description={props.data.settings.detectDarkTheme ?
-                `Will not override website's dark theme` :
-                `Will override website's dark theme`}
+                'Sites com tema escuro próprio ficam como estão. Para escurecer um deles mesmo assim, toque na lua no painel.' :
+                'O Noctis escurece todos os sites, mesmo os que já têm tema escuro próprio'}
             onChange={onDetectDarkThemeChange}
         />
     );

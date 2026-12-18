@@ -11,10 +11,10 @@ export function ChangeBrowserTheme(props: ViewProps): Malevic.Child {
     return (
         <CheckButton
             checked={props.data.settings.changeBrowserTheme}
-            label="Change browser theme"
+            label="Mudar o tema do navegador"
             description={props.data.settings.changeBrowserTheme ?
-                'Custom browser theme is active' :
-                'Default browser theme is active'}
+                'Tema do navegador personalizado' :
+                'Tema padrão do navegador'}
             onChange={onBrowserThemeChange}
         />
     );

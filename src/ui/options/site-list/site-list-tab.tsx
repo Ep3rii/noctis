@@ -17,8 +17,8 @@ export function SiteListTab(props: ViewProps): Malevic.Child {
     }
 
     const label = enabledByDefault ?
-        'Disable on these websites' :
-        'Enable on these websites';
+        'Não escurecer estes sites' :
+        'Escurecer só estes sites';
 
     const sites = enabledByDefault
         ? settings.disabledFor

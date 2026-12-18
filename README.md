@@ -4,23 +4,27 @@ Extensão do Chrome que aplica modo escuro a todos os sites. É uma releitura in
 
 - **Nome no Chrome:** Noctis
 - **ID fixo:** `knhbfkhkepphmoplahjlhlallggiipeb`
-- **Versão:** 1.1.0
+- **Versão:** 1.2.0
 - **Ícone:** lua crescente sobre um disco azul-noite
 
-## Painel e opções
+## Painel e configurações
 
 O painel do botão da extensão segue a ordem "site primeiro":
 
-- **Modo geral:** Ligado, Automático ou Desligado. "Automático" segue o modo escuro do sistema, ou a agenda configurada em Opções → Automation.
-- **A lua** é o interruptor do site atual: cheia quando a página está escura, minguante quando não está. Abaixo dela aparecem o site e o estado.
-- **Ajustes:** modo Escuro/Claro, brilho, contraste, sépia e tons de cinza, com "Ajustes só para este site" para criar um tema próprio do site.
-- **Rodapé:** todas as configurações, exportar o CSS do site (motor dinâmico) e a versão.
+- **Modo geral:** Ligado, Automático ou Desligado. "Automático" segue o modo escuro do sistema, ou a agenda configurada em Configurações → Automação.
+- **A lua** é o interruptor do site atual: cheia quando a página está escura, minguante quando não está. Ao clicar, ela muda na hora e mostra "Aplicando…" até a página acompanhar; cliques repetidos nesse intervalo são ignorados.
+- **Estados explicados:** site já escuro por conta própria ("toque na lua para escurecer mesmo assim"), aba aberta antes de recarregar a extensão (a lua recarrega a aba) e site desligado (os ajustes ficam esmaecidos e uma linha explica por quê).
+- **Ajustes:** modo Escuro/Claro, modo de geração do site, brilho, contraste, sépia, tons de cinza e "Ajustes só para este site".
+- **Modo de geração:** Automático (usa o padrão das Configurações), Equilibrado (dinâmico), Rápido (filtro), Cores fiéis (filtro+) e Leve (estático). A escolha vale só para o site atual (`siteEngines`).
 
-Cores, fonte, motor de tema e redefinição ficam em Opções → Appearance. A lista de sites, a automação e os atalhos continuam nas outras abas das Opções.
+As **Configurações** são uma página única em português, com índice lateral: Geral, Aparência, Sites, Automação, Atalhos, Avançado e Sobre.
 
-As configurações ficam só neste computador por padrão. A sincronização com a conta Google pode ser ligada em Opções → Advanced.
+- **Geral → "Respeitar sites que já são escuros":** deixa como estão os sites com tema escuro próprio.
+- **Aparência → Imagens e fundos:** imagens de fundo Inteligente (padrão), Escurecer (mantém as imagens, mais escuras) ou Preservar (não altera), e escurecer fotos e vídeos de 0 a 50%. Valem no modo Equilibrado. A decisão sobre imagens de fundo fica em [background-image-treatment.ts](src/inject/dynamic-theme/background-image-treatment.ts).
 
-O código do painel fica em [src/ui/popup/noctis-panel/](src/ui/popup/noctis-panel/). As regras (modo geral, estado do site, ajustes, tema do site) estão em funções puras em `model/`, com testes em [tests/unit/noctis/popup/](tests/unit/noctis/popup/).
+As configurações ficam só neste computador por padrão. A sincronização com a conta Google pode ser ligada em Configurações → Avançado.
+
+O código do painel fica em [src/ui/popup/noctis-panel/](src/ui/popup/noctis-panel/), com as regras em funções puras (`model/`) testadas em [tests/unit/noctis/popup/](tests/unit/noctis/popup/).
 
 ## Independência do projeto original
 
@@ -28,7 +32,7 @@ O Noctis não faz contato com a infraestrutura do Dark Reader:
 
 - as correções de sites (`src/config/`) vêm embutidas e não são sincronizadas;
 - não há notícias, página de desinstalação, página de ajuda aberta na instalação, ativação paga nem links de doação;
-- as páginas da extensão não têm links externos. A CSP declara `navigate-to 'self'`, mas o Chrome atual ignora essa diretiva; quem garante a ausência de links é o teste abaixo;
+- as páginas da extensão não têm links externos. A CSP declara `navigate-to 'self'`, mas o Chrome ignora essa diretiva (registra "Unrecognized Content-Security-Policy directive"); quem garante a ausência de links é o teste abaixo;
 - o git não tem remote do projeto original.
 
 O teste [tests/unit/noctis/noctis-independence.tests.ts](tests/unit/noctis/noctis-independence.tests.ts) varre `src/` e `tasks/` e falha se voltar algum endereço do projeto original, ou a marca em textos, nomes de arquivos exportados e ids (`Dark Reader`, `Dark-Reader`, `'DarkReader-...'`).
@@ -111,3 +115,4 @@ A cada melhoria, atualize `extensionVersion` e `versionName` em `src/noctis/noct
 | 1.0.0 | Releitura inicial: identidade Noctis, ícones próprios, sem dependência do projeto original |
 | 1.0.1 | Arquivos exportados com nome Noctis, segunda barreira para fetch de outras origens, CI, limpeza de código órfão |
 | 1.1.0 | Painel novo "site primeiro" com a lua como interruptor, aba Appearance nas Opções, paleta Noctis em toda a interface, sincronização desligada por padrão, remoção do modo Plus e dos alvos não MV3, barreira de fetch testada de ponta a ponta |
+| 1.2.0 | Lua com resposta imediata, estados explicados no painel, modo de geração por site com nomes simples, imagens de fundo e fotos configuráveis, Configurações em página única em português |

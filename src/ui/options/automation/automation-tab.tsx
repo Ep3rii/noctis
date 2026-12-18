@@ -162,13 +162,13 @@ export function AutomationTab(props: ViewProps): Malevic.Child {
                     onChange={(selected: any) => changeAutomationBehavior(selected)}
                     selected={props.data.settings.automation.behavior}
                     options={[
-                        {id: 'OnOff', content: 'Toggle on/off'},
-                        {id: 'Scheme', content: 'Toggle dark/light'},
+                        {id: 'OnOff', content: 'Ligar e desligar'},
+                        {id: 'Scheme', content: 'Alternar escuro e claro'},
                     ]}
                 />
             </ControlGroup.Control>
             <ControlGroup.Description>
-                Automation behavior
+                O que a automação faz
             </ControlGroup.Description>
         </ControlGroup>
     </div>;
