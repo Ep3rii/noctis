@@ -1,7 +1,7 @@
 # Barreira de qualidade do Noctis: todo push e pull request precisa passar
-# em tipos, lint, testes unitários, testes do motor de tema e build.
-# Os testes de ponta a ponta (tests/browser) abrem um Chrome com janela e
-# continuam manuais: npm run test:chrome-mv3.
+# em tipos, lint, testes unitários, do motor de tema, de ponta a ponta e build.
+# Os testes de ponta a ponta abrem um Chrome com janela; no CI ele roda numa
+# tela virtual (xvfb-run).
 name: Verificação
 
 on:
@@ -39,6 +39,9 @@ jobs:
         run: node --max-old-space-size=3072 node_modules/karma/bin/karma start ./tests/inject/karma.conf.cjs --ci
         env:
           CHROME_TEST: '1'
+
+      - name: Testes de ponta a ponta (extensão carregada no Chrome)
+        run: xvfb-run --auto-servernum npm run test:chrome-mv3
 
       - name: Build de release (Chrome MV3)
         run: npm run build -- --chrome-mv3

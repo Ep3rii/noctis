@@ -418,6 +418,7 @@ export default class CustomJestEnvironment extends TestEnvironment {
                 changeChromeStorage: async (region, data) => await sendToBackground('changeChromeStorage', {region, data}),
                 getChromeStorage: async (region, keys) => await sendToBackground('getChromeStorage', {region, keys}),
                 getManifest: async () => await sendToBackground('getManifest'),
+                setFetchGuardEnabled: async (isEnabled) => await sendToBackground('setFetchGuardEnabled', isEnabled),
                 getColorScheme: async () => {
                     return await sendToBackground('firefox-getColorScheme');
                 },

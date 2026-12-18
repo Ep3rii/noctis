@@ -38,7 +38,7 @@ O teste de independência falha se a lista vier com `darkreader.org` em `dark-si
 Para escurecer CSS e imagens de outros domínios, o background baixa esses arquivos a pedido do content script. Duas barreiras usam a mesma regra ([src/utils/public-internet-host.ts](src/utils/public-internet-host.ts)): só passam pedidos para a mesma origem da página ou para hosts públicos em https sem porta.
 
 - No content script: `shouldIgnoreCors`, que também limita a 16 hosts por página.
-- No background: [background-fetch-guard.ts](src/background/utils/background-fetch-guard.ts), que usa a origem informada pelo Chrome (`sender.origin`), não a mensagem. Cada recusa gera um log `background_fetch_rejected` nos builds de debug.
+- No background: [background-fetch-guard.ts](src/background/utils/background-fetch-guard.ts), que usa a origem informada pelo Chrome (`sender.origin`), não a mensagem. Cada recusa gera um log `background_fetch_rejected` nos builds de debug. Nos builds de teste ela começa desligada, porque os servidores de teste usam portas locais; o teste [background-fetch-guard.tests.ts](tests/browser/dynamic/background-fetch-guard.tests.ts) a liga e cobre o caminho de produção.
 
 Risco residual conhecido: um host de intranet com nome e certificado públicos e conteúdo sem login pode ser lido pela página. Os cookies nunca são enviados para outras origens.
 
@@ -79,7 +79,7 @@ powershell -ExecutionPolicy Bypass -File tasks/noctis/generate-noctis-icons.ps1
 | `npm run lint` | Lint de `src/`, `tasks/` e `tests/` | sim |
 | `npm run test:unit` | Testes unitários, incluindo identidade e independência | sim |
 | `CHROME_TEST=1 npx karma start tests/inject/karma.conf.cjs --ci` | Motor de tema no Chrome headless | sim |
-| `npm run test:chrome-mv3` | Ponta a ponta com a extensão carregada (abre janelas do Chrome) | não, rodar antes de cada versão |
+| `npm run test:chrome-mv3` | Ponta a ponta com a extensão carregada (abre janelas do Chrome), incluindo a barreira de fetch ligada | sim, com `xvfb-run` |
 
 O CI fica em [.github/workflows/verificacao.yml](.github/workflows/verificacao.yml) e roda em todo push.
 

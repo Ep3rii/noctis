@@ -68,12 +68,23 @@ export default class TabManager {
     private static tabs: TabManagerState['tabs'];
     private static stateManager: StateManager<TabManagerState>;
     private static fileLoader: FileLoader | null = null;
+    // Builds de teste servem páginas e CSS de outras origens em portas locais,
+    // então a barreira começa desligada neles; o teste de ponta a ponta
+    // background-fetch-guard.tests.ts a liga para cobrir o caminho de produção.
+    private static isFetchGuardEnabled = !__TEST__;
     private static onColorSchemeChange: TabManagerOptions['onColorSchemeChange'];
     private static getTabMessage: TabManagerOptions['getTabMessage'];
     private static waitUntilReady: TabManagerOptions['waitUntilReady'];
     private static ready = false;
     private static timestamp: TabManagerState['timestamp'];
     private static readonly LOCAL_STORAGE_KEY = 'TabManager-state';
+
+    static setFetchGuardEnabledForTesting(isEnabled: boolean): void {
+        if (!__TEST__) {
+            throw new Error(`setFetchGuardEnabledForTesting só existe em builds de teste; recebido isEnabled=${isEnabled}.`);
+        }
+        TabManager.isFetchGuardEnabled = isEnabled;
+    }
 
     static init({getConnectionMessage, onColorSchemeChange, getTabMessage, waitUntilReady}: TabManagerOptions): void {
         TabManager.stateManager = new StateManager<TabManagerState>(TabManager.LOCAL_STORAGE_KEY, this, {tabs: {}, timestamp: 0}, logWarn);
@@ -254,9 +265,7 @@ export default class TabManager {
                         }
                     }
                     const {url, responseType, mimeType, origin} = message.data;
-                    // Builds de teste servem páginas e CSS de outra origem em portas locais;
-                    // a regra é coberta por testes unitários (background-fetch-guard.tests.ts).
-                    const rejectionReason = __TEST__ ? null : findBackgroundFetchRejectionReason(url, sender.origin);
+                    const rejectionReason = TabManager.isFetchGuardEnabled ? findBackgroundFetchRejectionReason(url, sender.origin) : null;
                     if (rejectionReason) {
                         logWarn({event: 'background_fetch_rejected', tabId: sender.tab?.id, frameId: sender.frameId, reason: rejectionReason});
                         sendResponse({error: rejectionReason});

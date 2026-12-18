@@ -6,6 +6,7 @@ import {isFirefox} from '../utils/platform';
 
 import {Extension} from './extension';
 import {makeChromiumHappy} from './make-chromium-happy';
+import TabManager from './tab-manager';
 import {ASSERT} from './utils/log';
 import {sendLog} from './utils/sendLog';
 
@@ -40,6 +41,10 @@ type TestMessage = {
 } | {
     type: 'firefox-emulateColorScheme';
     data: ColorScheme;
+    id: number;
+} | {
+    type: 'setFetchGuardEnabled';
+    data: boolean;
     id: number;
 };
 
@@ -161,6 +166,10 @@ if (__TEST__) {
                     respond(data);
                     break;
                 }
+                case 'setFetchGuardEnabled':
+                    TabManager.setFetchGuardEnabledForTesting(message.data);
+                    respond();
+                    break;
                 case 'changeChromeStorage': {
                     const region = message.data.region;
                     chrome.storage[region].set(message.data.data, () => respond());

@@ -29,6 +29,7 @@ declare global {
         getColorScheme: () => Promise<ColorScheme>;
         getChromeStorage: (region: 'local' | 'sync' | 'session', keys: string[]) => Promise<{[key: string]: any}>;
         getManifest: () => Promise<chrome.runtime.Manifest>;
+        setFetchGuardEnabled: (isEnabled: boolean) => Promise<void>;
         onDownload: (callback: (p: {ok: boolean}) => void) => void;
         emulateColorScheme: (colorScheme: ColorScheme) => Promise<void>;
     };
