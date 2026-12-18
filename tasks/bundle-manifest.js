@@ -15,26 +15,16 @@ async function readNoctisIdentity() {
 }
 
 async function patchManifest(platform, debug, watch, test) {
-    const isMV2 = platform === PLATFORM.CHROMIUM_MV2 || platform === PLATFORM.CHROMIUM_MV2_PLUS;
-    const isMV3 = platform === PLATFORM.CHROMIUM_MV3 || platform === PLATFORM.CHROMIUM_MV3_PLUS;
-    const isPlus = platform === PLATFORM.CHROMIUM_MV2_PLUS || platform === PLATFORM.CHROMIUM_MV3_PLUS;
-
-    const manifest = await readJSON(absolutePath('src/manifest.json'));
-    const manifestPatch = isMV2 ? {} : await readJSON(absolutePath(`src/manifest-${platform.replace('-plus', '')}.json`));
-    const manifestExtras = isPlus ? await readJSON(absolutePath(`src/plus/manifest.json`)) : {};
-    const patched = {...manifest, ...manifestPatch, ...manifestExtras};
-    if (isMV3) {
-        patched.browser_action = undefined;
-    }
+    const patched = await readJSON(absolutePath('src/manifest.json'));
     if (debug) {
         patched.version = '1';
         patched.description = `Debug build, platform: ${platform}, watch: ${watch ? 'yes' : 'no'}.`;
     }
-    if (debug && !test && isMV3) {
+    if (debug && !test) {
         patched.permissions.push('tabs');
     }
-    if (debug && (isMV2 || isMV3)) {
-        patched.version_name = isPlus ? 'Debug Plus' : 'Debug';
+    if (debug) {
+        patched.version_name = 'Debug';
     }
     // Needed to test settings export and CSS theme export via a download
     if (test || debug) {

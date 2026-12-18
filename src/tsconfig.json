@@ -22,9 +22,6 @@
         "ignoreDeprecations": "6.0",
         "jsx": "react",
         "jsxFactory": "m",
-        "noEmit": true,
-        "paths": {
-            "@plus/*": ["./stubs/*"]
-        }
+        "noEmit": true
     }
 }

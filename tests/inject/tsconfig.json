@@ -26,9 +26,6 @@
         "noEmitOnError": true,
         "strictPropertyInitialization": false,
         "baseUrl": "../../src",
-        "paths": {
-            "@plus/*": ["stubs/*"]
-        },
         "ignoreDeprecations": "6.0",
     },
     "exclude": [

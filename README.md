@@ -18,6 +18,8 @@ O Noctis não faz contato com a infraestrutura do Dark Reader:
 
 O teste [tests/unit/noctis/noctis-independence.tests.ts](tests/unit/noctis/noctis-independence.tests.ts) varre `src/` e `tasks/` e falha se voltar algum endereço do projeto original, ou a marca em textos, nomes de arquivos exportados e ids (`Dark Reader`, `Dark-Reader`, `'DarkReader-...'`).
 
+O Noctis é construído só para Chrome com Manifest V3 (`npm run build` gera `build/release/chrome-mv3`). O código herdado ainda tem ramos para Firefox, Thunderbird e MV2, protegidos por constantes de compilação (`__FIREFOX_MV2__`, `__THUNDERBIRD__`, `__CHROMIUM_MV2__`) que o build fixa em `false`, então o bundler descarta esses trechos.
+
 Os identificadores técnicos herdados (`--darkreader-*`, `data-darkreader-*`, `darkreader--*`, `window.DarkReader`, os arquivos `dr_*.png`) foram mantidos de propósito: as correções de sites e a integração com páginas dependem deles.
 
 ## Atualizar as correções de sites (manual)

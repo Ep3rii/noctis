@@ -21,7 +21,6 @@ export interface HTMLEntry {
     path: string;
     hasLoader: boolean;
     hasStyleSheet: boolean;
-    hasCompatibilityCheck: boolean;
     reloadType: string;
     platforms?: PlatformId[];
 }

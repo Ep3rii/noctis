@@ -29,14 +29,11 @@ function printHelp() {
         '',
         'Usage: build [build parameters]',
         '',
-        'To narrow down the list of build targets (for efficiency):',
-        '  --chrome       MV2 for Chromium-based browsers (published to Chrome Web Store)',
-        '  --chrome-mv3   MV3 for Chromium-based browsers (will replace MV2 version eventually)',
-        '  --firefox      MV2 for Firefox (published to Mozilla Add-on store)',
-        '  --thunderbird  Thunderbird',
+        'Target (the only one supported):',
+        '  --chrome-mv3   Chrome, Manifest V3',
         '',
         'To specify type of build:',
-        '  --release      Release bundle for signing prior to publication',
+        '  --release      Release bundle (build/release)',
         '  --debug        Build for development',
         '  --watch        Incremental build for development',
         '',
@@ -52,7 +49,7 @@ function printHelp() {
 function validateArguments(args) {
     const validationErrors = [];
 
-    const validFlags = ['--chrome', '--chrome-mv2', '--chrome-mv3', '--firefox', '--firefox-mv2', '--thunderbird', '--release', '--debug', '--watch', '--plus', '--log-info', '--log-warn', '--test'];
+    const validFlags = ['--chrome-mv3', '--release', '--debug', '--watch', '--log-info', '--log-warn', '--test'];
     const invalidFlags = args.filter((flag) => !validFlags.includes(flag));
     invalidFlags.forEach((flag) => validationErrors.push(`Invalid flag ${flag}`));
     return validationErrors;

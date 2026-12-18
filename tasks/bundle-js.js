@@ -34,7 +34,6 @@ const jsEntries = [
         src: 'src/inject/dynamic-theme/mv3-proxy.ts',
         dest: 'inject/proxy.js',
         reloadType: reload.FULL,
-        platforms: [PLATFORM.CHROMIUM_MV3, PLATFORM.CHROMIUM_MV3_PLUS],
     },
     {
         src: 'src/inject/fallback.ts',
@@ -45,7 +44,6 @@ const jsEntries = [
         src: 'src/inject/color-scheme-watcher.ts',
         dest: 'inject/color-scheme-watcher.js',
         reloadType: reload.FULL,
-        platforms: [PLATFORM.CHROMIUM_MV3, PLATFORM.CHROMIUM_MV3_PLUS],
     },
     {
         src: 'src/ui/devtools/index.tsx',
@@ -75,31 +73,12 @@ const rollupCache = {};
 async function bundleJS(/** @type {JSEntry} */entry, platform, debug, watch, log, test) {
     const {src, dest} = entry;
 
-    let replace = {};
-    switch (platform) {
-        case PLATFORM.FIREFOX_MV2:
-        case PLATFORM.THUNDERBIRD:
-            if (entry.src === 'src/ui/popup/index.tsx') {
-                break;
-            }
-            replace = {
-                'chrome.fontSettings.getFontList': `chrome['font' + 'Settings']['get' + 'Font' + 'List']`,
-                'chrome.fontSettings': `chrome['font' + 'Settings']`,
-            };
-            break;
-        case PLATFORM.CHROMIUM_MV3:
-        case PLATFORM.CHROMIUM_MV3_PLUS:
-            replace = {
-                'chrome.browserAction.setIcon': 'chrome.action.setIcon',
-                'chrome.browserAction.setBadgeBackgroundColor': 'chrome.action.setBadgeBackgroundColor',
-                'chrome.browserAction.setBadgeText': 'chrome.action.setBadgeText',
-            };
-            break;
-    }
-
-    // See comment below
-    // TODO(anton): remove this once Firefox supports tab.eval() via WebDriver BiDi
-    const mustRemoveEval = !test && (platform === PLATFORM.FIREFOX_MV2) && (entry.src === 'src/inject/index.ts');
+    // A API de ícone do MV3 se chama chrome.action; o código herdado usa o nome do MV2.
+    const replace = {
+        'chrome.browserAction.setIcon': 'chrome.action.setIcon',
+        'chrome.browserAction.setBadgeBackgroundColor': 'chrome.action.setBadgeBackgroundColor',
+        'chrome.browserAction.setBadgeText': 'chrome.action.setBadgeText',
+    };
 
     const cacheId = `${entry.src}-${platform}-${debug}-${watch}-${log}-${test}`;
     const outDir = getDestDir({debug, platform});
@@ -108,11 +87,9 @@ async function bundleJS(/** @type {JSEntry} */entry, platform, debug, watch, log
         input: absolutePath(src),
         preserveSymlinks: true,
         onwarn: (error) => {
-            // TODO(anton): remove this once Firefox supports tab.eval() via WebDriver BiDi
-            if (error.code === 'EVAL' && !mustRemoveEval) {
+            if (error.code === 'EVAL') {
                 return;
             }
-
             throw error;
         },
         plugins: [
@@ -134,9 +111,9 @@ async function bundleJS(/** @type {JSEntry} */entry, platform, debug, watch, log
                 rootDir: absolutePath('.'),
                 typescript,
                 tsconfig: absolutePath('src/tsconfig.json'),
-                compilerOptions: (platform === PLATFORM.CHROMIUM_MV3 || platform === PLATFORM.CHROMIUM_MV3_PLUS) ? {
+                compilerOptions: {
                     target: 'ES2022',
-                } : undefined,
+                },
                 noImplicitAny: debug ? false : true,
                 noUnusedLocals: debug ? false : true,
                 strictNullChecks: debug ? false : true,
@@ -146,22 +123,18 @@ async function bundleJS(/** @type {JSEntry} */entry, platform, debug, watch, log
                 inlineSources: debug ? true : false,
                 noEmitOnError: watch ? false : true,
                 outDir,
-                paths: (platform === PLATFORM.CHROMIUM_MV2_PLUS || platform === PLATFORM.CHROMIUM_MV3_PLUS) ? {
-                    '@plus/*': ['./plus/*'],
-                } : {
-                    '@plus/*': ['./stubs/*'],
-                },
             }),
             // @ts-expect-error This expression is not callable
             rollupPluginReplace({
                 preventAssignment: true,
                 ...replace,
                 __DEBUG__: debug,
-                __CHROMIUM_MV2__: platform === PLATFORM.CHROMIUM_MV2 || platform === PLATFORM.CHROMIUM_MV2_PLUS,
-                __CHROMIUM_MV3__: platform === PLATFORM.CHROMIUM_MV3 || platform === PLATFORM.CHROMIUM_MV3_PLUS,
-                __FIREFOX_MV2__: platform === PLATFORM.FIREFOX_MV2,
-                __THUNDERBIRD__: platform === PLATFORM.THUNDERBIRD,
-                __PLUS__: platform === PLATFORM.CHROMIUM_MV2_PLUS || platform === PLATFORM.CHROMIUM_MV3_PLUS,
+                // O código herdado ainda tem ramos para outros navegadores; com
+                // estas constantes o bundler descarta esses ramos.
+                __CHROMIUM_MV2__: false,
+                __CHROMIUM_MV3__: true,
+                __FIREFOX_MV2__: false,
+                __THUNDERBIRD__: false,
                 __PORT__: watch ? String(PORT) : '-1',
                 __TEST__: test,
                 __WATCH__: watch,

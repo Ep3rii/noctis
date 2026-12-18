@@ -9,9 +9,7 @@ import {getFontList, saveFile} from '../utils';
 
 import Body from './components/body';
 import {fixNotClosingPopupOnNavigation} from './utils/issues';
-import {initAltUI, shouldUseAltUI} from '@plus/popup/plus-body';
 
-declare const __PLUS__: boolean;
 
 function renderBody(data: ExtensionData, fonts: string[], installation: {date: number; version: string}, actions: ExtensionActions) {
     if (data.settings.previewNewDesign) {
@@ -40,10 +38,6 @@ async function getInstallationData() {
 }
 
 async function start() {
-    if (__PLUS__ && shouldUseAltUI()) {
-        return await initAltUI();
-    }
-
     const connector = new Connector();
     window.addEventListener('unload', () => connector.disconnect());
 

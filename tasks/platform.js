@@ -1,11 +1,6 @@
 // @ts-check
 
+// O Noctis só é construído para Chrome com Manifest V3.
 export const PLATFORM = {
-    CHROMIUM_MV2: /** @type {const} */('chrome'),
-    CHROMIUM_MV2_PLUS: /** @type {const} */('chrome-plus'),
     CHROMIUM_MV3: /** @type {const} */('chrome-mv3'),
-    CHROMIUM_MV3_PLUS: /** @type {const} */('chrome-mv3-plus'),
-    FIREFOX_MV2: /** @type {const} */('firefox'),
-    FIREFOX_MV3: /** @type {const} */('firefox-mv3'),
-    THUNDERBIRD: /** @type {const} */('thunderbird'),
 };

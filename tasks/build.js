@@ -13,7 +13,7 @@ import saveLog from './log.js';
 import {PLATFORM} from './platform.js';
 import * as reload from './reload.js';
 import {runTasks} from './task.js';
-import {log, pathExistsSync} from './utils.js';
+import {log} from './utils.js';
 import zip from './zip.js';
 
 const standardTask = [
@@ -62,54 +62,10 @@ async function run({release, debug, platforms, watch, log, test}) {
 }
 
 function getParams(args) {
-    const argMap = {
-        '--chrome': PLATFORM.CHROMIUM_MV2,
-        '--chrome-mv2': PLATFORM.CHROMIUM_MV2,
-        '--chrome-mv3': PLATFORM.CHROMIUM_MV3,
-        '--chrome-plus': PLATFORM.CHROMIUM_MV2_PLUS,
-        '--chrome-mv3-plus': PLATFORM.CHROMIUM_MV3_PLUS,
-        '--firefox': PLATFORM.FIREFOX_MV2,
-        '--firefox-mv2': PLATFORM.FIREFOX_MV2,
-        '--firefox-mv3': PLATFORM.FIREFOX_MV3,
-        '--thunderbird': PLATFORM.THUNDERBIRD,
-    };
+    // --chrome-mv3 continua aceito por compatibilidade com scripts e documentação.
     const platforms = {
-        [PLATFORM.CHROMIUM_MV2]: false,
-        [PLATFORM.CHROMIUM_MV2_PLUS]: false,
-        [PLATFORM.CHROMIUM_MV3]: false,
-        [PLATFORM.CHROMIUM_MV3_PLUS]: false,
-        [PLATFORM.FIREFOX_MV2]: false,
-        [PLATFORM.THUNDERBIRD]: false,
+        [PLATFORM.CHROMIUM_MV3]: true,
     };
-    let allPlatforms = true;
-    for (const arg of args) {
-        if (argMap[arg]) {
-            platforms[argMap[arg]] = true;
-            allPlatforms = false;
-        }
-    }
-    if ((args.includes('--chrome') || args.includes('--chrome-mv2')) && args.includes('--plus')) {
-        platforms[PLATFORM.CHROMIUM_MV2] = false;
-        platforms[PLATFORM.CHROMIUM_MV2_PLUS] = true;
-    }
-    if (args.includes('--chrome-mv3') && args.includes('--plus')) {
-        platforms[PLATFORM.CHROMIUM_MV3] = false;
-        platforms[PLATFORM.CHROMIUM_MV3_PLUS] = true;
-    }
-    if (allPlatforms) {
-        Object.keys(platforms).forEach((platform) => platforms[platform] = true);
-    }
-
-    // TODO(Anton): remove me
-    if (platforms[PLATFORM.FIREFOX_MV3]) {
-        platforms[PLATFORM.FIREFOX_MV3] = false;
-        console.log('Firefox MV3 build is not supported yet');
-    }
-
-    if (!pathExistsSync('./src/plus/')) {
-        platforms[PLATFORM.CHROMIUM_MV2_PLUS] = false;
-        platforms[PLATFORM.CHROMIUM_MV3_PLUS] = false;
-    }
 
     const release = args.includes('--release');
     const debug = args.includes('--debug');

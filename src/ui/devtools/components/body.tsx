@@ -15,7 +15,6 @@ import type {DevtoolsProps} from '../types';
 
 import {ConfigEditorTabs} from './config-editor-tabs';
 
-declare const __PLUS__: boolean;
 
 export default function Body(props: DevtoolsProps): Malevic.Child {
     const {data, actions} = props;
@@ -35,14 +34,9 @@ export default function Body(props: DevtoolsProps): Malevic.Child {
     }
 
     const previewButtonText = data.settings.previewNewDesign ? 'Switch to old design' : 'Enable design prototype';
-    const previewNewestButtonText = data.settings.previewNewestDesign ? 'Switch to old design' : 'Preview new design';
 
     function toggleDesign(): void {
-        actions.changeSettings({previewNewDesign: !data.settings.previewNewDesign, previewNewestDesign: false});
-    }
-
-    function toggleNewestDesign(): void {
-        actions.changeSettings({previewNewestDesign: !data.settings.previewNewestDesign, previewNewDesign: false});
+        actions.changeSettings({previewNewDesign: !data.settings.previewNewDesign});
     }
 
     return (
@@ -151,8 +145,7 @@ export default function Body(props: DevtoolsProps): Malevic.Child {
                 </TabPanel.Tab>
                 <TabPanel.Tab id="advanced" label="Advanced">
                     <div class="buttons">
-                        {isMobile || (__PLUS__ && !data.settings.previewNewDesign) ? null : <Button class="preview-design-button" onclick={toggleDesign}>{previewButtonText}</Button>}
-                        {__PLUS__ ? <Button class="preview-design-button" onclick={toggleNewestDesign}>{previewNewestButtonText}</Button> : null}
+                        {isMobile ? null : <Button class="preview-design-button" onclick={toggleDesign}>{previewButtonText}</Button>}
                     </div>
                 </TabPanel.Tab>
             </TabPanel>

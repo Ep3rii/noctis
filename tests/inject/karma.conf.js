@@ -1,4 +1,4 @@
-/** @typedef {import('karma').Config & {headless: boolean, debug: boolean, ci: boolean, coverage: boolean, plus: boolean}} LocalConfig */
+/** @typedef {import('karma').Config & {headless: boolean, debug: boolean, ci: boolean, coverage: boolean}} LocalConfig */
 /** @typedef {import('karma').ConfigOptions} ConfigOptions */
 
 import fs from 'node:fs';
@@ -20,7 +20,6 @@ import {createEchoServer} from './support/echo-server.js';
  */
 export function configureKarma(config, env) {
     const headless = config.headless || Boolean(env.KARMA_HEADLESS) || false;
-    const plus = Boolean(config.plus);
 
     /** @type {ConfigOptions} */
     const options = {
@@ -35,8 +34,6 @@ export function configureKarma(config, env) {
         ],
         plugins: [
             'karma-chrome-launcher',
-            'karma-firefox-launcher',
-            process.platform === 'darwin' ? 'karma-safari-launcher' : null,
             'karma-rollup-preprocessor',
             'karma-jasmine',
             'karma-spec-reporter',
@@ -52,9 +49,6 @@ export function configureKarma(config, env) {
                     outDir: 'build/tests',
                     tsconfig: absolutePath('tests/inject/tsconfig.json'),
                     cacheDir: `${fs.realpathSync(os.tmpdir())}/darkreader_typescript_test_cache`,
-                    paths: {
-                        '@plus/*': [plus ? 'plus/*' : 'stubs/*'],
-                    },
                 }),
                 rollupPluginReplace({
                     preventAssignment: true,
@@ -63,7 +57,6 @@ export function configureKarma(config, env) {
                     __CHROMIUM_MV2__: false,
                     __CHROMIUM_MV3__: false,
                     __THUNDERBIRD__: false,
-                    __PLUS__: plus,
                     __PORT__: '-1',
                     __TEST__: true,
                     __WATCH__: false,
@@ -81,16 +74,10 @@ export function configureKarma(config, env) {
         colors: true,
         logLevel: config.LOG_INFO,
         autoWatch: true,
-        browsers: headless
-            ? ['ChromeHeadless', 'FirefoxHeadless']
-            : ['Chrome', 'Firefox', process.platform === 'darwin' ? 'Safari' : null].filter(Boolean),
+        browsers: headless ? ['ChromeHeadless'] : ['Chrome'],
         singleRun: true,
         concurrency: 1,
     };
-
-    if (plus) {
-        options.browsers = ['Chrome'];
-    }
 
     if (config.debug) {
         options.browsers = ['Chrome'];
@@ -100,29 +87,13 @@ export function configureKarma(config, env) {
     }
 
     if (config.ci) {
-        options.customLaunchers = {};
-        options.browsers = [];
-
-        // CHROME_TEST and FIREFOX_TEST are used in CI
-        const chrome = env.CHROME_TEST;
-        const firefox = env.FIREFOX_TEST;
-        const all = !chrome && !firefox;
-        // Chrome
-        if (chrome || all) {
-            options.customLaunchers['CIChromeHeadless'] = {
+        options.customLaunchers = {
+            CIChromeHeadless: {
                 base: 'ChromeHeadless',
                 flags: ['--no-sandbox', '--disable-setuid-sandbox'],
-            };
-            options.browsers.push('CIChromeHeadless');
-        }
-
-        // Firefox
-        if (firefox || all) {
-            options.customLaunchers['CIFirefoxHeadless'] = {
-                base: 'FirefoxHeadless',
-            };
-            options.browsers.push('CIFirefoxHeadless');
-        }
+            },
+        };
+        options.browsers = ['CIChromeHeadless'];
 
         options.autoWatch = false;
         options.singleRun = true;

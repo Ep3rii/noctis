@@ -4,7 +4,6 @@ import {resetChromeRuntimeMessageStub, stubBackgroundFetchResponse, stubChromeRu
 import {getCSSEchoURL} from '../support/echo-client';
 import {multiline, timeout, waitForEvent} from '../support/test-utils';
 
-declare const __PLUS__: boolean;
 
 const theme = {
     ...DEFAULT_THEME,
@@ -161,16 +160,10 @@ describe('LINK STYLES', () => {
         await timeout(50);
         const h1 = document.querySelector('h1')!;
         expect(getComputedStyle(h1).backgroundColor).toBe('rgb(102, 102, 102)');
-        if (!__PLUS__) {
-            expect(selectTestStyleLink().nextElementSibling!.classList.contains('darkreader--sync')).toBe(true);
-        }
+        expect(selectTestStyleLink().nextElementSibling!.classList.contains('darkreader--sync')).toBe(true);
         link.disabled = true;
         await timeout(0);
-        if (__PLUS__) {
-            expect(getComputedStyle(h1).backgroundColor).toBe('rgba(0, 0, 0, 0)');
-        } else {
-            expect(selectTestStyleLink().nextElementSibling!.classList.contains('darkreader--sync')).toBe(false);
-        }
+        expect(selectTestStyleLink().nextElementSibling!.classList.contains('darkreader--sync')).toBe(false);
     });
     it("Shouldn't wait on link that won't be loaded", async () => {
         const link = createStyleLink(null);
@@ -189,9 +182,7 @@ describe('LINK STYLES', () => {
         await timeout(50);
         const h1 = document.querySelector('h1')!;
         expect(getComputedStyle(h1).backgroundColor).toBe('rgb(102, 102, 102)');
-        if (!__PLUS__) {
-            expect(document.querySelector('.darkreader--fallback')!.textContent).toBe('');
-        }
+        expect(document.querySelector('.darkreader--fallback')!.textContent).toBe('');
     });
 
     it('should handle styles with @import "..." screen;', async () => {

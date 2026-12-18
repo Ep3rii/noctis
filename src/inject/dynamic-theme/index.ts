@@ -31,11 +31,9 @@ import {watchForStyleChanges, stopWatchingForStyleChanges} from './watch';
 
 export {createFallbackFactory} from './modify-css';
 
-import {createExtendedStaticStyleInjector, removeExtendedFallback, removeExtendedStaticOverrides, reuseStaticStyleOverrides, updateExtendedStaticStyle} from '@plus/dynamic/inject';
 
 declare const __TEST__: boolean;
 declare const __CHROMIUM_MV3__: boolean;
-declare const __PLUS__: boolean;
 const INSTANCE_ID = generateUID();
 const styleManagers = new Map<StyleElement, StyleManager>();
 const adoptedStyleManagers: AdoptedStyleSheetManager[] = [];
@@ -130,9 +128,6 @@ class AwayStaticStyleInjector extends StaticStyleInjectorBase {
 }
 
 function createStaticStyleInjector() {
-    if (__PLUS__) {
-        return createExtendedStaticStyleInjector(document);
-    }
     const mode = getStyleInjectionMode();
     switch (mode) {
         case 'next': return new HeadStaticStyleInjector();
@@ -144,12 +139,6 @@ function createStaticStyleInjector() {
 let staticStyleInjector: StaticStyleInjector | null;
 
 const scheduleInversionStyleUpdate = throttle(() => {
-    if (__PLUS__) {
-        const cssText = getInversionStyleValue();
-        updateExtendedStaticStyle('invert', cssText);
-        return;
-    }
-
     const invertStyle = document.head?.querySelector<HTMLStyleElement>('.darkreader--invert');
     if (invertStyle) {
         invertStyle.textContent = getInversionStyleValue();
@@ -365,11 +354,6 @@ function delayedCreateShadowStaticStyleOverrides(root: ShadowRoot): void {
 }
 
 function createShadowStaticStyleOverrides(root: ShadowRoot) {
-    if (__PLUS__) {
-        reuseStaticStyleOverrides(root);
-        return;
-    }
-
     // The shadow DOM may not be populated yet and the custom element implementation
     // may assume that unpopulated shadow root is empty and inadvertently remove
     // Dark Reader's overrides
@@ -404,17 +388,9 @@ function cleanFallbackStyle() {
     if (fallback) {
         fallback.textContent = '';
     }
-    if (__PLUS__) {
-        removeExtendedFallback();
-    }
 }
 
 function updateRootVars() {
-    if (__PLUS__) {
-        updateExtendedStaticStyle('root-vars', variablesStore.getRootVarsText(theme!));
-        return;
-    }
-
     const rootVarsStyle = createOrUpdateStyle('darkreader--root-vars');
     variablesStore.putRootVars(rootVarsStyle, theme!);
 }
@@ -1043,10 +1019,6 @@ export function removeDynamicTheme(): void {
 
     cleaners.forEach((clean) => clean());
     cleaners.splice(0);
-
-    if (__PLUS__) {
-        removeExtendedStaticOverrides();
-    }
 }
 
 export function cleanDynamicThemeCache(): void {

@@ -1,4 +1,3 @@
-import {setInlineStyleValue} from '@plus/dynamic/inject';
 import type {Theme} from '../../definitions';
 import {forEach, push} from '../../utils/array';
 import {isShadowDomSupported} from '../../utils/platform';
@@ -14,7 +13,6 @@ import {getModifiableCSSDeclaration} from './modify-css';
 import type {CSSVariableModifier, ModifiedVarDeclaration} from './variables';
 import {variablesStore} from './variables';
 
-declare const __PLUS__: boolean;
 
 interface Overrides {
     [cssProp: string]: {
@@ -446,11 +444,6 @@ export function overrideInlineStyle(element: HTMLElement, theme: Theme, ignoreIn
         }
 
         function setStaticValue(value: string) {
-            if (__PLUS__) {
-                setInlineStyleValue(element, sourceAttr, sourceCSSProp, targetCSSProp, srcVal, value);
-                return;
-            }
-
             const {customProp, dataAttr} = overrides[targetCSSProp] ?? shorthandOverrides[targetCSSProp];
             element.style.setProperty(customProp, value);
             if (!element.hasAttribute(dataAttr)) {
@@ -469,10 +462,6 @@ export function overrideInlineStyle(element: HTMLElement, theme: Theme, ignoreIn
                 });
                 declarations.forEach(({property, value}) => {
                     if (!(value instanceof Promise)) {
-                        if (__PLUS__) {
-                            setInlineStyleValue(element, sourceAttr, sourceCSSProp, property, srcVal, value);
-                            return;
-                        }
                         element.style.setProperty(property, value);
                     }
                 });

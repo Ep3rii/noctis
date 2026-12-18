@@ -19,9 +19,6 @@
         "noImplicitAny": true,
         "strictNullChecks": true,
         "strictPropertyInitialization": false,
-        "inlineSourceMap": true,
-        "paths": {
-            "@plus/*": ["../../src/stubs/*"]
-        }
+        "inlineSourceMap": true
     }
 }
