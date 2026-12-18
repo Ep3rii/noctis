@@ -1,11 +1,13 @@
 import {m} from 'malevic';
 
 import type {ViewProps} from '../../../definitions';
+import {getLocalMessage} from '../../../utils/locales';
 import {getCurrentThemePreset} from '../../current-theme-preset';
 
 import AdjustmentSlider from './adjustment-slider';
 import type {SiteState} from './model/site-state';
 import {buildSiteOnlyThemeToggle, hasSiteOnlyTheme} from './model/site-only-theme';
+import {areAdjustmentsActiveOnPage, shouldExplainInactiveAdjustments} from './model/site-status';
 import type {ThemeAdjustmentKind} from './model/theme-adjustment';
 import SiteOnlyToggle from './site-only-toggle';
 import ThemeModeSwitch from './theme-mode-switch';
@@ -21,8 +23,10 @@ interface ThemeAdjustmentsProps extends ViewProps {
 export default function ThemeAdjustments({data, actions, siteState}: ThemeAdjustmentsProps): Malevic.Child {
     const {theme, change} = getCurrentThemePreset({data, actions});
     const isSiteOnly = hasSiteOnlyTheme(data.settings.customThemes, data.activeTab.url);
+    const isActiveOnPage = areAdjustmentsActiveOnPage(siteState);
     return (
-        <section class="theme-adjustments">
+        <section class={{'theme-adjustments': true, 'theme-adjustments--inactive': !isActiveOnPage}}>
+            {shouldExplainInactiveAdjustments(siteState) ? <p class="theme-adjustments__hint">{getLocalMessage('adjustments_inactive_hint')}</p> : null}
             <ThemeModeSwitch mode={theme.mode} onChange={(mode) => change({mode})} />
             {ADJUSTMENT_KINDS.map((kind) => (
                 <AdjustmentSlider kind={kind} value={theme[kind]} onChange={(value) => change({[kind]: value})} />

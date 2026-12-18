@@ -1,6 +1,6 @@
 import {DEFAULT_SETTINGS} from '../../../../src/defaults';
 import type {TabInfo} from '../../../../src/definitions';
-import {buildSiteState} from '../../../../src/ui/popup/noctis-panel/model/site-state';
+import {buildSiteState, getSiteMoonAction} from '../../../../src/ui/popup/noctis-panel/model/site-state';
 import type {SiteStateInput} from '../../../../src/ui/popup/noctis-panel/model/site-state';
 
 function buildTab(overrides: Partial<TabInfo>): TabInfo {
@@ -59,6 +59,17 @@ describe('buildSiteState', () => {
     test('local files without file access permission cannot be toggled', () => {
         const siteState = buildSiteState(buildInput({isAllowedFileSchemeAccess: false}, {url: 'file:///C:/notes.html'}));
         expect(siteState).toMatchObject({canToggle: false, status: 'local-files-forbidden'});
+    });
+
+    test('a page opened before Noctis was (re)loaded needs a reload, and the moon reloads it', () => {
+        const siteState = buildSiteState(buildInput({}, {isInjected: false}));
+        expect(siteState).toMatchObject({isSiteDark: false, canToggle: true, status: 'needs-reload'});
+        expect(getSiteMoonAction(siteState)).toBe('reload-tab');
+    });
+
+    test('the moon toggles the site list for regular pages and enableForPDF for PDFs', () => {
+        expect(getSiteMoonAction(buildSiteState(buildInput()))).toBe('toggle-site');
+        expect(getSiteMoonAction(buildSiteState(buildInput({}, {url: 'https://example.com/report.pdf'})))).toBe('toggle-pdf');
     });
 
     test('a PDF is labelled "PDF"', () => {

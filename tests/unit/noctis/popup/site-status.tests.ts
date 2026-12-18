@@ -1,4 +1,4 @@
-import {canExportSiteCSS, getSiteStatusMessageKey, isWarningSiteStatus} from '../../../../src/ui/popup/noctis-panel/model/site-status';
+import {areAdjustmentsActiveOnPage, canExportSiteCSS, shouldExplainInactiveAdjustments, getSiteStatusMessageKey, isWarningSiteStatus} from '../../../../src/ui/popup/noctis-panel/model/site-status';
 import type {SiteState} from '../../../../src/ui/popup/noctis-panel/model/site-state';
 import {ThemeEngine} from '../../../../src/generators/theme-engines';
 
@@ -13,11 +13,24 @@ describe('site status presentation', () => {
         expect(getSiteStatusMessageKey('in-dark-list')).toBe('page_in_dark_list');
         expect(getSiteStatusMessageKey('dark-theme-detected')).toBe('dark_theme_detected');
         expect(getSiteStatusMessageKey('local-files-forbidden')).toBe('local_files_forbidden');
+        expect(getSiteStatusMessageKey('needs-reload')).toBe('site_status_needs_reload');
+    });
+
+    test('adjustments only show on the page when the site is dark', () => {
+        expect(areAdjustmentsActiveOnPage(DARK_SITE)).toBe(true);
+        expect(areAdjustmentsActiveOnPage({...DARK_SITE, isSiteDark: false, status: 'not-dark'})).toBe(false);
+    });
+
+    test('the inactive-adjustments hint explains only a site the user turned off', () => {
+        expect(shouldExplainInactiveAdjustments({...DARK_SITE, isSiteDark: false, status: 'not-dark'})).toBe(true);
+        expect(shouldExplainInactiveAdjustments({...DARK_SITE, isSiteDark: false, status: 'needs-reload'})).toBe(false);
+        expect(shouldExplainInactiveAdjustments(DARK_SITE)).toBe(false);
     });
 
     test('only states the user cannot fix from the moon are warnings', () => {
         expect(isWarningSiteStatus('protected')).toBe(true);
         expect(isWarningSiteStatus('local-files-forbidden')).toBe(true);
+        expect(isWarningSiteStatus('needs-reload')).toBe(true);
         expect(isWarningSiteStatus('not-dark')).toBe(false);
     });
 });

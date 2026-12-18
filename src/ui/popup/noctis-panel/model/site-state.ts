@@ -8,7 +8,10 @@ export type SiteStatus =
     | 'dark-theme-detected'
     | 'protected'
     | 'in-dark-list'
-    | 'local-files-forbidden';
+    | 'local-files-forbidden'
+    | 'needs-reload';
+
+export type SiteMoonAction = 'toggle-site' | 'toggle-pdf' | 'reload-tab';
 
 export interface SiteState {
     hostLabel: string;
@@ -42,6 +45,11 @@ function findSiteStatus(input: SiteStateInput, isSiteDark: boolean, isFileForbid
     if (activeTab.isProtected) {
         return 'protected';
     }
+    // isInjected === false: a aba foi aberta antes de o Noctis ser (re)carregado
+    // e não tem o script; nada muda na página até ela ser recarregada.
+    if (activeTab.isInjected === false && !isPDF(activeTab.url)) {
+        return 'needs-reload';
+    }
     if (activeTab.isInDarkList) {
         return 'in-dark-list';
     }
@@ -73,4 +81,11 @@ export function buildSiteState(input: SiteStateInput): SiteState {
         canToggle,
         status: findSiteStatus(input, isSiteDark, isFileForbidden),
     };
+}
+
+export function getSiteMoonAction(siteState: SiteState): SiteMoonAction {
+    if (siteState.status === 'needs-reload') {
+        return 'reload-tab';
+    }
+    return siteState.isPDF ? 'toggle-pdf' : 'toggle-site';
 }

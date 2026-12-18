@@ -9,8 +9,20 @@
     gap: 0.75rem;
 }
 
-.noctis-panel--off .theme-adjustments {
-    opacity: 0.6;
+// Ajustes sem efeito visível agora: site claro ou Noctis desligado.
+.noctis-panel--off .theme-adjustments,
+.theme-adjustments--inactive {
+    .theme-mode,
+    .adjustment {
+        opacity: 0.5;
+    }
+}
+
+.theme-adjustments__hint {
+    color: @noctis-haze;
+    font-size: @size-text-normal;
+    line-height: @size-text-normal-height;
+    margin: 0;
 }
 
 .theme-mode {

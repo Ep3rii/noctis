@@ -9,13 +9,19 @@ import {compose} from '../../utils';
 import GlobalModeSwitch from './global-mode-switch';
 import PanelFooter from './panel-footer';
 import type {SiteState} from './model/site-state';
-import {buildSiteState} from './model/site-state';
+import {buildSiteState, getSiteMoonAction} from './model/site-state';
 import SiteMoonToggle from './site-moon-toggle';
 import ThemeAdjustments from './theme-adjustments';
 
 // PDFs não entram na lista de sites: são ligados pela opção enableForPDF.
-function toggleCurrentSite({data, actions}: ViewProps, siteState: SiteState): void {
-    if (siteState.isPDF) {
+// Uma aba sem o script do Noctis é recarregada para recebê-lo.
+function onSiteMoonClick({data, actions}: ViewProps, siteState: SiteState): void {
+    const moonAction = getSiteMoonAction(siteState);
+    if (moonAction === 'reload-tab') {
+        chrome.tabs.reload(data.activeTab.id!);
+        return;
+    }
+    if (moonAction === 'toggle-pdf') {
         actions.changeSettings({enableForPDF: !data.settings.enableForPDF});
         return;
     }
@@ -39,7 +45,7 @@ function NoctisPanel(props: ViewProps): Malevic.Child {
                 <img class="panel-header__wordmark" src="../assets/images/noctis-wordmark.svg" alt="Noctis" />
                 <GlobalModeSwitch settings={data.settings} actions={actions} />
             </header>
-            <SiteMoonToggle siteState={siteState} onToggle={() => toggleCurrentSite(props, siteState)} />
+            <SiteMoonToggle siteState={siteState} onToggle={() => onSiteMoonClick(props, siteState)} />
             <ThemeAdjustments data={data} actions={actions} siteState={siteState} />
             <PanelFooter data={data} siteState={siteState} themeEngine={theme.engine} />
         </body>
