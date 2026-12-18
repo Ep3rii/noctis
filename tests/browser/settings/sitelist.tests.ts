@@ -13,8 +13,12 @@ describe('Modifying settings', () => {
 
         await backgroundUtils.changeSettings(newSettings);
 
+        // A lista herdada vira modos por site (Desligado) e precisa caber no
+        // armazenamento sincronizado, que tem limite de tamanho por item.
         const extensionData = await backgroundUtils.collectData();
         expect(extensionData.settings.syncSettings).toBe(true);
-        expect(extensionData.settings.disabledFor.length).toBe(1000);
+        expect(extensionData.settings.disabledFor.length).toBe(0);
+        expect(extensionData.settings.siteModes.length).toBe(1000);
+        expect(extensionData.settings.siteModes[0]).toEqual({url: 'example0.com', mode: 'off'});
     });
 });

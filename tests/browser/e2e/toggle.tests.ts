@@ -26,11 +26,11 @@ async function loadBasicPage(header: string) {
 }
 
 describe('Toggling the extension', () => {
-    // Seletor geral do painel: Ligado | Automático | Desligado. "Automático"
-    // sem agenda configurada segue o modo escuro do sistema.
-    const globalOnSelector = '[data-global-mode="on"]';
-    const globalAutoSelector = '[data-global-mode="auto"]';
-    const globalOffSelector = '[data-global-mode="off"]';
+    // Seletor do site no painel: Ligado | Automático | Desligado, só para o
+    // site atual. "Automático" sem agenda configurada segue o sistema.
+    const globalOnSelector = '[data-site-mode="on"]';
+    const globalAutoSelector = '[data-site-mode="auto"]';
+    const globalOffSelector = '[data-site-mode="off"]';
 
     it('should turn On/Off', async () => {
         await loadBasicPage('Toggle on/off');
@@ -66,32 +66,6 @@ describe('Toggling the extension', () => {
             ['body', 'color', 'rgb(232, 230, 227)'],
             ['h1', 'color', 'rgb(255, 26, 26)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
-        ]);
-    });
-
-    it('should toggle the current site from the moon', async () => {
-        await loadBasicPage('Toggle site');
-        const siteMoonSelector = '[data-site-toggle]';
-
-        await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
-        ]);
-
-        await popupUtils.click(siteMoonSelector);
-        await timeout(500);
-
-        await expectStyles([
-            ['document', 'background-color', 'rgba(0, 0, 0, 0)'],
-            ['h1', 'color', 'rgb(255, 0, 0)'],
-        ]);
-
-        await popupUtils.click(siteMoonSelector);
-        await timeout(500);
-
-        await expectStyles([
-            ['document', 'background-color', 'rgb(24, 26, 27)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
         ]);
     });
 
@@ -272,6 +246,15 @@ describe('Toggling the extension', () => {
 
     it('dynamic themes', async () => {
         await loadBasicPage('Dynamic styles');
+        // Quando o tema chega com a página já carregada, o tema provisório do
+        // Noctis fica alguns ms até o completo assumir; conta-se depois disso.
+        for (let attempt = 0; attempt < 40; attempt++) {
+            const hasInterimTheme = await pageUtils.evaluateScript(() => Boolean(document.querySelector('[data-noctis-interim]')));
+            if (!hasInterimTheme) {
+                break;
+            }
+            await timeout(50);
+        }
 
         const numStyles = await pageUtils.evaluateScript(() => document.styleSheets.length);
         expect(numStyles).toBe(1);

@@ -4,11 +4,10 @@ import {MessageTypeCStoBG, MessageTypeBGtoCS, MessageTypeUItoBG} from '../utils/
 import {isFirefox} from '../utils/platform';
 import {StateManager} from '../utils/state-manager';
 import {getActiveTab, queryTabs} from '../utils/tabs';
-import {getURLHostOrProtocol} from '../utils/url';
 import IconManager from './icon-manager';
 
 import {makeFirefoxHappy} from './make-firefox-happy';
-import {decideThemeUpdateTiming, isFrameThemeStale} from './theme-update-scheduling';
+import {decideThemeUpdateTiming, isFrameThemeStale, isTabAffectedByChange} from './theme-update-scheduling';
 import {findBackgroundFetchRejectionReason} from './utils/background-fetch-guard';
 import {ASSERT, logInfo, logWarn} from './utils/log';
 import type {FileLoader} from './utils/network';
@@ -495,13 +494,12 @@ export default class TabManager {
     // has multiple tabs of the same website, every tab will receive the new message
     // and not just that tab as Dark Reader currently doesn't have per-tab operations,
     // this should be the expected behavior.
-    static async sendMessage(onlyUpdateActiveTab = false): Promise<void> {
+    // changedSitePatterns: só as abas desses sites recebem o tema; null = todas.
+    static async sendMessage(changedSitePatterns: string[] | null = null): Promise<void> {
         TabManager.timestamp++;
         // Persistido já: se o service worker reiniciar, abas adiadas ainda
         // aparecem como desatualizadas e recebem o tema ao serem ativadas.
         TabManager.stateManager.saveState();
-
-        const activeTabHostname = onlyUpdateActiveTab ? getURLHostOrProtocol(await TabManager.getActiveTabURL()) : null;
 
         (await queryTabs({discarded: false}))
             .filter((tab) => Boolean(TabManager.tabs[tab.id!]))
@@ -514,8 +512,7 @@ export default class TabManager {
                         const tabURL = await TabManager.getTabURL(tab);
                         const updateTiming = decideThemeUpdateTiming({
                             isTabActive: Boolean(tab.active),
-                            onlyUpdateActiveTab,
-                            isSameHostAsActiveTab: getURLHostOrProtocol(tabURL) === activeTabHostname,
+                            isAffectedByChange: isTabAffectedByChange(tabURL, changedSitePatterns),
                         });
                         // 'when-activated': o frame fica desatualizado (timestamp antigo)
                         // e recebe o tema em updateStaleFramesOfTab ao ser ativado.

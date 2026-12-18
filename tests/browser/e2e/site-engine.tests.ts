@@ -25,7 +25,7 @@ describe('Site generation mode', () => {
 
         // O popup de teste fica aberto entre os testes e guarda a aba ativa de
         // quando abriu; uma mudança de configuração faz ele receber a aba atual.
-        await popupUtils.click('[data-global-mode="on"]');
+        await popupUtils.click('[data-site-mode="on"]');
         await timeout(300);
 
         await popupUtils.select('#engine-choice', 'cssFilter');

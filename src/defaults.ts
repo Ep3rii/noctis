@@ -80,6 +80,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
     enabledByDefault: true,
     enabledFor: [],
     disabledFor: [],
+    siteModes: [],
     siteEngines: [],
     changeBrowserTheme: false,
     // Noctis é para uso local: a lista de sites só vai para a conta Google se

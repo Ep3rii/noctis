@@ -102,6 +102,7 @@ test('Settings Validation', () => {
         ],
         disabledFor: ['a.com', '', 'b.com'],
         siteEngines: [{url: 'c.com', engine: 'cssFilter'}, {url: '', engine: 'cssFilter'}, {url: 'd.com', engine: 'rocket'}, null],
+        siteModes: [{url: 'e.com', mode: 'off'}, {url: 'f.com', mode: 'dim'}, {url: '', mode: 'on'}],
         enabledFor: {0: 'a.com', 1: 'b.com'},
         enabledByDefault: true,
         changeBrowserTheme: 1,
@@ -130,6 +131,7 @@ test('Settings Validation', () => {
         ...DEFAULT_SETTINGS,
         disabledFor: ['a.com', 'b.com'],
         siteEngines: [{url: 'c.com', engine: 'cssFilter'}],
+        siteModes: [{url: 'e.com', mode: 'off'}],
         presets: [{id: 'p5', name: 'P5', urls: ['a.com'], theme: {brightness: 100}}],
         customThemes: [{url: ['a.com'], theme: {brightness: 100}}],
     });
@@ -186,6 +188,7 @@ test('Settings Validation', () => {
         ],
         disabledFor: ['a.com', 'b.com'],
         siteEngines: [{url: 'c.com', engine: ThemeEngine.cssFilter}],
+        siteModes: [{url: 'e.com', mode: 'auto'}],
         enabledFor: ['c.com'],
         enabledByDefault: false,
         changeBrowserTheme: true,

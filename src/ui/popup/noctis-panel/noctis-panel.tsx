@@ -7,28 +7,11 @@ import {resolveSiteThemeEngine} from '../../../utils/site-theme-engine';
 import {getCurrentThemePreset} from '../../current-theme-preset';
 import {compose} from '../../utils';
 
-import GlobalModeSwitch from './global-mode-switch';
 import PanelFooter from './panel-footer';
-import type {SiteState} from './model/site-state';
-import {buildSiteState, getSiteMoonAction} from './model/site-state';
-import SiteMoonToggle from './site-moon-toggle';
+import {buildSiteState} from './model/site-state';
+import SiteModeSwitch from './site-mode-switch';
+import SiteStatusMoon from './site-status-moon';
 import ThemeAdjustments from './theme-adjustments';
-
-// Ação do interruptor do site. PDFs não entram na lista de sites: são ligados
-// pela opção enableForPDF.
-// Uma aba sem o script do Noctis é recarregada para recebê-lo.
-function onSiteSwitchClick({data, actions}: ViewProps, siteState: SiteState): void {
-    const moonAction = getSiteMoonAction(siteState);
-    if (moonAction === 'reload-tab') {
-        chrome.tabs.reload(data.activeTab.id!);
-        return;
-    }
-    if (moonAction === 'toggle-pdf') {
-        actions.changeSettings({enableForPDF: !data.settings.enableForPDF});
-        return;
-    }
-    actions.toggleActiveTab();
-}
 
 function NoctisPanel(props: ViewProps): Malevic.Child {
     const {data, actions} = props;
@@ -42,12 +25,12 @@ function NoctisPanel(props: ViewProps): Malevic.Child {
     const siteState = buildSiteState(data);
     const {theme} = getCurrentThemePreset(props);
     return (
-        <body class={{'noctis-panel': true, 'noctis-panel--off': !data.isEnabled}}>
+        <body class={{'noctis-panel': true, 'noctis-panel--off': siteState.siteMode.mode === 'off'}}>
             <header class="panel-header">
                 <img class="panel-header__wordmark" src="../assets/images/noctis-wordmark.svg" alt="Noctis" />
-                <GlobalModeSwitch settings={data.settings} actions={actions} />
             </header>
-            <SiteMoonToggle siteState={siteState} onToggle={() => onSiteSwitchClick(props, siteState)} />
+            <SiteStatusMoon siteState={siteState} tabId={data.activeTab.id} />
+            <SiteModeSwitch settings={data.settings} tabUrl={data.activeTab.url} siteMode={siteState.siteMode} actions={actions} />
             <ThemeAdjustments data={data} actions={actions} siteState={siteState} />
             <PanelFooter data={data} siteState={siteState} themeEngine={resolveSiteThemeEngine(data.settings.siteEngines, data.activeTab.url, theme.engine)} />
         </body>

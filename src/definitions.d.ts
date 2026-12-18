@@ -3,6 +3,7 @@ import type {ThemeEngine} from './generators/theme-engines';
 import type {AutomationMode} from './utils/automation';
 import type {ParsedColorSchemeConfig} from './utils/colorscheme-parser';
 import type {DebugMessageTypeBGtoCS, DebugMessageTypeBGtoUI, DebugMessageTypeCStoBG, MessageTypeBGtoCS, MessageTypeBGtoUI, MessageTypeCStoBG, MessageTypeCStoUI, MessageTypeUItoBG, MessageTypeUItoCS} from './utils/message';
+import type {SiteModeOverride} from './utils/site-mode';
 import type {SiteEngineOverride} from './utils/site-theme-engine';
 
 export type ColorScheme = 'dark' | 'light';
@@ -15,6 +16,8 @@ export interface ExtensionData {
     shortcuts: Shortcuts;
     colorScheme: ParsedColorSchemeConfig;
     forcedScheme: 'dark' | 'light' | null;
+    // Resultado da automação agora; decide os sites em "Automático".
+    siteAutoIsDark: boolean;
     activeTab: TabInfo;
 }
 
@@ -99,6 +102,8 @@ export interface UserSettings {
     enabledByDefault: boolean;
     enabledFor: string[];
     disabledFor: string[];
+    // Noctis: modo (Ligado/Automático/Desligado) escolhido para sites específicos.
+    siteModes: SiteModeOverride[];
     // Noctis: modo de geração escolhido para sites específicos.
     siteEngines: SiteEngineOverride[];
     changeBrowserTheme: boolean;

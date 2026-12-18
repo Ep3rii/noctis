@@ -1,27 +1,29 @@
 import type {ExtensionData} from '../../../../definitions';
-import {getURLHostOrProtocol, isLocalFile, isPDF, isURLEnabled} from '../../../../utils/url';
+import {isSiteDarkNow} from '../../../../utils/site-darkness';
+import type {ResolvedSiteMode} from '../../../../utils/site-mode';
+import {getDefaultSiteMode, resolveSiteMode} from '../../../../utils/site-mode';
+import {getURLHostOrProtocol, isLocalFile, isPDF} from '../../../../utils/url';
 
 export type SiteStatus =
     | 'dark'
     | 'not-dark'
-    | 'all-off'
+    | 'site-off'
+    | 'auto-light'
     | 'dark-theme-detected'
     | 'protected'
     | 'in-dark-list'
     | 'local-files-forbidden'
     | 'needs-reload';
 
-export type SiteMoonAction = 'toggle-site' | 'toggle-pdf' | 'reload-tab';
-
 export interface SiteState {
     hostLabel: string;
     isPDF: boolean;
     isSiteDark: boolean;
-    canToggle: boolean;
+    siteMode: ResolvedSiteMode;
     status: SiteStatus;
 }
 
-export type SiteStateInput = Pick<ExtensionData, 'isEnabled' | 'settings' | 'activeTab' | 'isAllowedFileSchemeAccess'>;
+export type SiteStateInput = Pick<ExtensionData, 'settings' | 'activeTab' | 'isAllowedFileSchemeAccess' | 'siteAutoIsDark'>;
 
 function buildHostLabel(tabUrl: string, isTabPDF: boolean): string {
     if (isTabPDF) {
@@ -31,13 +33,16 @@ function buildHostLabel(tabUrl: string, isTabPDF: boolean): string {
     return host.startsWith('www.') ? host.substring(4) : host;
 }
 
-function findSiteStatus(input: SiteStateInput, isSiteDark: boolean, isFileForbidden: boolean): SiteStatus {
-    const {activeTab, isEnabled} = input;
-    if (isFileForbidden) {
+function findSiteStatus(input: SiteStateInput, siteMode: ResolvedSiteMode, isSiteDark: boolean): SiteStatus {
+    const {activeTab, isAllowedFileSchemeAccess, siteAutoIsDark} = input;
+    if (isLocalFile(activeTab.url) && !isAllowedFileSchemeAccess) {
         return 'local-files-forbidden';
     }
-    if (!isEnabled) {
-        return 'all-off';
+    if (siteMode.mode === 'off') {
+        return 'site-off';
+    }
+    if (siteMode.mode === 'auto' && !siteAutoIsDark) {
+        return 'auto-light';
     }
     if (isSiteDark) {
         return 'dark';
@@ -59,34 +64,29 @@ function findSiteStatus(input: SiteStateInput, isSiteDark: boolean, isFileForbid
     return 'not-dark';
 }
 
-// Mesmas regras do popup herdado: a página só conta como escura se o script
-// já foi injetado nela, e PDFs são ligados pela opção enableForPDF.
+// Mesma decisão do background (isSiteDarkNow), para o painel mostrar o que a
+// página recebe. Uma página só conta como escura se o script já está nela.
 export function buildSiteState(input: SiteStateInput): SiteState {
-    const {activeTab, settings, isAllowedFileSchemeAccess} = input;
+    const {activeTab, settings, isAllowedFileSchemeAccess, siteAutoIsDark} = input;
     const isTabPDF = isPDF(activeTab.url);
-    // Noctis roda só no Chrome, onde arquivos locais exigem permissão explícita.
-    const isFileForbidden = isLocalFile(activeTab.url) && !isAllowedFileSchemeAccess;
-    const isSiteDark = input.isEnabled &&
-        isURLEnabled(activeTab.url, settings, activeTab, isAllowedFileSchemeAccess) &&
-        Boolean(activeTab.isInjected);
-    // Com o Noctis desligado em todos os sites, ligar um site não teria efeito.
-    const canToggle = input.isEnabled && !isFileForbidden && (
-        settings.enableForProtectedPages ||
-        (!activeTab.isProtected && !isTabPDF) ||
-        Boolean(activeTab.isInjected)
-    );
+    const siteMode = resolveSiteMode(settings.siteModes, activeTab.url, getDefaultSiteMode(settings));
+    const isSiteDark = Boolean(activeTab.isInjected) && isSiteDarkNow({
+        url: activeTab.url,
+        siteMode,
+        isAutoDark: siteAutoIsDark,
+        isProtected: activeTab.isProtected,
+        isInDarkList: activeTab.isInDarkList,
+        isDarkThemeDetected: activeTab.isDarkThemeDetected,
+        detectDarkTheme: settings.detectDarkTheme,
+        enableForPDF: settings.enableForPDF,
+        enableForProtectedPages: settings.enableForProtectedPages,
+        isAllowedFileSchemeAccess,
+    });
     return {
         hostLabel: buildHostLabel(activeTab.url, isTabPDF),
         isPDF: isTabPDF,
         isSiteDark,
-        canToggle,
-        status: findSiteStatus(input, isSiteDark, isFileForbidden),
+        siteMode,
+        status: findSiteStatus(input, siteMode, isSiteDark),
     };
-}
-
-export function getSiteMoonAction(siteState: SiteState): SiteMoonAction {
-    if (siteState.status === 'needs-reload') {
-        return 'reload-tab';
-    }
-    return siteState.isPDF ? 'toggle-pdf' : 'toggle-site';
 }

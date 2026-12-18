@@ -2,13 +2,14 @@ import {areAdjustmentsActiveOnPage, canExportSiteCSS, shouldExplainInactiveAdjus
 import type {SiteState} from '../../../../src/ui/popup/noctis-panel/model/site-state';
 import {ThemeEngine} from '../../../../src/generators/theme-engines';
 
-const DARK_SITE: SiteState = {hostLabel: 'example.com', isPDF: false, isSiteDark: true, canToggle: true, status: 'dark'};
+const DARK_SITE: SiteState = {hostLabel: 'example.com', isPDF: false, isSiteDark: true, siteMode: {mode: 'on', isExplicit: false}, status: 'dark'};
 
 describe('site status presentation', () => {
     test('every status has its own message', () => {
         expect(getSiteStatusMessageKey('dark')).toBe('site_status_dark');
         expect(getSiteStatusMessageKey('not-dark')).toBe('site_status_not_dark');
-        expect(getSiteStatusMessageKey('all-off')).toBe('site_status_all_off');
+        expect(getSiteStatusMessageKey('site-off')).toBe('site_status_site_off');
+        expect(getSiteStatusMessageKey('auto-light')).toBe('site_status_auto_light');
         expect(getSiteStatusMessageKey('protected')).toBe('page_protected');
         expect(getSiteStatusMessageKey('in-dark-list')).toBe('page_in_dark_list');
         expect(getSiteStatusMessageKey('dark-theme-detected')).toBe('dark_theme_detected');

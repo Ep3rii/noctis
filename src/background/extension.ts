@@ -14,8 +14,11 @@ import {PromiseBarrier} from '../utils/promise-barrier';
 import {StateManager} from '../utils/state-manager';
 import {getActiveTab} from '../utils/tabs';
 import {isInTimeIntervalLocal, nextTimeInterval, isNightAtLocation, nextTimeChangeAtLocation, getDuration} from '../utils/time';
+import {isSiteDarkNow} from '../utils/site-darkness';
+import type {SiteMode} from '../utils/site-mode';
+import {buildSiteModeChange, getDefaultSiteMode, resolveSiteMode} from '../utils/site-mode';
 import {resolveSiteThemeEngine} from '../utils/site-theme-engine';
-import {isURLInList, getURLHostOrProtocol, isURLEnabled, isPDF} from '../utils/url';
+import {isURLInList, isPDF} from '../utils/url';
 
 import ConfigManager from './config-manager';
 import DevTools from './devtools';
@@ -23,6 +26,7 @@ import IconManager from './icon-manager';
 import type {ExtensionAdapter} from './messenger';
 import Messenger from './messenger';
 import TabManager from './tab-manager';
+import {collectChangedSitePatterns} from './settings-change-scope';
 import UserStorage from './user-storage';
 import {getCommands, canInjectScript} from './utils/extension-api';
 import {logInfo, logWarn} from './utils/log';
@@ -47,6 +51,9 @@ declare const __THUNDERBIRD__: boolean;
 
 export class Extension {
     private static autoState: AutomationState = '';
+    // Resultado da automação agora, independente de ela ser o modo padrão:
+    // é o que decide os sites em "Automático" (sem agenda, segue o sistema).
+    private static siteAutoIsDark = false;
     private static wasEnabledOnLastCheck: boolean | null = null;
     private static registeredContextMenus: boolean | null = null;
     /**
@@ -195,6 +202,9 @@ export class Extension {
             case AutomationMode.NONE:
                 break;
         }
+
+        const isSystemDark = Extension.wasLastColorSchemeDark ?? (__CHROMIUM_MV3__ ? true : isSystemDarkModeEnabled());
+        Extension.siteAutoIsDark = mode === AutomationMode.NONE ? isSystemDark : Boolean(isAutoDark);
 
         let state: AutomationState = '';
         if (enabled) {
@@ -412,6 +422,7 @@ export class Extension {
             shortcuts,
             colorScheme: ConfigManager.COLOR_SCHEMES_RAW!,
             forcedScheme: Extension.autoState === 'scheme-dark' ? 'dark' : Extension.autoState === 'scheme-light' ? 'light' : null,
+            siteAutoIsDark: Extension.siteAutoIsDark,
             activeTab,
         };
     }
@@ -486,18 +497,19 @@ export class Extension {
         Extension.wasLastColorSchemeDark = isDark;
         await Extension.MV3syncSystemColorStateManager(isDark);
         await Extension.loadData();
-        if (UserStorage.settings.automation.mode !== AutomationMode.SYSTEM) {
-            return;
-        }
+        // Sites em "Automático" sem agenda seguem o sistema, mesmo que a
+        // automação não seja o modo padrão.
         Extension.handleAutomationCheck();
     };
 
     private static handleAutomationCheck = () => {
+        const prevSiteAutoIsDark = Extension.siteAutoIsDark;
         Extension.updateAutoState();
 
         const isSwitchedOn = Extension.isExtensionSwitchedOn();
         if (
             Extension.wasEnabledOnLastCheck === null ||
+            prevSiteAutoIsDark !== Extension.siteAutoIsDark ||
             Extension.wasEnabledOnLastCheck !== isSwitchedOn ||
             Extension.autoState === 'scheme-dark' ||
             Extension.autoState === 'scheme-light'
@@ -510,9 +522,10 @@ export class Extension {
         }
     };
 
-    static async changeSettings($settings: Partial<UserSettings>, onlyUpdateActiveTab = false): Promise<void> {
+    static async changeSettings($settings: Partial<UserSettings>): Promise<void> {
         const promises = [];
         const prev = {...UserStorage.settings};
+        const changedSitePatterns = collectChangedSitePatterns(prev, $settings);
 
         UserStorage.set($settings);
 
@@ -548,7 +561,7 @@ export class Extension {
                 chrome.contextMenus.removeAll();
             }
         }
-        const promise = Extension.onSettingsChanged(onlyUpdateActiveTab);
+        const promise = Extension.onSettingsChanged(changedSitePatterns);
         promises.push(promise);
         await Promise.all(promises);
     }
@@ -568,48 +581,30 @@ export class Extension {
         Messenger.reportChanges(info);
     }
 
+    // Comando "Alternar site atual" (atalho e menu de contexto): alterna o modo
+    // do site entre Ligado e Desligado, conforme ele está agora.
     private static async toggleActiveTab() {
         const settings = UserStorage.settings;
         const tab = await Extension.getActiveTabInfo();
         if (!tab) {
             return;
         }
-        const {url} = tab;
-        const isInDarkList = ConfigManager.isURLInDarkList(url);
-        const host = getURLHostOrProtocol(url);
-
-        function getToggledList(sourceList: string[]) {
-            const list = sourceList.slice();
-
-            let index = list.indexOf(host);
-            if (index < 0 && host.startsWith('www.')) {
-                const noWwwHost = host.substring(4);
-                index = list.indexOf(noWwwHost);
-            }
-
-            if (index < 0) {
-                list.push(host);
-            } else {
-                list.splice(index, 1);
-            }
-            return list;
-        }
-
-        const darkThemeDetected = settings.enabledByDefault && settings.detectDarkTheme && tab.isDarkThemeDetected;
-        if (!settings.enabledByDefault || isInDarkList || darkThemeDetected) {
-            const toggledList = getToggledList(settings.enabledFor);
-            Extension.changeSettings({enabledFor: toggledList}, true);
-            return;
-        }
-        if (settings.enabledByDefault && settings.enabledFor.includes(host)) {
-            const enabledFor = getToggledList(settings.enabledFor);
-            const disabledFor = getToggledList(settings.disabledFor);
-            Extension.changeSettings({enabledFor, disabledFor}, true);
-            return;
-        }
-
-        const toggledList = getToggledList(settings.disabledFor);
-        Extension.changeSettings({disabledFor: toggledList}, true);
+        const defaultMode = getDefaultSiteMode(settings);
+        const siteMode = resolveSiteMode(settings.siteModes, tab.url, defaultMode);
+        const isDarkNow = isSiteDarkNow({
+            url: tab.url,
+            siteMode,
+            isAutoDark: Extension.siteAutoIsDark,
+            isProtected: tab.isProtected,
+            isInDarkList: tab.isInDarkList,
+            isDarkThemeDetected: tab.isDarkThemeDetected,
+            detectDarkTheme: settings.detectDarkTheme,
+            enableForPDF: settings.enableForPDF,
+            enableForProtectedPages: settings.enableForProtectedPages,
+            isAllowedFileSchemeAccess: true,
+        });
+        const nextMode: SiteMode = isDarkNow ? 'off' : 'on';
+        Extension.changeSettings({siteModes: buildSiteModeChange(settings.siteModes, tab.url, nextMode, defaultMode)});
     }
 
     //------------------------------------
@@ -633,10 +628,11 @@ export class Extension {
         }
     }
 
-    private static async onSettingsChanged(onlyUpdateActiveTab = false) {
+    // changedSitePatterns: só as abas desses sites são atualizadas; null = todas.
+    private static async onSettingsChanged(changedSitePatterns: string[] | null = null) {
         await Extension.loadData();
         Extension.wasEnabledOnLastCheck = Extension.isExtensionSwitchedOn();
-        TabManager.sendMessage(onlyUpdateActiveTab);
+        TabManager.sendMessage(changedSitePatterns);
         Extension.saveUserSettings();
         Extension.reportChanges();
         IconManager.setIcon({colorScheme: UserStorage.settings.theme.mode ? 'dark' : 'light'});
@@ -661,7 +657,21 @@ export class Extension {
     private static getTabMessage = (tabURL: string, url: string, isTopFrame: boolean, topFrameHasDarkTheme?: boolean): TabData => {
         const settings = UserStorage.settings;
         const tabInfo = Extension.getTabInfo(tabURL);
-        if (Extension.isExtensionSwitchedOn() && isURLEnabled(tabURL, settings, tabInfo) && !topFrameHasDarkTheme) {
+        const siteMode = resolveSiteMode(settings.siteModes, tabURL, getDefaultSiteMode(settings));
+        const isSiteDark = isSiteDarkNow({
+            url: tabURL,
+            siteMode,
+            isAutoDark: Extension.siteAutoIsDark,
+            isProtected: tabInfo.isProtected,
+            isInDarkList: tabInfo.isInDarkList,
+            // O detector roda no content script, que remove o tema se achar.
+            isDarkThemeDetected: false,
+            detectDarkTheme: settings.detectDarkTheme,
+            enableForPDF: settings.enableForPDF,
+            enableForProtectedPages: settings.enableForProtectedPages,
+            isAllowedFileSchemeAccess: true,
+        });
+        if (isSiteDark && !topFrameHasDarkTheme) {
             const custom = settings.customThemes.find(({url: urlList}) => isURLInList(tabURL, urlList));
             const preset = custom ? null : settings.presets.find(({urls}) => isURLInList(tabURL, urls));
             let theme = custom ? custom.theme : preset ? preset.theme : settings.theme;
@@ -674,7 +684,7 @@ export class Extension {
             const detectDarkTheme = (
                 settings.detectDarkTheme &&
                 (isTopFrame || detectorHints?.some((h) => h.iframe)) &&
-                !isURLInList(tabURL, settings.enabledFor) &&
+                !siteMode.isExplicit &&
                 !isPDF(tabURL)
             );
 

@@ -1,18 +1,17 @@
 import {m} from 'malevic';
 
-import type {ViewProps} from '../../../definitions';
+import type {Theme, ViewProps} from '../../../definitions';
 import {getLocalMessage} from '../../../utils/locales';
 import {buildSiteEngineChange} from '../../../utils/site-theme-engine';
 import {getCurrentThemePreset} from '../../current-theme-preset';
+import {getSiteEngineChoice} from '../../engine-choice-options';
 
 import AdjustmentSlider from './adjustment-slider';
 import EngineChoiceSelect from './engine-choice-select';
-import {getSiteEngineChoice} from '../../engine-choice-options';
 import type {SiteState} from './model/site-state';
-import {buildSiteOnlyThemeToggle, hasSiteOnlyTheme} from './model/site-only-theme';
 import {areAdjustmentsActiveOnPage, shouldExplainInactiveAdjustments} from './model/site-status';
+import {buildSiteThemeChange, buildSiteThemeReset, hasSiteTheme} from './model/site-theme';
 import type {ThemeAdjustmentKind} from './model/theme-adjustment';
-import SiteOnlyToggle from './site-only-toggle';
 import ThemeModeSwitch from './theme-mode-switch';
 
 const ADJUSTMENT_KINDS: readonly ThemeAdjustmentKind[] = ['brightness', 'contrast', 'sepia', 'grayscale'];
@@ -21,30 +20,31 @@ interface ThemeAdjustmentsProps extends ViewProps {
     siteState: SiteState;
 }
 
-// getCurrentThemePreset decide se o ajuste vale para o tema global, para o
-// tema "só para este site" ou para um preset que casa com a aba.
+// Todo ajuste vale só para o site atual (tema do site, criado no primeiro
+// ajuste). "Usar ajustes padrão" volta o site ao tema das Configurações.
 export default function ThemeAdjustments({data, actions, siteState}: ThemeAdjustmentsProps): Malevic.Child {
-    const {theme, change} = getCurrentThemePreset({data, actions});
-    const isSiteOnly = hasSiteOnlyTheme(data.settings.customThemes, data.activeTab.url);
-    const isActiveOnPage = areAdjustmentsActiveOnPage(siteState);
+    const {theme} = getCurrentThemePreset({data, actions});
+    const tabUrl = data.activeTab.url;
+    const isSiteRestricted = siteState.status === 'protected' || siteState.status === 'local-files-forbidden';
+    const changeSiteTheme = (config: Partial<Theme>) => actions.changeSettings(buildSiteThemeChange(data.settings, tabUrl, config));
     return (
-        <section class={{'theme-adjustments': true, 'theme-adjustments--inactive': !isActiveOnPage}}>
+        <section class={{'theme-adjustments': true, 'theme-adjustments--inactive': !areAdjustmentsActiveOnPage(siteState)}}>
             {shouldExplainInactiveAdjustments(siteState) ? <p class="theme-adjustments__hint">{getLocalMessage('adjustments_inactive_hint')}</p> : null}
-            <ThemeModeSwitch mode={theme.mode} onChange={(mode) => change({mode})} />
+            <ThemeModeSwitch mode={theme.mode} onChange={(mode) => changeSiteTheme({mode})} />
             <EngineChoiceSelect
-                choice={getSiteEngineChoice(data.settings.siteEngines, data.activeTab.url)}
+                choice={getSiteEngineChoice(data.settings.siteEngines, tabUrl)}
                 globalEngine={data.settings.theme.engine}
-                isDisabled={siteState.status === 'protected' || siteState.status === 'local-files-forbidden'}
-                onChange={(choice) => actions.changeSettings({siteEngines: buildSiteEngineChange(data.settings.siteEngines, data.activeTab.url, choice)})}
+                isDisabled={isSiteRestricted}
+                onChange={(choice) => actions.changeSettings({siteEngines: buildSiteEngineChange(data.settings.siteEngines, tabUrl, choice)})}
             />
             {ADJUSTMENT_KINDS.map((kind) => (
-                <AdjustmentSlider kind={kind} value={theme[kind]} onChange={(value) => change({[kind]: value})} />
+                <AdjustmentSlider kind={kind} value={theme[kind]} onChange={(value) => changeSiteTheme({[kind]: value})} />
             ))}
-            <SiteOnlyToggle
-                isSiteOnly={isSiteOnly}
-                isDisabled={siteState.status === 'protected' || siteState.status === 'local-files-forbidden'}
-                onToggle={() => actions.changeSettings(buildSiteOnlyThemeToggle(data.settings, data.activeTab.url))}
-            />
+            {hasSiteTheme(data.settings.customThemes, tabUrl) ? (
+                <button class="theme-adjustments__reset" data-site-theme-reset onclick={() => actions.changeSettings(buildSiteThemeReset(data.settings.customThemes, tabUrl))}>
+                    {getLocalMessage('reset_site_adjustments')}
+                </button>
+            ) : null}
         </section>
     );
 }

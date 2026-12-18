@@ -40,6 +40,19 @@ describe('NOCTIS INTERIM THEME', () => {
         expect(document.querySelectorAll('.darkreader').length).toBe(0);
     });
 
+    it('should still build the full theme in a hidden tab, where the browser does not paint', async () => {
+        const originalRequestAnimationFrame = window.requestAnimationFrame;
+        window.requestAnimationFrame = () => 0;
+        try {
+            createOrUpdateDynamicTheme(DEFAULT_THEME, null, false, {allowInterimTheme: true});
+            await new Promise((resolve) => setTimeout(resolve, 300));
+            expect(document.querySelector('.darkreader--sync')).not.toBeNull();
+            expect(document.querySelector('[data-noctis-interim]')).toBeNull();
+        } finally {
+            window.requestAnimationFrame = originalRequestAnimationFrame;
+        }
+    });
+
     it('should apply synchronously when the caller does not allow the interim theme', () => {
         createOrUpdateDynamicTheme(DEFAULT_THEME, null, false);
         expect(document.querySelector('.darkreader--sync')).not.toBeNull();

@@ -22,9 +22,9 @@ interface SettingsSectionEntry {
 // Ordem = ordem de uso: primeiro o que vale para todos os sites, depois o
 // visual, as exceções por site e, por fim, o que raramente se muda.
 const SETTINGS_SECTIONS: readonly SettingsSectionEntry[] = [
-    {sectionId: 'geral', title: 'Geral', summary: 'Onde o Noctis age e como trata sites que já são escuros.', render: (props) => <GeneralTab {...props} />},
+    {sectionId: 'geral', title: 'Geral', summary: 'Modo padrão para sites e como tratar sites que já são escuros.', render: (props) => <GeneralTab {...props} />},
     {sectionId: 'aparencia', title: 'Aparência', summary: 'Modo de geração, imagens, cores e fonte do tema global.', render: (props) => <AppearanceTab {...props} />},
-    {sectionId: 'sites', title: 'Sites', summary: 'Exceções: sites que não são escurecidos, ou os únicos que são.', render: (props) => <SiteListTab {...props} />},
+    {sectionId: 'sites', title: 'Sites', summary: 'Sites com modo próprio (Ligado, Automático ou Desligado). Os demais seguem o modo padrão.', render: (props) => <SiteListTab {...props} />},
     {sectionId: 'automacao', title: 'Automação', summary: 'Ligar e desligar sozinho por horário, localização ou modo do sistema.', render: (props) => <AutomationTab {...props} />},
     {sectionId: 'atalhos', title: 'Atalhos', summary: 'Teclas para ligar o Noctis ou o site atual.', render: (props) => <HotkeysTab {...props} />},
     {sectionId: 'avancado', title: 'Avançado', summary: 'Sincronização, backup das configurações e ferramentas.', render: (props) => <AdvancedTab {...props} />},

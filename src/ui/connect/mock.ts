@@ -27,6 +27,7 @@ export function getMockData(override = {} as Partial<ExtensionData>): ExtensionD
             customThemes: [],
             enabledFor: [],
             disabledFor: [],
+            siteModes: [],
             siteEngines: [],
             enableContextMenus: false,
             enabledByDefault: true,
@@ -81,6 +82,7 @@ export function getMockData(override = {} as Partial<ExtensionData>): ExtensionD
             },
         },
         forcedScheme: null,
+        siteAutoIsDark: false,
         activeTab: {
             id: 1,
             documentId: 'id',

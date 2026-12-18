@@ -37,11 +37,6 @@
             0 0 0 1px @noctis-line;
     }
 
-    // Pulso suave enquanto a página aplica o pedido (resposta ao clique).
-    &__disc--applying {
-        animation: site-moon-applying 1.2s ease-in-out infinite;
-    }
-
     &__text {
         min-width: 0;
     }
@@ -68,72 +63,13 @@
     }
 }
 
-// Interruptor do site atual (a ação que antes ficava no clique da lua).
-.site-switch {
-    align-items: center;
+.site-moon__reload {
     background-color: @noctis-dusk;
-    border: 1px solid @noctis-line;
+    border: 1px solid @noctis-moonlight;
     border-radius: 0.5rem;
-    color: @noctis-mist;
+    color: @noctis-moonlight;
     cursor: pointer;
-    display: flex;
     font-size: @size-text-normal;
     font-weight: bold;
-    gap: 0.625rem;
-    height: 2.25rem;
-    padding: 0 0.75rem;
-    text-align: left;
-
-    &:disabled {
-        cursor: not-allowed;
-        opacity: 0.45;
-    }
-
-    &__track {
-        background-color: @noctis-line;
-        border-radius: 0.625rem;
-        flex: none;
-        height: 1.25rem;
-        position: relative;
-        transition: background-color 160ms;
-        width: 2.25rem;
-    }
-
-    &__knob {
-        background-color: @noctis-mist;
-        border-radius: 50%;
-        height: 1rem;
-        left: 0.125rem;
-        position: absolute;
-        top: 0.125rem;
-        transition: transform 160ms;
-        width: 1rem;
-    }
-
-    &--on &__track {
-        background-color: @noctis-moonlight;
-    }
-
-    &--on &__knob {
-        background-color: @noctis-night;
-        transform: translateX(1rem);
-    }
-
-    &--reload {
-        border-color: @noctis-moonlight;
-        color: @noctis-moonlight;
-        justify-content: center;
-    }
-}
-
-@keyframes site-moon-applying {
-    50% {
-        opacity: 0.6;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .site-moon__disc--applying {
-        animation: none;
-    }
+    height: 2rem;
 }

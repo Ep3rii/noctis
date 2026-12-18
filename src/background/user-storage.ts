@@ -3,6 +3,7 @@ import {DEFAULT_SETTINGS, DEFAULT_THEME} from '../defaults';
 import type {UserSettings} from '../definitions';
 import {debounce} from '../utils/debounce';
 import {PromiseBarrier} from '../utils/promise-barrier';
+import {migrateSiteListsToSiteModes} from '../utils/site-modes-migration';
 import {isURLMatched} from '../utils/url';
 import {validateSettings} from '../utils/validation';
 
@@ -20,6 +21,13 @@ export default class UserStorage {
     static async loadSettings(): Promise<void> {
         if (!UserStorage.settings) {
             UserStorage.settings = await UserStorage.loadSettingsFromStorage();
+            // Configurações de versões anteriores: listas de sites viram modos
+            // por site uma única vez, e o resultado já é salvo.
+            const siteModesMigration = migrateSiteListsToSiteModes(UserStorage.settings);
+            if (siteModesMigration) {
+                Object.assign(UserStorage.settings, siteModesMigration);
+                UserStorage.saveSettings();
+            }
         }
     }
 
@@ -239,6 +247,11 @@ export default class UserStorage {
         }
         if (disabledFor) {
             updatedSettings.disabledFor = filterSiteList(disabledFor);
+        }
+        // Listas herdadas (por exemplo, de um arquivo importado) viram modos por site.
+        const siteModesMigration = migrateSiteListsToSiteModes(updatedSettings);
+        if (siteModesMigration) {
+            Object.assign(updatedSettings, siteModesMigration);
         }
 
         UserStorage.settings = updatedSettings;

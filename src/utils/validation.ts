@@ -141,6 +141,8 @@ export function validateSettings(settings: Partial<UserSettings>): SettingValida
     validateProperty(settings, 'disabledFor', isArray, DEFAULT_SETTINGS);
     validateArray(settings, 'disabledFor', isNonEmptyString);
     validateArray(settings, 'siteEngines', isValidSiteEngineOverride);
+    validateProperty(settings, 'siteModes', isArray, DEFAULT_SETTINGS);
+    validateArray(settings, 'siteModes', isValidSiteModeOverride);
 
     validateProperty(settings, 'enabledByDefault', isBoolean, DEFAULT_SETTINGS);
     validateProperty(settings, 'changeBrowserTheme', isBoolean, DEFAULT_SETTINGS);
@@ -238,4 +240,10 @@ const THEME_ENGINE_VALUES: readonly string[] = Object.values(ThemeEngine);
 
 function isValidSiteEngineOverride(override: unknown): boolean {
     return isPlainObject(override) && isNonEmptyString(override.url) && THEME_ENGINE_VALUES.includes(override.engine as string);
+}
+
+const SITE_MODE_VALUES: readonly string[] = ['on', 'auto', 'off'];
+
+function isValidSiteModeOverride(override: unknown): boolean {
+    return isPlainObject(override) && isNonEmptyString(override.url) && SITE_MODE_VALUES.includes(override.mode as string);
 }

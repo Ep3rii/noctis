@@ -4,27 +4,26 @@ Extensão do Chrome que aplica modo escuro a todos os sites. É uma releitura in
 
 - **Nome no Chrome:** Noctis
 - **ID fixo:** `knhbfkhkepphmoplahjlhlallggiipeb`
-- **Versão:** 1.4.0
+- **Versão:** 1.5.0
 - **Ícone:** lua crescente sobre um disco azul-noite
 
 ## Painel e configurações
 
-O painel do botão da extensão segue a ordem "site primeiro":
+Tudo no painel vale **só para o site atual** (todas as abas dele):
 
-- **Modo geral:** Ligado, Automático ou Desligado. "Automático" segue o modo escuro do sistema, ou a agenda configurada em Configurações → Automação.
-- **A lua** só indica o estado do site atual: cheia quando a página está escura, minguante quando não está.
-- **"Escurecer este site"** é o interruptor do site. Ele muda na hora e a lua mostra "Aplicando…" até a página acompanhar; fica desabilitado quando o Noctis está desligado e vira "Recarregar página" numa aba aberta antes de recarregar a extensão.
-- **Estados explicados:** site já escuro por conta própria, aba sem o script e site desligado (os ajustes ficam esmaecidos e uma linha explica por quê).
-- **Ajustes:** modo Escuro/Claro, modo de geração do site, brilho, contraste, sépia, tons de cinza e "Ajustes só para este site".
-- **Geração:** "Padrão: <modo em uso>" (segue o modo padrão das Configurações), Equilibrado (dinâmico), Rápido (filtro), Cores fiéis (filtro+) e Leve (estático). A escolha vale só para o site atual (`siteEngines`).
+- **A lua** indica o estado do site: cheia quando a página está escura, minguante quando não está. Abaixo, o estado explicado (site desligado, automático claro agora, site já escuro, página protegida, aba que precisa recarregar).
+- **Ligado / Automático / Desligado** é o modo do site. "Automático" segue a automação (sistema, horário ou localização). Sites sem escolha própria seguem o **modo padrão** das Configurações; escolher no painel o próprio padrão remove a escolha do site.
+- **Ajustes** (modo Escuro/Claro, geração, brilho, contraste, sépia, tons de cinza) criam o tema do site no primeiro ajuste. "Usar ajustes padrão" volta o site ao tema das Configurações.
 
-**Desempenho:** um ajuste recalcula o tema na hora só nas abas visíveis; as abas em segundo plano recebem o tema quando são ativadas ([theme-update-scheduling.ts](src/background/theme-update-scheduling.ts)).
+Uma mudança feita no painel atualiza só as abas daquele site ([settings-change-scope.ts](src/background/settings-change-scope.ts)). As regras de decisão ficam em [site-mode.ts](src/utils/site-mode.ts) e [site-darkness.ts](src/utils/site-darkness.ts), usadas pelo background e pelo painel.
 
-**Tema provisório:** ao ligar o Noctis numa página já carregada, um estilo escuro simples é aplicado na hora e o tema completo é calculado depois da próxima pintura ([interim-theme.ts](src/inject/dynamic-theme/interim-theme.ts)). No YouTube, a página escurece em ~55 ms em vez de ~1,4 s; o tempo até o tema completo não muda.
+Configurações de versões anteriores são convertidas automaticamente: as listas de sites herdadas (`enabledFor`, `disabledFor`, "escurecer só os sites da lista") viram modos por site ([site-modes-migration.ts](src/utils/site-modes-migration.ts)), inclusive em arquivos importados.
 
 As **Configurações** são uma página única em português, com índice lateral: Geral, Aparência, Sites, Automação, Atalhos, Avançado e Sobre.
 
-- **Geral → "Respeitar sites que já são escuros":** deixa como estão os sites com tema escuro próprio.
+- **Geral → Modo padrão para sites:** Ligado, Automático ou Desligado para sites sem escolha própria.
+- **Geral → "Respeitar sites que já são escuros":** sites com tema escuro próprio ficam como estão, a menos que o site esteja em Ligado por escolha própria.
+- **Sites:** a lista de sites com modo próprio, com troca de modo, remoção e inclusão.
 - **Aparência → Imagens e fundos:** imagens de fundo Inteligente (padrão), Escurecer (mantém as imagens, mais escuras) ou Preservar (não altera), e escurecer fotos e vídeos de 0 a 50%. Valem no modo Equilibrado. A decisão sobre imagens de fundo fica em [background-image-treatment.ts](src/inject/dynamic-theme/background-image-treatment.ts).
 
 As configurações ficam só neste computador por padrão. A sincronização com a conta Google pode ser ligada em Configurações → Avançado.
@@ -123,3 +122,4 @@ A cada melhoria, atualize `extensionVersion` e `versionName` em `src/noctis/noct
 | 1.2.0 | Lua com resposta imediata, estados explicados no painel, modo de geração por site com nomes simples, imagens de fundo e fotos configuráveis, Configurações em página única em português |
 | 1.3.0 | Lua só como indicador e interruptor "Escurecer este site", "Padrão" no lugar de "Automático" no modo de geração, ajustes recalculam só as abas visíveis, testes da página de Configurações, do modo por site e dos modos de imagem |
 | 1.4.0 | Tema provisório: a página escurece na hora ao ligar o Noctis, e o tema completo assume depois da próxima pintura |
+| 1.5.0 | Tudo por site: Ligado/Automático/Desligado do painel valem só para o site atual; ajustes sempre do site; sem o interruptor "Escurecer este site"; modo padrão e lista de sites nas Configurações; migração das listas antigas; mudança atualiza só as abas do site |

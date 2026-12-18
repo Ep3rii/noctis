@@ -5,7 +5,8 @@ import type {SiteState, SiteStatus} from './site-state';
 const SITE_STATUS_MESSAGE_KEYS: Readonly<Record<SiteStatus, string>> = {
     'dark': 'site_status_dark',
     'not-dark': 'site_status_not_dark',
-    'all-off': 'site_status_all_off',
+    'site-off': 'site_status_site_off',
+    'auto-light': 'site_status_auto_light',
     'dark-theme-detected': 'dark_theme_detected',
     'protected': 'page_protected',
     'in-dark-list': 'page_in_dark_list',

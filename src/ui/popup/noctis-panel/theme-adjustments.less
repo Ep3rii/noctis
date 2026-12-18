@@ -9,41 +9,14 @@
     gap: 0.625rem;
 }
 
-// Ajustes sem efeito visível agora: site claro ou Noctis desligado.
+// Ajustes sem efeito visível agora: site desligado ou claro.
 // O botão ativo vira contorno em vez de esmaecer, para continuar legível.
 .noctis-panel--off .theme-adjustments,
 .theme-adjustments--inactive {
     .theme-mode__label,
     .theme-mode__option,
-    .engine-choice {
-    align-items: center;
-    display: grid;
-    gap: 0.5rem;
-    grid-template-columns: minmax(0, 1fr) 11.75rem;
-    min-width: 0;
-
-    &__label {
-        font-size: @size-text-normal;
-    }
-
-    &__select {
-        background-color: @noctis-night;
-        border: 1px solid @noctis-line;
-        border-radius: 0.375rem;
-        color: @noctis-mist;
-        font-size: @size-text-normal;
-        height: 1.75rem;
-        min-width: 0;
-        padding: 0 0.25rem;
-        width: 100%;
-
-        &:disabled {
-            opacity: 0.45;
-        }
-    }
-}
-
-.adjustment {
+    .engine-choice,
+    .adjustment {
         opacity: 0.55;
     }
 
@@ -165,50 +138,16 @@
     }
 }
 
-.site-only {
-    align-items: center;
+.theme-adjustments__reset {
+    align-self: flex-start;
     background: none;
     border: none;
-    color: @noctis-mist;
+    color: @noctis-moonlight;
     cursor: pointer;
-    display: flex;
     font-size: @size-text-normal;
-    gap: 0.5rem;
     padding: 0;
-    text-align: left;
 
-    &:disabled {
-        cursor: not-allowed;
-        opacity: 0.45;
-    }
-
-    &__track {
-        background-color: @noctis-line;
-        border-radius: 0.5rem;
-        flex: none;
-        height: 1rem;
-        position: relative;
-        transition: background-color 160ms;
-        width: 1.75rem;
-    }
-
-    &__knob {
-        background-color: @noctis-mist;
-        border-radius: 50%;
-        height: 0.75rem;
-        left: 0.125rem;
-        position: absolute;
-        top: 0.125rem;
-        transition: transform 160ms;
-        width: 0.75rem;
-    }
-
-    &--on &__track {
-        background-color: @noctis-moonlight;
-    }
-
-    &--on &__knob {
-        background-color: @noctis-night;
-        transform: translateX(0.75rem);
+    &:hover {
+        text-decoration: underline;
     }
 }
