@@ -79,7 +79,9 @@ export const DEFAULT_SETTINGS: UserSettings = {
     enabledFor: [],
     disabledFor: [],
     changeBrowserTheme: false,
-    syncSettings: true,
+    // Noctis é para uso local: a lista de sites só vai para a conta Google se
+    // o usuário ligar a sincronização em Opções → Advanced.
+    syncSettings: false,
     automation: {
         enabled: isEdge && isMobile ? true : false,
         mode: isEdge && isMobile ? AutomationMode.SYSTEM : AutomationMode.NONE,

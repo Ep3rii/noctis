@@ -181,8 +181,19 @@ export function validateSettings(settings: Partial<UserSettings>): SettingValida
     validateProperty(settings, 'enableForProtectedPages', isBoolean, DEFAULT_SETTINGS);
     validateProperty(settings, 'enableContextMenus', isBoolean, DEFAULT_SETTINGS);
     validateProperty(settings, 'detectDarkTheme', isBoolean, DEFAULT_SETTINGS);
+    removeUnknownSettingKeys(settings);
 
     return {errors, settings};
+}
+
+// Arquivos exportados pela extensão original trazem chaves que o Noctis não
+// usa (fetchNews, syncSitesFixes...). Elas são descartadas sem erro para a
+// importação continuar e para não ocupar a cota do storage.
+function removeUnknownSettingKeys(settings: Partial<UserSettings>): void {
+    const settingsRecord = settings as Record<string, unknown>;
+    Object.keys(settingsRecord)
+        .filter((settingKey) => !Object.prototype.hasOwnProperty.call(DEFAULT_SETTINGS, settingKey))
+        .forEach((unknownSettingKey) => delete settingsRecord[unknownSettingKey]);
 }
 
 interface ThemeValidationResult {
