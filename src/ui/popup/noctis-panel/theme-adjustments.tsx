@@ -2,9 +2,12 @@ import {m} from 'malevic';
 
 import type {ViewProps} from '../../../definitions';
 import {getLocalMessage} from '../../../utils/locales';
+import {buildSiteEngineChange} from '../../../utils/site-theme-engine';
 import {getCurrentThemePreset} from '../../current-theme-preset';
 
 import AdjustmentSlider from './adjustment-slider';
+import EngineChoiceSelect from './engine-choice-select';
+import {getSiteEngineChoice} from './model/engine-choice';
 import type {SiteState} from './model/site-state';
 import {buildSiteOnlyThemeToggle, hasSiteOnlyTheme} from './model/site-only-theme';
 import {areAdjustmentsActiveOnPage, shouldExplainInactiveAdjustments} from './model/site-status';
@@ -28,6 +31,11 @@ export default function ThemeAdjustments({data, actions, siteState}: ThemeAdjust
         <section class={{'theme-adjustments': true, 'theme-adjustments--inactive': !isActiveOnPage}}>
             {shouldExplainInactiveAdjustments(siteState) ? <p class="theme-adjustments__hint">{getLocalMessage('adjustments_inactive_hint')}</p> : null}
             <ThemeModeSwitch mode={theme.mode} onChange={(mode) => change({mode})} />
+            <EngineChoiceSelect
+                choice={getSiteEngineChoice(data.settings.siteEngines, data.activeTab.url)}
+                isDisabled={siteState.status === 'protected' || siteState.status === 'local-files-forbidden'}
+                onChange={(choice) => actions.changeSettings({siteEngines: buildSiteEngineChange(data.settings.siteEngines, data.activeTab.url, choice)})}
+            />
             {ADJUSTMENT_KINDS.map((kind) => (
                 <AdjustmentSlider kind={kind} value={theme[kind]} onChange={(value) => change({[kind]: value})} />
             ))}

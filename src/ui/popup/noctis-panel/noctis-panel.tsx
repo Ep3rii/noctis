@@ -3,6 +3,7 @@ import {withForms} from 'malevic/forms';
 
 import type {ViewProps} from '../../../definitions';
 import {getLocalMessage} from '../../../utils/locales';
+import {resolveSiteThemeEngine} from '../../../utils/site-theme-engine';
 import {getCurrentThemePreset} from '../../current-theme-preset';
 import {compose} from '../../utils';
 
@@ -47,7 +48,7 @@ function NoctisPanel(props: ViewProps): Malevic.Child {
             </header>
             <SiteMoonToggle siteState={siteState} onToggle={() => onSiteMoonClick(props, siteState)} />
             <ThemeAdjustments data={data} actions={actions} siteState={siteState} />
-            <PanelFooter data={data} siteState={siteState} themeEngine={theme.engine} />
+            <PanelFooter data={data} siteState={siteState} themeEngine={resolveSiteThemeEngine(data.settings.siteEngines, data.activeTab.url, theme.engine)} />
         </body>
     );
 }

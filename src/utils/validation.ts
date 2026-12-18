@@ -1,4 +1,5 @@
 import {DEFAULT_SETTINGS, DEFAULT_THEME} from '../defaults';
+import {ThemeEngine} from '../generators/theme-engines';
 import type {UserSettings, Theme, ThemePreset, CustomSiteConfig, TimeSettings, LocationSettings, Automation} from '../definitions';
 
 import {AutomationMode} from './automation';
@@ -139,6 +140,7 @@ export function validateSettings(settings: Partial<UserSettings>): SettingValida
     validateArray(settings, 'enabledFor', isNonEmptyString);
     validateProperty(settings, 'disabledFor', isArray, DEFAULT_SETTINGS);
     validateArray(settings, 'disabledFor', isNonEmptyString);
+    validateArray(settings, 'siteEngines', isValidSiteEngineOverride);
 
     validateProperty(settings, 'enabledByDefault', isBoolean, DEFAULT_SETTINGS);
     validateProperty(settings, 'changeBrowserTheme', isBoolean, DEFAULT_SETTINGS);
@@ -226,6 +228,14 @@ export function validateTheme(theme: Partial<Theme> | null | undefined): ThemeVa
     validateProperty(theme, 'lightColorScheme', isNonEmptyString, DEFAULT_THEME);
     validateProperty(theme, 'darkColorScheme', isNonEmptyString, DEFAULT_THEME);
     validateProperty(theme, 'immediateModify', isBoolean, DEFAULT_THEME);
+    validateProperty(theme, 'backgroundImages', isOneOf('smart', 'preserve', 'dim'), DEFAULT_THEME);
+    validateProperty(theme, 'photoDimming', isNumberBetween(0, 50), DEFAULT_THEME);
 
     return {errors, theme};
+}
+
+const THEME_ENGINE_VALUES: readonly string[] = Object.values(ThemeEngine);
+
+function isValidSiteEngineOverride(override: unknown): boolean {
+    return isPlainObject(override) && isNonEmptyString(override.url) && THEME_ENGINE_VALUES.includes(override.engine as string);
 }

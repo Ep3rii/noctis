@@ -38,6 +38,8 @@ export const DEFAULT_THEME: Theme = {
     lightColorScheme: 'Default',
     darkColorScheme: 'Default',
     immediateModify: false,
+    backgroundImages: 'smart',
+    photoDimming: 0,
 };
 
 export const DEFAULT_COLORSCHEME: ParsedColorSchemeConfig = {
@@ -78,6 +80,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
     enabledByDefault: true,
     enabledFor: [],
     disabledFor: [],
+    siteEngines: [],
     changeBrowserTheme: false,
     // Noctis é para uso local: a lista de sites só vai para a conta Google se
     // o usuário ligar a sincronização em Opções → Advanced.

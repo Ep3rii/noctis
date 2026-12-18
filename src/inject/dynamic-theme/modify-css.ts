@@ -16,6 +16,8 @@ import {getImageDetails, getFilteredImageURL, getSolidColorImageURL, cleanImageP
 import {modifyBackgroundColor, modifyBorderColor, modifyForegroundColor, modifyGradientColor, modifyShadowColor, clearColorModificationCache} from './modify-colors';
 import {getSheetScope} from './style-scope';
 import type {CSSVariableModifier, VariablesStore} from './variables';
+import {decideBackgroundImageTreatment} from './background-image-treatment';
+import type {BackgroundImageTraits, BackgroundImageTreatment} from './background-image-treatment';
 
 
 declare const __CHROMIUM_MV3__: boolean;
@@ -162,6 +164,12 @@ export function getModifiedUserAgentStyle(theme: Theme, isIFrame: boolean, style
     lines.push('a {');
     lines.push(`    color: ${modifyForegroundColor({r: 0, g: 64, b: 255}, theme)};`);
     lines.push('}');
+    // Noctis: escurece fotos e vídeos (SVGs ficam de fora: costumam ser ícones).
+    if (theme.mode === 1 && theme.photoDimming > 0) {
+        lines.push('img:not([src*=".svg"]), picture, video {');
+        lines.push(`    filter: brightness(${100 - theme.photoDimming}%);`);
+        lines.push('}');
+    }
     lines.push('table {');
     lines.push(`    border-color: ${modifyBorderColor({r: 128, g: 128, b: 128}, theme)};`);
     lines.push('}');
@@ -590,48 +598,59 @@ export function getBgImageModifier(
         };
 
         const getBgImageValue = (imageDetails: ImageDetails, theme: Theme) => {
-            const {isDark, isLight, isTransparent, isLarge, solidColor, width} = imageDetails;
-            let result: string | null = null;
+            const traits: BackgroundImageTraits = {
+                isDark: imageDetails.isDark,
+                isLight: imageDetails.isLight,
+                isTransparent: imageDetails.isTransparent,
+                isLarge: imageDetails.isLarge,
+                width: imageDetails.width,
+                hasSolidColor: Boolean(imageDetails.solidColor),
+                hasDataURL: Boolean(imageDetails.dataURL),
+            };
+            const treatment = decideBackgroundImageTreatment(traits, theme.backgroundImages ?? 'smart', theme.mode);
+            return applyBgImageTreatment(treatment, imageDetails, theme);
+        };
+
+        const applyBgImageTreatment = (treatment: BackgroundImageTreatment, imageDetails: ImageDetails, theme: Theme): string | null => {
             const logSrc = imageDetails.src.startsWith('data:') ? 'data:' : imageDetails.src;
-            if (isLarge && isLight && !isTransparent && theme.mode === 1) {
-                logInfo(`Hiding large light image ${logSrc}`);
-                result = 'none';
-            } else if (isDark && isTransparent && theme.mode === 1 && width > 2) {
-                logInfo(`Inverting dark image ${logSrc}`);
-                if (canFilterImage(imageDetails.src)) {
-                    const inverted = getFilteredImageURL(imageDetails, {...theme, sepia: clamp(theme.sepia + 10, 0, 100)});
-                    result = `url("${inverted}")`;
-                } else if (isSafeToInvert()) {
-                    pushFilter?.('invert');
-                }
-            } else if (isLight && !isTransparent && theme.mode === 1) {
-                if (solidColor) {
-                    logInfo(`Replacing image with a solid color ${logSrc}`);
-                    const darkColor = modifyBackgroundColor(solidColor, theme, false);
-                    const solid = getSolidColorImageURL(imageDetails, darkColor);
-                    result = `url("${solid}")`;
-                } else if (canFilterImage(imageDetails.src)) {
-                    logInfo(`Inverting light image ${logSrc}`);
-                    const inverted = getFilteredImageURL(imageDetails, theme);
-                    result = `url("${inverted}")`;
-                } else if (isSafeToInvert()) {
-                    pushFilter?.('invert');
-                }
-            } else if (theme.mode === 0 && isLight && imageDetails.dataURL) {
-                logInfo(`Applying filter to image ${logSrc}`);
-                if (canFilterImage(imageDetails.src)) {
-                    const filtered = getFilteredImageURL(imageDetails, {...theme, brightness: clamp(theme.brightness - 10, 5, 200), sepia: clamp(theme.sepia + 10, 0, 100)});
-                    result = `url("${filtered}")`;
-                } else {
-                    pushFilter?.('dim');
-                }
-            } else {
-                if (theme.mode === 1 && !canFilterImage(imageDetails.src)) {
-                    pushFilter?.('none');
-                }
-                logInfo(`Not modifying the image ${logSrc}`);
+            logInfo(`Background image treatment "${treatment}" for ${logSrc}`);
+            if (treatment === 'hide') {
+                return 'none';
             }
-            return result;
+            if (treatment === 'invert-dark' || treatment === 'invert-light') {
+                if (canFilterImage(imageDetails.src)) {
+                    const invertTheme = treatment === 'invert-dark' ? {...theme, sepia: clamp(theme.sepia + 10, 0, 100)} : theme;
+                    return `url("${getFilteredImageURL(imageDetails, invertTheme)}")`;
+                }
+                if (isSafeToInvert()) {
+                    pushFilter?.('invert');
+                }
+                return null;
+            }
+            if (treatment === 'solid-color') {
+                const darkColor = modifyBackgroundColor(imageDetails.solidColor!, theme, false);
+                return `url("${getSolidColorImageURL(imageDetails, darkColor)}")`;
+            }
+            if (treatment === 'dim-light') {
+                return applyDimTreatment(imageDetails, theme);
+            }
+            if (theme.mode === 1 && !canFilterImage(imageDetails.src)) {
+                pushFilter?.('none');
+            }
+            return null;
+        };
+
+        // Em modo escuro o filtro é calculado como tema claro (sem inverter) e
+        // mais escuro, para a imagem continuar reconhecível.
+        const applyDimTreatment = (imageDetails: ImageDetails, theme: Theme): string | null => {
+            if (!canFilterImage(imageDetails.src) || !imageDetails.dataURL) {
+                pushFilter?.('dim');
+                return null;
+            }
+            const dimTheme = theme.mode === 1 ?
+                {...theme, mode: 0 as const, brightness: clamp(theme.brightness - 40, 5, 200)} :
+                {...theme, brightness: clamp(theme.brightness - 10, 5, 200), sepia: clamp(theme.sepia + 10, 0, 100)};
+            return `url("${getFilteredImageURL(imageDetails, dimTheme)}")`;
         };
 
         const modifiers: Array<CSSValueModifier | null> = [];

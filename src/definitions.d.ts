@@ -3,6 +3,7 @@ import type {ThemeEngine} from './generators/theme-engines';
 import type {AutomationMode} from './utils/automation';
 import type {ParsedColorSchemeConfig} from './utils/colorscheme-parser';
 import type {DebugMessageTypeBGtoCS, DebugMessageTypeBGtoUI, DebugMessageTypeCStoBG, MessageTypeBGtoCS, MessageTypeBGtoUI, MessageTypeCStoBG, MessageTypeCStoUI, MessageTypeUItoBG, MessageTypeUItoCS} from './utils/message';
+import type {SiteEngineOverride} from './utils/site-theme-engine';
 
 export type ColorScheme = 'dark' | 'light';
 
@@ -65,6 +66,9 @@ export interface Theme {
     lightColorScheme: string;
     darkColorScheme: string;
     immediateModify: boolean;
+    // Noctis: tratamento das imagens de fundo e escurecimento de fotos (0–50%).
+    backgroundImages: 'smart' | 'preserve' | 'dim';
+    photoDimming: number;
 }
 
 export interface CustomSiteConfig {
@@ -95,6 +99,8 @@ export interface UserSettings {
     enabledByDefault: boolean;
     enabledFor: string[];
     disabledFor: string[];
+    // Noctis: modo de geração escolhido para sites específicos.
+    siteEngines: SiteEngineOverride[];
     changeBrowserTheme: boolean;
     syncSettings: boolean;
     automation: Automation;
