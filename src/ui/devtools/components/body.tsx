@@ -7,10 +7,9 @@ import {formatDetectorHints, parseDetectorHints} from '../../../generators/detec
 import {formatDynamicThemeFixes, parseDynamicThemeFixes} from '../../../generators/dynamic-theme';
 import {formatStaticThemes, parseStaticThemes} from '../../../generators/static-theme';
 import {ThemeEngine} from '../../../generators/theme-engines';
-import {isMobile} from '../../../utils/platform';
-import {Button, Overlay} from '../../controls';
+import {Overlay} from '../../controls';
 import TabPanel from '../../options/tab-panel/tab-panel';
-import {getCurrentThemePreset} from '../../popup/theme/utils';
+import {getCurrentThemePreset} from '../../current-theme-preset';
 import type {DevtoolsProps} from '../types';
 
 import {ConfigEditorTabs} from './config-editor-tabs';
@@ -31,12 +30,6 @@ export default function Body(props: DevtoolsProps): Malevic.Child {
     function onTabChange(tabId: string) {
         store.activeTabId = tabId;
         context.refresh();
-    }
-
-    const previewButtonText = data.settings.previewNewDesign ? 'Switch to old design' : 'Enable design prototype';
-
-    function toggleDesign(): void {
-        actions.changeSettings({previewNewDesign: !data.settings.previewNewDesign});
     }
 
     return (
@@ -142,11 +135,6 @@ export default function Body(props: DevtoolsProps): Malevic.Child {
                             } as DetectorHint;
                         }}
                     />
-                </TabPanel.Tab>
-                <TabPanel.Tab id="advanced" label="Advanced">
-                    <div class="buttons">
-                        {isMobile ? null : <Button class="preview-design-button" onclick={toggleDesign}>{previewButtonText}</Button>}
-                    </div>
                 </TabPanel.Tab>
             </TabPanel>
             <Overlay />

@@ -4,8 +4,23 @@ Extensão do Chrome que aplica modo escuro a todos os sites. É uma releitura in
 
 - **Nome no Chrome:** Noctis
 - **ID fixo:** `knhbfkhkepphmoplahjlhlallggiipeb`
-- **Versão:** 1.0.0
+- **Versão:** 1.1.0
 - **Ícone:** lua crescente sobre um disco azul-noite
+
+## Painel e opções
+
+O painel do botão da extensão segue a ordem "site primeiro":
+
+- **Modo geral:** Ligado, Automático ou Desligado. "Automático" segue o modo escuro do sistema, ou a agenda configurada em Opções → Automation.
+- **A lua** é o interruptor do site atual: cheia quando a página está escura, minguante quando não está. Abaixo dela aparecem o site e o estado.
+- **Ajustes:** modo Escuro/Claro, brilho, contraste, sépia e tons de cinza, com "Ajustes só para este site" para criar um tema próprio do site.
+- **Rodapé:** todas as configurações, exportar o CSS do site (motor dinâmico) e a versão.
+
+Cores, fonte, motor de tema e redefinição ficam em Opções → Appearance. A lista de sites, a automação e os atalhos continuam nas outras abas das Opções.
+
+As configurações ficam só neste computador por padrão. A sincronização com a conta Google pode ser ligada em Opções → Advanced.
+
+O código do painel fica em [src/ui/popup/noctis-panel/](src/ui/popup/noctis-panel/). As regras (modo geral, estado do site, ajustes, tema do site) estão em funções puras em `model/`, com testes em [tests/unit/noctis/popup/](tests/unit/noctis/popup/).
 
 ## Independência do projeto original
 
@@ -95,3 +110,4 @@ A cada melhoria, atualize `extensionVersion` e `versionName` em `src/noctis/noct
 | --- | --- |
 | 1.0.0 | Releitura inicial: identidade Noctis, ícones próprios, sem dependência do projeto original |
 | 1.0.1 | Arquivos exportados com nome Noctis, segunda barreira para fetch de outras origens, CI, limpeza de código órfão |
+| 1.1.0 | Painel novo "site primeiro" com a lua como interruptor, aba Appearance nas Opções, paleta Noctis em toda a interface, sincronização desligada por padrão, remoção do modo Plus e dos alvos não MV3, barreira de fetch testada de ponta a ponta |

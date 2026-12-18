@@ -1,0 +1,81 @@
+@import "../../theme";
+
+@moon-size: 5rem;
+@moon-phase-motion: 320ms ease;
+
+.site-moon {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+
+    &__toggle {
+        background: transparent;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        height: @moon-size;
+        margin-bottom: 0.625rem;
+        padding: 0;
+        width: @moon-size;
+
+        &:hover:not(:disabled) .site-moon__disc {
+            filter: brightness(1.08);
+        }
+
+        &:focus-visible {
+            outline-offset: 0.375rem;
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            opacity: 0.45;
+        }
+    }
+
+    &__disc {
+        border-radius: 50%;
+        display: block;
+        height: 100%;
+        transition: background-color @moon-phase-motion, box-shadow @moon-phase-motion;
+        width: 100%;
+    }
+
+    // Lua cheia: o site está escuro.
+    &__toggle--full &__disc {
+        background-color: @noctis-moonlight;
+        box-shadow:
+            inset -0.5rem -0.5rem 1.25rem fade(@noctis-haze, 45%),
+            0 0 2rem fade(@noctis-moonlight, 30%);
+    }
+
+    // Lua minguante: o site está claro; só a borda iluminada aparece.
+    &__toggle--waning &__disc {
+        background-color: @noctis-dusk;
+        box-shadow:
+            inset 1.1rem 0 0 0 @noctis-moonlight,
+            0 0 0 1px @noctis-line;
+    }
+
+    &__host {
+        font-size: 1rem;
+        font-weight: bold;
+        line-height: 1.375rem;
+        margin: 0;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__status {
+        color: @noctis-haze;
+        font-size: @size-text-normal;
+        line-height: @size-text-normal-height;
+        margin: 0.125rem 0 0;
+    }
+
+    &__status--warning {
+        color: @color-error;
+    }
+}

@@ -1,0 +1,135 @@
+@import "../../theme";
+
+@track-height: 0.25rem;
+@thumb-size: 0.875rem;
+
+.theme-adjustments {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.noctis-panel--off .theme-adjustments {
+    opacity: 0.6;
+}
+
+.theme-mode {
+    align-items: center;
+    display: grid;
+    gap: 0.125rem;
+    grid-template-columns: 1fr 4.5rem 4.5rem;
+
+    &__label {
+        font-size: @size-text-normal;
+    }
+
+    &__option {
+        .segmented-option();
+        border: 1px solid @noctis-line;
+    }
+
+    &__option--active {
+        .segmented-option-active();
+        border-color: @noctis-moonlight;
+    }
+}
+
+.adjustment {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 0.25rem;
+
+    &__label {
+        font-size: @size-text-normal;
+    }
+
+    &__value {
+        color: @noctis-haze;
+        font-size: @size-text-normal;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__range {
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
+        cursor: pointer;
+        // Escapado: o build compila Less com math: 'always', que faria a divisão.
+        grid-column: ~"1 / -1";
+        height: 1rem;
+        margin: 0;
+        width: 100%;
+
+        &::-webkit-slider-runnable-track {
+            background: linear-gradient(to right, @noctis-moonlight var(--adjustment-fill), @noctis-line var(--adjustment-fill));
+            border-radius: (@track-height / 2);
+            height: @track-height;
+        }
+
+        &::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            background-color: @noctis-moonlight;
+            border: 2px solid @noctis-night;
+            border-radius: 50%;
+            height: @thumb-size;
+            margin-top: ((@track-height - @thumb-size) / 2);
+            width: @thumb-size;
+        }
+
+        &:focus-visible {
+            outline: none;
+
+            &::-webkit-slider-thumb {
+                box-shadow: 0 0 0 2px @noctis-moonlight;
+            }
+        }
+    }
+}
+
+.site-only {
+    align-items: center;
+    background: none;
+    border: none;
+    color: @noctis-mist;
+    cursor: pointer;
+    display: flex;
+    font-size: @size-text-normal;
+    gap: 0.5rem;
+    padding: 0;
+    text-align: left;
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+    }
+
+    &__track {
+        background-color: @noctis-line;
+        border-radius: 0.5rem;
+        flex: none;
+        height: 1rem;
+        position: relative;
+        transition: background-color 160ms;
+        width: 1.75rem;
+    }
+
+    &__knob {
+        background-color: @noctis-mist;
+        border-radius: 50%;
+        height: 0.75rem;
+        left: 0.125rem;
+        position: absolute;
+        top: 0.125rem;
+        transition: transform 160ms;
+        width: 0.75rem;
+    }
+
+    &--on &__track {
+        background-color: @noctis-moonlight;
+    }
+
+    &--on &__knob {
+        background-color: @noctis-night;
+        transform: translateX(0.75rem);
+    }
+}

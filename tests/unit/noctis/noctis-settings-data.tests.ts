@@ -7,6 +7,10 @@ describe('Noctis settings data', () => {
         expect(DEFAULT_SETTINGS.syncSettings).toBe(false);
     });
 
+    test('there is a single popup design, so no design preview setting exists', () => {
+        expect(Object.keys(DEFAULT_SETTINGS)).not.toContain('previewNewDesign');
+    });
+
     test('importing settings from the original extension drops keys Noctis does not know', () => {
         const importedSettings = {
             ...structuredClone(DEFAULT_SETTINGS),

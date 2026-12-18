@@ -5,23 +5,24 @@ import type {ExtensionData, DebugMessageBGtoCS, DebugMessageBGtoUI} from '../../
 import {DebugMessageTypeBGtoUI} from '../../utils/message';
 import {isFirefox, isMobile} from '../../utils/platform';
 import Connector from '../connect/connector';
+import {getFontList} from '../utils';
 
 import Body from './body/body';
 
 declare const __CHROMIUM_MV3__: boolean;
 
-function renderBody(data: ExtensionData, actions: Connector) {
-    sync(document.body, <Body data={data} actions={actions} />);
+function renderBody(data: ExtensionData, actions: Connector, fonts: string[]) {
+    sync(document.body, <Body data={data} actions={actions} fonts={fonts} />);
 }
 
 async function start(): Promise<void> {
     const connector = new Connector();
     window.addEventListener('unload', () => connector.disconnect(), {passive: true});
 
-    const data = await connector.getData();
-    renderBody(data, connector);
+    const [data, fonts] = await Promise.all([connector.getData(), getFontList()]);
+    renderBody(data, connector, fonts);
     connector.subscribeToChanges(async (newData) => {
-        renderBody(newData, connector);
+        renderBody(newData, connector, fonts);
     });
 }
 

@@ -6,6 +6,7 @@ import {Overlay} from '../../controls';
 import {AdvancedIcon, HelpIcon, KeyboardIcon, ListIcon, SettingsIcon, WatchIcon} from '../../icons';
 import {AboutTab} from '../about/about-tab';
 import {AdvancedTab} from '../advanced/advanced-tab';
+import {AppearanceTab} from '../appearance/appearance-tab';
 import {AutomationTab} from '../automation/automation-tab';
 import {GeneralTab} from '../general/general-tab';
 import {HotkeysTab} from '../hotkeys/hotkeys-tab';
@@ -35,6 +36,9 @@ export default function Body(props: BodyProps): Malevic.Child {
             <TabPanel activeTabId={store.activeTabId} onTabChange={onSettingsTabChange}>
                 <TabPanel.Tab id="general" label="General" icon={<SettingsIcon />} iconClass="settings-icon-general">
                     <GeneralTab {...props} />
+                </TabPanel.Tab>
+                <TabPanel.Tab id="appearance" label="Appearance" icon={<SettingsIcon />} iconClass="settings-icon-appearance">
+                    <AppearanceTab {...props} />
                 </TabPanel.Tab>
                 <TabPanel.Tab id="site-list" label="Site List" icon={<ListIcon />} iconClass="settings-icon-list">
                     <SiteListTab {...props} />

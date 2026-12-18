@@ -1,0 +1,51 @@
+import {m} from 'malevic';
+import {withForms} from 'malevic/forms';
+
+import type {ViewProps} from '../../../definitions';
+import {getLocalMessage} from '../../../utils/locales';
+import {getCurrentThemePreset} from '../../current-theme-preset';
+import {compose} from '../../utils';
+
+import GlobalModeSwitch from './global-mode-switch';
+import PanelFooter from './panel-footer';
+import type {SiteState} from './model/site-state';
+import {buildSiteState} from './model/site-state';
+import SiteMoonToggle from './site-moon-toggle';
+import ThemeAdjustments from './theme-adjustments';
+
+// PDFs não entram na lista de sites: são ligados pela opção enableForPDF.
+function toggleCurrentSite({data, actions}: ViewProps, siteState: SiteState): void {
+    if (siteState.isPDF) {
+        actions.changeSettings({enableForPDF: !data.settings.enableForPDF});
+        return;
+    }
+    actions.toggleActiveTab();
+}
+
+function NoctisPanel(props: ViewProps): Malevic.Child {
+    const {data, actions} = props;
+    if (!data.isReady) {
+        return (
+            <body class="noctis-panel noctis-panel--loading">
+                <p class="noctis-panel__loading">{getLocalMessage('loading_please_wait')}</p>
+            </body>
+        );
+    }
+    const siteState = buildSiteState(data);
+    const {theme} = getCurrentThemePreset(props);
+    return (
+        <body class={{'noctis-panel': true, 'noctis-panel--off': !data.isEnabled}}>
+            <header class="panel-header">
+                <img class="panel-header__wordmark" src="../assets/images/noctis-wordmark.svg" alt="Noctis" />
+                <GlobalModeSwitch settings={data.settings} actions={actions} />
+            </header>
+            <SiteMoonToggle siteState={siteState} onToggle={() => toggleCurrentSite(props, siteState)} />
+            <ThemeAdjustments data={data} actions={actions} siteState={siteState} />
+            <PanelFooter data={data} siteState={siteState} themeEngine={theme.engine} />
+        </body>
+    );
+}
+
+// withForms mantém o valor dos sliders sincronizado com o tema quando ele
+// muda por fora (outro popup, atalho, automação).
+export default compose(NoctisPanel as any, withForms) as (props: ViewProps) => Malevic.Child;

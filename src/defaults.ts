@@ -95,7 +95,6 @@ export const DEFAULT_SETTINGS: UserSettings = {
         latitude: null,
         longitude: null,
     },
-    previewNewDesign: false,
     enableForPDF: true,
     enableForProtectedPages: false,
     enableContextMenus: false,

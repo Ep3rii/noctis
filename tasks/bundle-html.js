@@ -15,7 +15,7 @@ function html(title, hasLoader, hasStyleSheet) {
         '        <meta charset="utf-8" />',
         `        <title>${title}</title>`,
         hasStyleSheet ? [
-            '        <meta name="theme-color" content="#0B2228" />',
+            '        <meta name="theme-color" content="#141B2E" />',
             '        <meta name="viewport" content="width=device-width, initial-scale=1" />',
             '        <link rel="stylesheet" type="text/css" href="style.css" />',
             '        <link',

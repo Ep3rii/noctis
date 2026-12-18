@@ -15,7 +15,6 @@ export interface ExtensionData {
     colorScheme: ParsedColorSchemeConfig;
     forcedScheme: 'dark' | 'light' | null;
     activeTab: TabInfo;
-    uiHighlights: string[];
 }
 
 export type DevFixType = 'detector' | 'dynamic' | 'filter' | 'static';
@@ -34,7 +33,6 @@ export interface ExtensionActions {
     toggleActiveTab(): void;
     applyDevFixes(type: DevFixType, text: string): Promise<void>;
     resetDevFixes(type: DevFixType): void;
-    hideHighlights(ids: string[]): void;
 }
 
 export interface ExtWrapper {
@@ -102,7 +100,6 @@ export interface UserSettings {
     automation: Automation;
     time: TimeSettings;
     location: LocationSettings;
-    previewNewDesign: boolean;
     enableForPDF: boolean;
     enableForProtectedPages: boolean;
     enableContextMenus: boolean;

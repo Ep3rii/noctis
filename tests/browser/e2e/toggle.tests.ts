@@ -26,8 +26,11 @@ async function loadBasicPage(header: string) {
 }
 
 describe('Toggling the extension', () => {
-    const automationMenuSelector = '.header__more-settings-button';
-    const automationSystemSelector = '.header__more-settings__system-dark-mode__checkbox .checkbox__input';
+    // Seletor geral do painel: Ligado | Automático | Desligado. "Automático"
+    // sem agenda configurada segue o modo escuro do sistema.
+    const globalOnSelector = '[data-global-mode="on"]';
+    const globalAutoSelector = '[data-global-mode="auto"]';
+    const globalOffSelector = '[data-global-mode="off"]';
 
     it('should turn On/Off', async () => {
         await loadBasicPage('Toggle on/off');
@@ -41,7 +44,7 @@ describe('Toggling the extension', () => {
             ['a', 'color', 'rgb(51, 145, 255)'],
         ]);
 
-        await popupUtils.click('.toggle__off');
+        await popupUtils.click(globalOffSelector);
         await timeout(500);
 
         await expectStyles([
@@ -53,7 +56,7 @@ describe('Toggling the extension', () => {
             ['a', 'color', 'rgb(0, 0, 238)'],
         ]);
 
-        await popupUtils.click('.toggle__on');
+        await popupUtils.click(globalOnSelector);
         await timeout(500);
 
         await expectStyles([
@@ -63,6 +66,32 @@ describe('Toggling the extension', () => {
             ['body', 'color', 'rgb(232, 230, 227)'],
             ['h1', 'color', 'rgb(255, 26, 26)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
+        ]);
+    });
+
+    it('should toggle the current site from the moon', async () => {
+        await loadBasicPage('Toggle site');
+        const siteMoonSelector = '[data-site-toggle]';
+
+        await expectStyles([
+            ['document', 'background-color', 'rgb(24, 26, 27)'],
+            ['h1', 'color', 'rgb(255, 26, 26)'],
+        ]);
+
+        await popupUtils.click(siteMoonSelector);
+        await timeout(500);
+
+        await expectStyles([
+            ['document', 'background-color', 'rgba(0, 0, 0, 0)'],
+            ['h1', 'color', 'rgb(255, 0, 0)'],
+        ]);
+
+        await popupUtils.click(siteMoonSelector);
+        await timeout(500);
+
+        await expectStyles([
+            ['document', 'background-color', 'rgb(24, 26, 27)'],
+            ['h1', 'color', 'rgb(255, 26, 26)'],
         ]);
     });
 
@@ -81,8 +110,7 @@ describe('Toggling the extension', () => {
             ['a', 'color', 'rgb(51, 145, 255)'],
         ]);
 
-        await popupUtils.click(automationMenuSelector);
-        await popupUtils.click(automationSystemSelector);
+        await popupUtils.click(globalAutoSelector);
 
         await expectStyles([
             ['document', 'background-color', 'rgba(0, 0, 0, 0)'],
@@ -120,7 +148,7 @@ describe('Toggling the extension', () => {
             ['a', 'color', 'rgb(0, 0, 238)'],
         ]);
 
-        await popupUtils.click(automationSystemSelector);
+        await popupUtils.click(globalOnSelector);
 
         await expectStyles([
             ['document', 'background-color', 'rgb(24, 26, 27)'],
@@ -216,8 +244,7 @@ describe('Toggling the extension', () => {
         await emulateColorScheme('dark');
         await expectStyles(darkPageExpectations);
 
-        await popupUtils.click(automationMenuSelector);
-        await popupUtils.click(automationSystemSelector);
+        await popupUtils.click(globalAutoSelector);
 
         await expectStyles(darkPageExpectations);
 
@@ -236,16 +263,11 @@ describe('Toggling the extension', () => {
         await expectStyles(lightPageExpectations);
         await expectStyles(lightSubframePageExpectations);
 
-        await popupUtils.click(automationSystemSelector);
+        await popupUtils.click(globalOnSelector);
 
         await expectStyles(darkPageExpectations);
 
         await emulateColorScheme('dark');
-    });
-
-    it('should have new design button on desktop', async () => {
-        await devtoolsUtils.click('.settings-tab-panel__button:nth-child(4)');
-        expect(await devtoolsUtils.exists('.preview-design-button'));
     });
 
     it('dynamic themes', async () => {
