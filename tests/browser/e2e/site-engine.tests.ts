@@ -1,5 +1,7 @@
 import {multiline, timeout} from '../../support/test-utils';
 
+import {syncPopupWithActiveTab} from './popup-sync';
+
 async function loadEnginePage(): Promise<void> {
     await loadTestPage({
         '/': multiline(
@@ -23,10 +25,7 @@ describe('Site generation mode', () => {
         await expectPageStyles(expect, [['body', 'background-color', 'rgb(24, 26, 27)']]);
         expect(await getRootFilter()).toBe('none');
 
-        // O popup de teste fica aberto entre os testes e guarda a aba ativa de
-        // quando abriu; uma mudança de configuração faz ele receber a aba atual.
-        await popupUtils.click('[data-site-mode="on"]');
-        await timeout(300);
+        await syncPopupWithActiveTab();
 
         await popupUtils.select('#engine-choice', 'cssFilter');
         await timeout(800);

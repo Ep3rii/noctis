@@ -1,6 +1,8 @@
 import {multiline, timeout} from '../../support/test-utils';
 import type {StyleExpectations} from '../globals';
 
+import {syncPopupWithActiveTab} from './popup-sync';
+
 async function expectStyles(styles: StyleExpectations) {
     await expectPageStyles(expect, styles);
 }
@@ -34,6 +36,7 @@ describe('Toggling the extension', () => {
 
     it('should turn On/Off', async () => {
         await loadBasicPage('Toggle on/off');
+        await syncPopupWithActiveTab();
 
         await expectStyles([
             ['document', 'background-color', 'rgb(24, 26, 27)'],
@@ -71,6 +74,7 @@ describe('Toggling the extension', () => {
 
     it('should follow system color scheme', async () => {
         await loadBasicPage('Automation (color scheme)');
+        await syncPopupWithActiveTab();
 
 
         await emulateColorScheme('light');
@@ -218,6 +222,7 @@ describe('Toggling the extension', () => {
         await emulateColorScheme('dark');
         await expectStyles(darkPageExpectations);
 
+        await syncPopupWithActiveTab();
         await popupUtils.click(globalAutoSelector);
 
         await expectStyles(darkPageExpectations);
