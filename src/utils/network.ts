@@ -1,4 +1,5 @@
 import {isFirefox} from './platform';
+import {isUrlOutsidePublicInternet} from './public-internet-host';
 
 declare const __TEST__: boolean;
 
@@ -74,71 +75,19 @@ export async function loadAsText(url: string, mimeType?: string, origin?: string
 const MAX_CORS_HOSTS = 16;
 const corsHosts = new Set<string>();
 const checkedOrigins = new Set<string>();
-const localAliases = [
-    '127-0-0-1.org.uk',
-    '42foo.com',
-    'domaincontrol.com',
-    'fbi.com',
-    'fuf.me',
-    'lacolhost.com',
-    'local.sisteminha.com',
-    'localfabriek.nl',
-    'localhost',
-    'localhst.co.uk',
-    'localmachine.info',
-    'localmachine.name',
-    'localtest.me',
-    'lvh.me',
-    'mouse-potato.com',
-    'nip.io',
-    'sslip.io',
-    'vcap.me',
-    'xip.io',
-    'yoogle.com',
-];
-const localSubDomains = [
-    '.corp',
-    '.direct',
-    '.home',
-    '.internal',
-    '.intranet',
-    '.lan',
-    '.local',
-    '.localdomain',
-    '.test',
-    '.zz',
-    ...localAliases.map((alias) => `.${alias}`),
-];
-
-function isIPHost(hostname: string): boolean {
-    if (hostname.startsWith('[')) {
-        return true;
-    }
-    const labels = hostname.split('.');
-    const last = labels[labels.length - 1];
-    return /^(0x[0-9a-f]+|\d+)$/i.test(last);
-}
 
 export function shouldIgnoreCors(url: URL) {
     if (__TEST__) {
         return false;
     }
-    const {host, port, protocol} = url;
-    const hostname = url.hostname.endsWith('.') ? url.hostname.slice(0, -1) : url.hostname;
+    const {host} = url;
     if (!corsHosts.has(host)) {
         corsHosts.add(host);
     }
     if (checkedOrigins.has(url.origin)) {
         return false;
     }
-    if (
-        corsHosts.size >= MAX_CORS_HOSTS ||
-        protocol !== 'https:' ||
-        port !== '' ||
-        localAliases.includes(hostname) ||
-        localSubDomains.some((sub) => hostname.endsWith(sub)) ||
-        isIPHost(hostname)
-    ) {
+    if (corsHosts.size >= MAX_CORS_HOSTS || isUrlOutsidePublicInternet(url)) {
         return true;
     }
     checkedOrigins.add(url.origin);

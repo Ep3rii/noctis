@@ -20,6 +20,28 @@ O teste [tests/unit/noctis/noctis-independence.tests.ts](tests/unit/noctis/nocti
 
 Os identificadores técnicos herdados (`--darkreader-*`, `data-darkreader-*`, `darkreader--*`, `window.DarkReader`, os arquivos `dr_*.png`) foram mantidos de propósito: as correções de sites e a integração com páginas dependem deles.
 
+## Atualizar as correções de sites (manual)
+
+As correções em `src/config/` não se atualizam sozinhas. Para trazer as de uma versão mais nova do Dark Reader, sem adicionar remote e com revisão:
+
+```sh
+git fetch --depth 1 --no-tags https://github.com/darkreader/darkreader.git refs/tags/v4.9.137
+git checkout FETCH_HEAD -- src/config/
+git diff --stat -- src/config/          # revisar o que mudou
+npm run test:unit                       # formato das correções e independência
+```
+
+O teste de independência falha se a lista vier com `darkreader.org` em `dark-sites.config`: apague essa linha. Se algo der errado, `git checkout HEAD -- src/config/` desfaz tudo. Esse procedimento foi testado com a `v4.9.137`.
+
+## Segurança: recursos de outras origens
+
+Para escurecer CSS e imagens de outros domínios, o background baixa esses arquivos a pedido do content script. Duas barreiras usam a mesma regra ([src/utils/public-internet-host.ts](src/utils/public-internet-host.ts)): só passam pedidos para a mesma origem da página ou para hosts públicos em https sem porta.
+
+- No content script: `shouldIgnoreCors`, que também limita a 16 hosts por página.
+- No background: [background-fetch-guard.ts](src/background/utils/background-fetch-guard.ts), que usa a origem informada pelo Chrome (`sender.origin`), não a mensagem. Cada recusa gera um log `background_fetch_rejected` nos builds de debug.
+
+Risco residual conhecido: um host de intranet com nome e certificado públicos e conteúdo sem login pode ser lido pela página. Os cookies nunca são enviados para outras origens.
+
 ## Build e instalação
 
 Requer Node 22.18 ou mais novo (o build importa arquivos `.ts` direto); o CI usa a versão do [.nvmrc](.nvmrc).
@@ -70,3 +92,4 @@ A cada melhoria, atualize `extensionVersion` e `versionName` em `src/noctis/noct
 | Versão | Mudança |
 | --- | --- |
 | 1.0.0 | Releitura inicial: identidade Noctis, ícones próprios, sem dependência do projeto original |
+| 1.0.1 | Arquivos exportados com nome Noctis, segunda barreira para fetch de outras origens, CI, limpeza de código órfão |

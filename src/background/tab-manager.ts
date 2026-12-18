@@ -8,11 +8,13 @@ import {getURLHostOrProtocol} from '../utils/url';
 import IconManager from './icon-manager';
 
 import {makeFirefoxHappy} from './make-firefox-happy';
+import {findBackgroundFetchRejectionReason} from './utils/background-fetch-guard';
 import {ASSERT, logInfo, logWarn} from './utils/log';
 import type {FileLoader} from './utils/network';
 import {createFileLoader} from './utils/network';
 import {isPanel} from './utils/tab';
 
+declare const __TEST__: boolean;
 declare const __CHROMIUM_MV2__: boolean;
 declare const __CHROMIUM_MV3__: boolean;
 declare const __THUNDERBIRD__: boolean;
@@ -252,6 +254,14 @@ export default class TabManager {
                         }
                     }
                     const {url, responseType, mimeType, origin} = message.data;
+                    // Builds de teste servem páginas e CSS de outra origem em portas locais;
+                    // a regra é coberta por testes unitários (background-fetch-guard.tests.ts).
+                    const rejectionReason = __TEST__ ? null : findBackgroundFetchRejectionReason(url, sender.origin);
+                    if (rejectionReason) {
+                        logWarn({event: 'background_fetch_rejected', tabId: sender.tab?.id, frameId: sender.frameId, reason: rejectionReason});
+                        sendResponse({error: rejectionReason});
+                        return false;
+                    }
                     if (!TabManager.fileLoader) {
                         TabManager.fileLoader = createFileLoader();
                     }
