@@ -78,4 +78,21 @@
     &__status--warning {
         color: @color-error;
     }
+
+    // Pulso suave enquanto a página aplica o pedido (resposta ao clique).
+    &__toggle--applying &__disc {
+        animation: site-moon-applying 1.2s ease-in-out infinite;
+    }
+}
+
+@keyframes site-moon-applying {
+    50% {
+        opacity: 0.6;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-moon__toggle--applying .site-moon__disc {
+        animation: none;
+    }
 }

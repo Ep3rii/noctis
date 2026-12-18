@@ -10,11 +10,20 @@
 }
 
 // Ajustes sem efeito visível agora: site claro ou Noctis desligado.
+// O botão ativo vira contorno em vez de esmaecer, para continuar legível.
 .noctis-panel--off .theme-adjustments,
 .theme-adjustments--inactive {
-    .theme-mode,
+    .theme-mode__label,
+    .theme-mode__option,
     .adjustment {
-        opacity: 0.5;
+        opacity: 0.55;
+    }
+
+    .theme-mode__option--active {
+        background-color: transparent;
+        border-color: @noctis-moonlight;
+        color: @noctis-moonlight;
+        opacity: 1;
     }
 }
 
