@@ -28,6 +28,7 @@ import {manageStyle, getManageableStyles, cleanLoadingLinks, setIgnoredCSSURLs} 
 import {injectProxy} from './stylesheet-proxy';
 import {variablesStore} from './variables';
 import {watchForStyleChanges, stopWatchingForStyleChanges} from './watch';
+import {runAfterNextPaint, shouldShowInterimTheme} from './interim-theme';
 
 export {createFallbackFactory} from './modify-css';
 
@@ -379,12 +380,20 @@ function replaceCSSTemplates($cssText: string) {
     });
 }
 
+// Marca o <style> do tema provisório do Noctis (ver applyInterimTheme).
+const INTERIM_THEME_ATTRIBUTE = 'data-noctis-interim';
+
+function removeInterimTheme(): void {
+    document.querySelectorAll(`[${INTERIM_THEME_ATTRIBUTE}]`).forEach((interimStyle) => removeNode(interimStyle));
+}
+
 function cleanFallbackStyle() {
     const fallback = (
         staticStyleMap.get(document.head)?.get('darkreader--fallback') ||
         staticStyleMap.get(document)?.get('darkreader--fallback') ||
         document.querySelector('.darkreader--fallback')
     );
+    removeInterimTheme();
     if (fallback) {
         fallback.textContent = '';
     }
@@ -760,14 +769,31 @@ function tryInvertEdgePDF() {
 /**
  * TODO: expose this function to API builds via src/api function enable()
  */
-export function createOrUpdateDynamicTheme(theme: Theme, dynamicThemeFixes: DynamicThemeFix[] | null, iframe: boolean): void {
+export interface DynamicThemeActivationOptions {
+    // Ver interim-theme.ts; só o content script da extensão liga esta opção.
+    allowInterimTheme?: boolean;
+}
+
+export function createOrUpdateDynamicTheme(theme: Theme, dynamicThemeFixes: DynamicThemeFix[] | null, iframe: boolean, options: DynamicThemeActivationOptions = {}): void {
     const dynamicThemeFix = selectRelevantFix(document.location.href, dynamicThemeFixes);
 
     // Most websites will have only the generic fix applied ('*'), some will have generic fix and one site-specific fix (two in total),
     // and very few will have multiple site-specific fixes
     // TODO: add a navigation listener here for this case
 
-    createOrUpdateDynamicThemeInternal(theme, dynamicThemeFix, iframe);
+    createOrUpdateDynamicThemeInternal(theme, dynamicThemeFix, iframe, options);
+}
+
+// Escurece a página na hora com o estilo provisório; o tema completo o remove
+// em cleanFallbackStyle quando termina de ser calculado. É um <style> simples,
+// fora de createOrUpdateStyle, que recolocaria o elemento ao ser removido.
+function applyInterimTheme(interimTheme: Theme): void {
+    const interimStyle = document.createElement('style');
+    interimStyle.classList.add('darkreader', 'darkreader--interim');
+    interimStyle.setAttribute(INTERIM_THEME_ATTRIBUTE, '');
+    interimStyle.textContent = getModifiedFallbackStyle(interimTheme, {strict: true});
+    document.head.appendChild(interimStyle);
+    cleaners.push(removeInterimTheme);
 }
 
 let prevTheme: Theme | null = null;
@@ -778,7 +804,8 @@ let prevFixes: Partial<DynamicThemeFix> | null = null;
  * only for use in src/api/enable() for backwards compatibility,
  * extension should use only createOrUpdateDynamicTheme()
  */
-export function createOrUpdateDynamicThemeInternal(themeConfig: Theme, dynamicThemeFixes: Partial<DynamicThemeFix> | null, iframe: boolean): void {
+export function createOrUpdateDynamicThemeInternal(themeConfig: Theme, dynamicThemeFixes: Partial<DynamicThemeFix> | null, iframe: boolean, options: DynamicThemeActivationOptions = {}): void {
+    const isFirstActivation = prevTheme === null;
     theme = themeConfig;
     fixes = dynamicThemeFixes;
 
@@ -865,7 +892,17 @@ export function createOrUpdateDynamicThemeInternal(themeConfig: Theme, dynamicTh
         }
     };
 
-    if (document.head) {
+    const showInterimTheme = shouldShowInterimTheme({
+        isInterimThemeAllowed: Boolean(options.allowInterimTheme),
+        isFirstActivation,
+        hasDocumentHead: Boolean(document.head),
+        documentReadyState: document.readyState,
+        isIFrame: iframe,
+    });
+    if (showInterimTheme) {
+        applyInterimTheme(theme);
+        cleaners.push(runAfterNextPaint(ready));
+    } else if (document.head) {
         ready();
     } else {
         if (!isFirefox) {

@@ -4,7 +4,7 @@ Extensão do Chrome que aplica modo escuro a todos os sites. É uma releitura in
 
 - **Nome no Chrome:** Noctis
 - **ID fixo:** `knhbfkhkepphmoplahjlhlallggiipeb`
-- **Versão:** 1.3.0
+- **Versão:** 1.4.0
 - **Ícone:** lua crescente sobre um disco azul-noite
 
 ## Painel e configurações
@@ -19,6 +19,8 @@ O painel do botão da extensão segue a ordem "site primeiro":
 - **Geração:** "Padrão: <modo em uso>" (segue o modo padrão das Configurações), Equilibrado (dinâmico), Rápido (filtro), Cores fiéis (filtro+) e Leve (estático). A escolha vale só para o site atual (`siteEngines`).
 
 **Desempenho:** um ajuste recalcula o tema na hora só nas abas visíveis; as abas em segundo plano recebem o tema quando são ativadas ([theme-update-scheduling.ts](src/background/theme-update-scheduling.ts)).
+
+**Tema provisório:** ao ligar o Noctis numa página já carregada, um estilo escuro simples é aplicado na hora e o tema completo é calculado depois da próxima pintura ([interim-theme.ts](src/inject/dynamic-theme/interim-theme.ts)). No YouTube, a página escurece em ~55 ms em vez de ~1,4 s; o tempo até o tema completo não muda.
 
 As **Configurações** são uma página única em português, com índice lateral: Geral, Aparência, Sites, Automação, Atalhos, Avançado e Sobre.
 
@@ -120,3 +122,4 @@ A cada melhoria, atualize `extensionVersion` e `versionName` em `src/noctis/noct
 | 1.1.0 | Painel novo "site primeiro" com a lua como interruptor, aba Appearance nas Opções, paleta Noctis em toda a interface, sincronização desligada por padrão, remoção do modo Plus e dos alvos não MV3, barreira de fetch testada de ponta a ponta |
 | 1.2.0 | Lua com resposta imediata, estados explicados no painel, modo de geração por site com nomes simples, imagens de fundo e fotos configuráveis, Configurações em página única em português |
 | 1.3.0 | Lua só como indicador e interruptor "Escurecer este site", "Padrão" no lugar de "Automático" no modo de geração, ajustes recalculam só as abas visíveis, testes da página de Configurações, do modo por site e dos modos de imagem |
+| 1.4.0 | Tema provisório: a página escurece na hora ao ligar o Noctis, e o tema completo assume depois da próxima pintura |

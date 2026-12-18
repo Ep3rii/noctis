@@ -143,7 +143,7 @@ function onMessage(message: MessageBGtoCS | MessageUItoCS | DebugMessageBGtoCS) 
         case MessageTypeBGtoCS.ADD_DYNAMIC_THEME: {
             const {theme, fixes, isIFrame, detectDarkTheme, detectorHints} = message.data;
             removeStyle();
-            createOrUpdateDynamicTheme(theme, fixes, isIFrame);
+            createOrUpdateDynamicTheme(theme, fixes, isIFrame, {allowInterimTheme: true});
             writeEnabledForHost(true);
             if (detectDarkTheme) {
                 runDarkThemeDetector((hasDarkTheme) => {
