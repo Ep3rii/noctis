@@ -49,13 +49,17 @@ powershell -ExecutionPolicy Bypass -File tasks/noctis/generate-noctis-icons.ps1
 
 ## Testes e qualidade
 
-```sh
-npx jest --config=tests/unit/jest.config.mjs   # testes unitários
-npx tsc -p src/tsconfig.json --noEmit          # tipos
-npx eslint src tasks tests/unit                # lint
-```
+| Comando | O que verifica | Roda no CI |
+| --- | --- | --- |
+| `npx tsc -p src/tsconfig.json --noEmit` | Tipos | sim |
+| `npm run lint` | Lint de `src/`, `tasks/` e `tests/` | sim |
+| `npm run test:unit` | Testes unitários, incluindo identidade e independência | sim |
+| `CHROME_TEST=1 npx karma start tests/inject/karma.conf.cjs --ci` | Motor de tema no Chrome headless | sim |
+| `npm run test:chrome-mv3` | Ponta a ponta com a extensão carregada (abre janelas do Chrome) | não, rodar antes de cada versão |
 
-Todo código novo ou alterado segue a [política de Clean Code](../CLEAN_CODE.md), com TDD.
+O CI fica em [.github/workflows/verificacao.yml](.github/workflows/verificacao.yml) e roda em todo push.
+
+Todo código novo ou alterado segue a [política de Clean Code](https://github.com/Ep3rii/minhas-extensoes/blob/main/CLEAN_CODE.md), com TDD.
 
 ## Versões
 

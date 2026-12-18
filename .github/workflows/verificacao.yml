@@ -1,0 +1,44 @@
+# Barreira de qualidade do Noctis: todo push e pull request precisa passar
+# em tipos, lint, testes unitários, testes do motor de tema e build.
+# Os testes de ponta a ponta (tests/browser) abrem um Chrome com janela e
+# continuam manuais: npm run test:chrome-mv3.
+name: Verificação
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verificacao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Checar tipos
+        run: npx tsc -p src/tsconfig.json --noEmit
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Testes unitários
+        run: npm run test:unit
+
+      - name: Testes do motor de tema (Chrome headless)
+        run: node --max-old-space-size=3072 node_modules/karma/bin/karma start ./tests/inject/karma.conf.cjs --ci
+        env:
+          CHROME_TEST: '1'
+
+      - name: Build de release (Chrome MV3)
+        run: npm run build -- --chrome-mv3
