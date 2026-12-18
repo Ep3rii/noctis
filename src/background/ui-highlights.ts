@@ -1,8 +1,7 @@
 import {readLocalStorage, writeLocalStorage} from './utils/extension-api';
 
-const proposedHighlights: string[] = [
-    'anniversary',
-];
+// O Noctis não propõe destaques; a estrutura fica para melhorias futuras.
+const proposedHighlights: string[] = [];
 
 const KEY_UI_HIDDEN_HIGHLIGHTS = 'ui-hidden-highlights';
 

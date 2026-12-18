@@ -58,7 +58,7 @@ export function createCopyTask(srcDir, copyEntries) {
 
     const copyAll = async ({platforms, debug}) => {
         const promises = [];
-        const enabledPlatforms = Object.values(PLATFORM).filter((platform) => platform !== PLATFORM.API && platforms[platform]);
+        const enabledPlatforms = Object.values(PLATFORM).filter((platform) => platforms[platform]);
         for (const entry of copyEntries) {
             if (entry.platforms && !entry.platforms.some((platform) => platforms[platform])) {
                 continue;

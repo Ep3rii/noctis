@@ -44,7 +44,7 @@ async function patchManifest(platform, debug, watch, test) {
 }
 
 async function manifests({platforms, debug, watch, test}) {
-    const enabledPlatforms = Object.values(PLATFORM).filter((platform) => platform !== PLATFORM.API && platforms[platform]);
+    const enabledPlatforms = Object.values(PLATFORM).filter((platform) => platforms[platform]);
     const noctisIdentity = await readNoctisIdentity();
     for (const platform of enabledPlatforms) {
         const baseManifest = await patchManifest(platform, debug, watch, test);

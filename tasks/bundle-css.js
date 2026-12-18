@@ -53,7 +53,7 @@ async function bundleCSSEntry(entry, plus) {
 }
 
 async function writeFiles(dest, platforms, debug, css) {
-    const enabledPlatforms = Object.values(PLATFORM).filter((platform) => platform !== PLATFORM.API && platforms[platform]);
+    const enabledPlatforms = Object.values(PLATFORM).filter((platform) => platforms[platform]);
     for (const platform of enabledPlatforms) {
         const dir = getDestDir({debug, platform});
         await writeFile(`${dir}/${dest}`, css);

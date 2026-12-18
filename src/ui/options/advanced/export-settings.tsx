@@ -6,7 +6,7 @@ import {saveFile} from '../../utils';
 
 export function ExportSettings(props: ViewProps): Malevic.Child {
     function exportSettings() {
-        saveFile('Dark-Reader-Settings.json', JSON.stringify(props.data.settings, null, 4));
+        saveFile('Noctis-Settings.json', JSON.stringify(props.data.settings, null, 4));
     }
 
     return (

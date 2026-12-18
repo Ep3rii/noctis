@@ -198,7 +198,7 @@ export function createBundleJSTask(jsEntries) {
 
     /** @type {(options: Partial<TaskOptions> & {platforms: TaskOptions['platforms']}, entries?: JSEntry[]) => Promise<void>} */
     const bundleEachPlatform = async ({platforms, debug, watch, log, test}, entries) => {
-        const allPlatforms = Object.values(PLATFORM).filter((platform) => platform !== PLATFORM.API);
+        const allPlatforms = Object.values(PLATFORM);
         for (const entry of (entries || jsEntries)) {
             const possiblePlatforms = entry.platforms || allPlatforms;
             const targetPlatforms = possiblePlatforms.filter((platform) => platforms[platform]);

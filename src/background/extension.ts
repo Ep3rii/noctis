@@ -24,7 +24,7 @@ import Messenger from './messenger';
 import TabManager from './tab-manager';
 import UIHighlights from './ui-highlights';
 import UserStorage from './user-storage';
-import {getCommands, canInjectScript, writeLocalStorage, removeLocalStorage} from './utils/extension-api';
+import {getCommands, canInjectScript} from './utils/extension-api';
 import {logInfo, logWarn} from './utils/log';
 import {setWindowTheme, resetWindowTheme} from './window-theme';
 
@@ -43,7 +43,6 @@ interface SystemColorState extends Record<string, unknown> {
 
 declare const __CHROMIUM_MV2__: boolean;
 declare const __CHROMIUM_MV3__: boolean;
-declare const __PLUS__: boolean;
 declare const __THUNDERBIRD__: boolean;
 
 export class Extension {
@@ -286,8 +285,6 @@ export class Extension {
             toggleActiveTab: Extension.toggleActiveTab,
             applyDevFixes: DevTools.applyFixes,
             resetDevFixes: DevTools.resetFixes,
-            startActivation: Extension.startActivation,
-            resetActivation: Extension.resetActivation,
             hideHighlights: UIHighlights.hideHighlights,
             waitUntilReady: Extension.waitUntilReady,
         };
@@ -362,7 +359,7 @@ export class Extension {
         chrome.contextMenus.removeAll(() => {
             Extension.registeredContextMenus = false;
             chrome.contextMenus.create({
-                id: 'DarkReader-top',
+                id: 'Noctis-top',
                 title: 'Noctis',
             }, () => {
                 if (chrome.runtime.lastError) {
@@ -374,17 +371,17 @@ export class Extension {
                 const msgSwitchEngine = chrome.i18n.getMessage('theme_generation_mode');
                 chrome.contextMenus.create({
                     id: 'toggle',
-                    parentId: 'DarkReader-top',
+                    parentId: 'Noctis-top',
                     title: msgToggle || 'Toggle everywhere',
                 });
                 chrome.contextMenus.create({
                     id: 'addSite',
-                    parentId: 'DarkReader-top',
+                    parentId: 'Noctis-top',
                     title: msgAddSite || 'Toggle for current site',
                 });
                 chrome.contextMenus.create({
                     id: 'switchEngine',
-                    parentId: 'DarkReader-top',
+                    parentId: 'Noctis-top',
                     title: msgSwitchEngine || 'Switch engine',
                 });
                 Extension.registeredContextMenus = true;
@@ -648,31 +645,6 @@ export class Extension {
         Extension.reportChanges();
         IconManager.setIcon({colorScheme: UserStorage.settings.theme.mode ? 'dark' : 'light'});
         Extension.stateManager!.saveState();
-    }
-
-    private static async startActivation(email: string, key: string) {
-        const delay = 2000 + Math.round(Math.random() * 2000);
-        const checkEmail = (email: string) => email && email.trim().includes('@');
-        const checkKey = (key: string) => key.replaceAll('-', '').length === 25 && key.toLocaleLowerCase().startsWith('dr') && key.replaceAll('-', '').match(/^[0-9a-z]{25}$/i);
-        setTimeout(async () => {
-            await writeLocalStorage({activationEmail: email, activationKey: key});
-            if (checkEmail(email) && checkKey(key)) {
-                await UIHighlights.hideHighlights(['anniversary']);
-                if (__PLUS__) {
-                    await Extension.changeSettings({previewNewestDesign: true});
-                }
-            }
-            Extension.reportChanges();
-        }, delay);
-    }
-
-    private static async resetActivation() {
-        await removeLocalStorage(['activationEmail', 'activationKey']);
-        await UIHighlights.restoreHighlights(['anniversary']);
-        if (__PLUS__) {
-            await Extension.changeSettings({previewNewestDesign: false});
-        }
-        Extension.reportChanges();
     }
 
     //----------------------

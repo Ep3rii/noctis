@@ -16,8 +16,6 @@ export default tslint.config({
     ],
     ignores: [
         'build/**',
-        'darkreader.js',
-        'darkreader.mjs',
         'node_modules/**',
         'tests/coverage/**',
         '**/compatibility.js',
@@ -147,9 +145,6 @@ export default tslint.config({
                 from: './src/ui/',
             }, {
                 target: './src/inject/',
-                from: './src/api/',
-            }, {
-                target: './src/inject/',
                 from: './tests/',
             }, {
                 target: './src/background/',
@@ -180,33 +175,6 @@ export default tslint.config({
 
         'local/jsx-uses-m-pragma': 'error',
         'local/jsx-uses-vars': 'error',
-    },
-}, {
-    files: [
-        '**/darkreader.js',
-        '**/darkreader.mjs',
-    ],
-    extends: [
-        eslintPluginCompat.config['flat/recommended'],
-    ],
-    languageOptions: {
-        globals: {
-            ...globals.browser,
-        },
-        ecmaVersion: 2020,
-        sourceType: 'module',
-    },
-    settings: {
-        polyfills: [
-            'navigator.deviceMemory',
-            'navigator.userAgentData',
-        ],
-    },
-    rules: {
-        'compat/compat': ['error', [
-            '>0.5% and supports es5 and supports promises and supports url',
-            'not Explorer > 0',
-        ].join(', ')],
     },
 }, {
     files: [

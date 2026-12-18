@@ -1,13 +1,11 @@
 // @ts-check
 import process from 'node:process';
 
-import bundleAPI from './bundle-api.js';
 import bundleCSS from './bundle-css.js';
 import bundleHTML from './bundle-html.js';
 import bundleJS from './bundle-js.js';
 import bundleLocales from './bundle-locales.js';
 import bundleManifest from './bundle-manifest.js';
-import bundleSignature from './bundle-signature.js';
 import clean from './clean.js';
 import codeStyle from './code-style.js';
 import copy from './copy.js';
@@ -35,21 +33,10 @@ const buildTask = [
     zip,
 ];
 
-const signedBuildTask = [
-    ...standardTask,
-    codeStyle,
-    bundleSignature,
-    zip,
-];
-
-async function build({platforms, debug, watch, log: logging, test, version}) {
+async function build({platforms, debug, watch, log: logging, test}) {
     log.ok('BUILD');
-    platforms = {
-        ...platforms,
-        [PLATFORM.API]: false,
-    };
     try {
-        await runTasks(debug ? standardTask : (version ? signedBuildTask : buildTask), {platforms, debug, watch, log: logging, test, version});
+        await runTasks(debug ? standardTask : buildTask, {platforms, debug, watch, log: logging, test, version: false});
         if (watch) {
             standardTask.forEach((task) => task.watch(platforms));
             reload.reload({type: reload.FULL});
@@ -64,42 +51,18 @@ async function build({platforms, debug, watch, log: logging, test, version}) {
     }
 }
 
-async function api(debug, watch) {
-    log.ok('API');
-    try {
-        const tasks = [bundleAPI];
-        if (!debug) {
-            tasks.push(codeStyle);
-        }
-        await runTasks(tasks, {platforms: {[PLATFORM.API]: true}, debug, watch, version: false, log: false, test: false});
-        if (watch) {
-            bundleAPI.watch();
-            log.ok('Watching...');
-        }
-        log.ok('MISSION PASSED! RESPECT +');
-    } catch (err) {
-        console.log(err);
-        log.error(`MISSION FAILED!`);
-        process.exit(13);
+async function run({release, debug, platforms, watch, log, test}) {
+    const hasAnyPlatform = Object.keys(platforms).some((platform) => platforms[platform]);
+    if (release && hasAnyPlatform) {
+        await build({platforms, debug: false, watch: false, log: null, test: false});
     }
-}
-
-async function run({release, debug, platforms, watch, log, test, version}) {
-    const regular = Object.keys(platforms).some((platform) => platform !== PLATFORM.API && platforms[platform]);
-    if (release && regular) {
-        await build({platforms, version, debug: false, watch: false, log: null, test: false});
-    }
-    if (debug && regular) {
-        await build({platforms, version, debug, watch, log, test});
-    }
-    if (platforms[PLATFORM.API]) {
-        await api(debug, watch);
+    if (debug && hasAnyPlatform) {
+        await build({platforms, debug, watch, log, test});
     }
 }
 
 function getParams(args) {
     const argMap = {
-        '--api': PLATFORM.API,
         '--chrome': PLATFORM.CHROMIUM_MV2,
         '--chrome-mv2': PLATFORM.CHROMIUM_MV2,
         '--chrome-mv3': PLATFORM.CHROMIUM_MV3,
@@ -148,9 +111,6 @@ function getParams(args) {
         platforms[PLATFORM.CHROMIUM_MV3_PLUS] = false;
     }
 
-    const versionArg = args.find((a) => a.startsWith('--version='));
-    const version = versionArg ? versionArg.substring('--version='.length) : null;
-
     const release = args.includes('--release');
     const debug = args.includes('--debug');
     const watch = args.includes('--watch');
@@ -160,7 +120,7 @@ function getParams(args) {
     const log = logWarn ? 'warn' : (logInfo ? 'info' : (logAssert ? 'assert' : null));
     const test = args.includes('--test');
 
-    return {release, debug, platforms, watch, log, test, version};
+    return {release, debug, platforms, watch, log, test};
 }
 
 const args = process.argv.slice(2);
