@@ -37,7 +37,7 @@ describe('MEDIA QUERIES', () => {
 
         createOrUpdateDynamicTheme(theme, null, false);
         expect(getComputedStyle(document.querySelector('h1')!).backgroundColor).toBe('rgb(0, 102, 0)');
-        expect(getComputedStyle(document.querySelector('h1 strong')!).color).toBe('rgb(255, 174, 26)');
+        expect(getComputedStyle(document.querySelector('h1 strong')!).color).toBe('rgb(255, 165, 0)');
         expect(document.querySelector('.testcase-style-2')!.nextElementSibling!.classList.contains('darkreader--sync')).toBe(false);
     });
 
@@ -56,7 +56,7 @@ describe('MEDIA QUERIES', () => {
         await timeout(0);
         expect((document.querySelector('.testcase-style') as HTMLStyleElement).media).toBe('screen');
         expect(getComputedStyle(document.querySelector('h1')!).backgroundColor).toBe('rgb(0, 102, 0)');
-        expect(getComputedStyle(document.querySelector('h1 strong')!).color).toBe('rgb(255, 174, 26)');
+        expect(getComputedStyle(document.querySelector('h1 strong')!).color).toBe('rgb(255, 165, 0)');
         expect(document.querySelector('.testcase-style')!.nextElementSibling!.classList.contains('darkreader--sync')).toBe(true);
     });
 
@@ -78,7 +78,7 @@ describe('MEDIA QUERIES', () => {
 
         createOrUpdateDynamicTheme(theme, null, false);
         expect(getComputedStyle(document.querySelector('h1')!).backgroundColor).toBe('rgb(0, 102, 0)');
-        expect(getComputedStyle(document.querySelector('h1 strong')!).color).toBe('rgb(255, 174, 26)');
+        expect(getComputedStyle(document.querySelector('h1 strong')!).color).toBe('rgb(255, 165, 0)');
         expect(getComputedStyle(document.body).backgroundColor).toBe('rgb(0, 0, 0)');
     });
 
@@ -134,7 +134,7 @@ describe('MEDIA QUERIES', () => {
         );
         createOrUpdateDynamicTheme(theme, null, false);
         expect(getComputedStyle(document.querySelector('h1')!).backgroundColor).toBe('rgb(102, 102, 102)');
-        expect(getComputedStyle(document.querySelector('h1 strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(document.querySelector('h1 strong')!).color).toBe('rgb(255, 0, 0)');
         expect(document.querySelector('.testcase-style-2')!.nextElementSibling!.classList.contains('darkreader--sync')).toBe(true);
     });
 
@@ -170,7 +170,7 @@ describe('MEDIA QUERIES', () => {
 
         createOrUpdateDynamicTheme(theme, null, false);
         expect(getComputedStyle(document.querySelector('h1')!).backgroundColor).toBe('rgb(0, 102, 0)');
-        expect(getComputedStyle(document.querySelector('h1 strong')!).color).toBe('rgb(255, 174, 26)');
+        expect(getComputedStyle(document.querySelector('h1 strong')!).color).toBe('rgb(255, 165, 0)');
         expect(document.querySelector('.testcase-style-2')!.nextElementSibling!.classList.contains('darkreader--sync')).toBe(false);
     });
 

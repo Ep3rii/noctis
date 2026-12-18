@@ -53,7 +53,7 @@ describe('Style override', () => {
             ['body', 'background-color', 'rgb(102, 102, 102)'],
             ['body', 'color', 'rgb(230, 230, 230)'],
             ['h1', 'color', 'rgb(230, 230, 230)'],
-            ['h1 strong', 'color', 'rgb(255, 26, 26)'],
+            ['h1 strong', 'color', 'rgb(255, 0, 0)'],
         ]);
     });
 
@@ -80,8 +80,8 @@ describe('Style override', () => {
         });
 
         await expectStyles([
-            ['h1', 'color', 'rgb(141, 141, 141)'],
-            ['h1 strong', 'color', 'rgb(255, 26, 26)'],
+            ['h1', 'color', 'rgb(128, 128, 128)'],
+            ['h1 strong', 'color', 'rgb(255, 0, 0)'],
         ]);
 
         if (product === 'edge') {
@@ -128,8 +128,8 @@ describe('Style override', () => {
         }, product)).resolves.toBe(true);
 
         await expectStyles([
-            ['h1', 'color', 'rgb(141, 141, 141)'],
-            ['strong', 'color', 'rgb(255, 26, 26)'],
+            ['h1', 'color', 'rgb(128, 128, 128)'],
+            ['strong', 'color', 'rgb(255, 0, 0)'],
         ]);
     });
 
@@ -240,7 +240,7 @@ describe('Style override', () => {
         });
 
         await expectStyles([
-            ['h1', 'color', 'rgb(255, 161, 177)'],
+            ['h1', 'color', 'rgb(255, 192, 203)'],
         ]);
 
         if (product === 'edge') {
@@ -290,7 +290,7 @@ describe('Style override', () => {
         });
 
         await expectStyles([
-            [['custom-element', 'p'], 'color', 'rgb(255, 161, 177)'],
+            [['custom-element', 'p'], 'color', 'rgb(255, 192, 203)'],
         ]);
     });
 

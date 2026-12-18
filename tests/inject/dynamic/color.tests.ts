@@ -46,7 +46,7 @@ describe('COLOR PARSING', () => {
         );
         createOrUpdateDynamicTheme(theme, null, false);
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(69, 28, 109)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(177, 129, 223)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(179, 133, 224)');
         expect(getComputedStyle(container).backgroundColor).toBe('rgb(69, 28, 109)');
     });
 
@@ -76,7 +76,7 @@ describe('COLOR PARSING', () => {
         );
         createOrUpdateDynamicTheme(theme, null, false);
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(82, 41, 122)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(249, 250, 167)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(251, 252, 197)');
         expect(getComputedStyle(container).backgroundColor).toBe('rgba(0, 0, 0, 0)');
     });
 

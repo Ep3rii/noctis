@@ -57,7 +57,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
         expect(getComputedStyle(container).backgroundColor).toBe('rgb(0, 0, 0)');
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(102, 102, 102)');
         expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 255, 255)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 0, 0)');
     });
 
     it('should override style with variables(that contain spaces)', () => {
@@ -76,7 +76,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
         expect(getComputedStyle(container).backgroundColor).toBe('rgb(0, 0, 0)');
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(102, 102, 102)');
         expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 255, 255)');
-        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1 strong')!).color).toBe('rgb(255, 0, 0)');
     });
 
     it('should override style with variables (reverse order)', () => {
@@ -123,7 +123,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
             '<h1>CSS <strong>variables</strong>!</h1>',
         );
         createOrUpdateDynamicTheme(theme, null, false);
-        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 0, 0)');
     });
 
     it('should not use fallback variable value', () => {
@@ -152,7 +152,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
             '<h1>CSS <strong>variables</strong>!</h1>',
         );
         createOrUpdateDynamicTheme(theme, null, false);
-        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 0, 0)');
     });
 
     it('should handle variables referencing other variables (reverse order)', () => {
@@ -167,7 +167,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
             '<h1>CSS <strong>variables</strong>!</h1>',
         );
         createOrUpdateDynamicTheme(theme, null, false);
-        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 0, 0)');
     });
 
     it('should handle shorthand background with deep color refs', () => {
@@ -220,7 +220,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
         );
         createOrUpdateDynamicTheme(theme, null, false);
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(204, 0, 0)');
-        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 0, 0)');
     });
 
     it('should not hang on exponentially expanding variable references', () => {
@@ -268,7 +268,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
         expect(getComputedStyle(container.querySelector('.dark')!).backgroundColor).toBe('rgb(204, 0, 0)');
         expect(getComputedStyle(container.querySelector('.dark')!).color).toBe('rgb(140, 255, 140)');
         expect(getComputedStyle(container.querySelector('.light')!).backgroundColor).toBe('rgb(0, 102, 0)');
-        expect(getComputedStyle(container.querySelector('.light')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('.light')!).color).toBe('rgb(255, 0, 0)');
     });
 
     /*
@@ -346,7 +346,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
             '<h1>CSS <strong>variables</strong>!</h1>',
         );
         createOrUpdateDynamicTheme(theme, null, false);
-        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 0, 0)');
 
         const styleElement = document.getElementById('variables') as HTMLStyleElement;
         styleElement.textContent = ':root { --text: green; }';
@@ -363,7 +363,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
             '<h1>CSS <strong>variables</strong>!</h1>',
         );
         createOrUpdateDynamicTheme(theme, null, false);
-        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 0, 0)');
 
         document.documentElement.setAttribute('style', '--text: green;');
         await timeout(0);
@@ -385,7 +385,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
             '<h1 class="green">Green CSS variable</h1>',
         );
         createOrUpdateDynamicTheme(theme, null, false);
-        expect(getComputedStyle(container.querySelector('.red')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('.red')!).color).toBe('rgb(255, 0, 0)');
         expect(getComputedStyle(container.querySelector('.green')!).color).toBe('rgb(140, 255, 140)');
     });
 
@@ -477,7 +477,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
             '<h1>Colors with variables inside</h1>',
         );
         createOrUpdateDynamicTheme(theme, null, false);
-        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 0, 0)');
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(204, 0, 0)');
     });
 
@@ -625,9 +625,9 @@ describe('CSS VARIABLES OVERRIDE', () => {
         );
         createOrUpdateDynamicTheme(theme, null, false);
         expect(getComputedStyle(container).backgroundColor).toBe('rgb(0, 0, 0)');
-        expect(getComputedStyle(container.querySelector('.red')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('.red')!).color).toBe('rgb(255, 0, 0)');
         expect(getComputedStyle(container.querySelector('.green')!).color).toBe('rgb(255, 255, 255)');
-        expect(getComputedStyle(container.querySelector('.orange')!).color).toBe('rgb(255, 174, 26)');
+        expect(getComputedStyle(container.querySelector('.orange')!).color).toBe('rgb(255, 165, 0)');
     });
 
     it('should handle nested variables', () => {
@@ -664,7 +664,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
         );
         createOrUpdateDynamicTheme(theme, null, false);
         expect(getComputedStyle(container).backgroundColor).toBe('rgb(0, 0, 0)');
-        expect(getComputedStyle(container.querySelector('.red')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('.red')!).color).toBe('rgb(255, 0, 0)');
         expect(getComputedStyle(container.querySelector('.green')!).color).toBe('rgb(255, 255, 255)');
         expect(getComputedStyle(container.querySelector('.orange')!).color).toBe('rgb(255, 255, 255)');
     });
@@ -753,7 +753,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
         const lightTheme = {...theme, mode: 0, lightSchemeBackgroundColor: '#dddddd', lightSchemeTextColor: '#222222'};
         createOrUpdateDynamicTheme(lightTheme, null, false);
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(221, 221, 221)');
-        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(34, 34, 34)');
+        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(0, 0, 0)');
     });
 
     it('should handle variables inside values', () => {
@@ -844,7 +844,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
             '<h2>Gradient 2</h2>'
         );
         createOrUpdateDynamicTheme(theme, null, false);
-        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 0, 0)');
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(0, 102, 0)');
         expect(getComputedStyle(container.querySelector('h1')!).backgroundImage).toBe('linear-gradient(rgb(204, 0, 0), rgb(0, 0, 0))');
         expect(getComputedStyle(container.querySelector('h2')!).backgroundImage).toBe('linear-gradient(rgb(204, 0, 0), rgb(0, 0, 0))');
@@ -954,7 +954,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
         container.append(anotherStyle);
         await timeout(0);
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(0, 102, 0)');
-        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 0, 0)');
     });
 
     it('should handle async resolution of multiple variable types', async () => {
@@ -1027,7 +1027,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
         container.append(anotherStyle);
         await timeout(0);
         expect(getComputedStyle(container.querySelector('h1')!).backgroundColor).toBe('rgb(0, 102, 0)');
-        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('h1')!).color).toBe('rgb(255, 0, 0)');
     });
 
     it('should handle variable type change', async () => {
@@ -1112,7 +1112,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
         container.append(anotherStyle);
         await timeout(0);
         expect(getComputedStyle(container.querySelector('.color1')!).backgroundColor).toBe('rgb(204, 0, 0)');
-        expect(getComputedStyle(container.querySelector('.color1')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(container.querySelector('.color1')!).color).toBe('rgb(255, 0, 0)');
         expect(getComputedStyle(container.querySelector('.color2')!).backgroundColor).toBe('rgb(0, 102, 0)');
         expect(getComputedStyle(container.querySelector('.color2')!).color).toBe('rgb(140, 255, 140)');
     });
@@ -1181,7 +1181,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
         createOrUpdateDynamicTheme(theme, null, false);
         const elementStyle = getComputedStyle(container.querySelector('h1')!);
         expect(elementStyle.backgroundColor).toBe('rgba(0, 0, 0, 0)');
-        expect(elementStyle.color).toBe('rgb(255, 26, 26)');
+        expect(elementStyle.color).toBe('rgb(255, 0, 0)');
         if (isFirefox) {
             expect(elementStyle.borderTopColor).toBe('rgb(0, 217, 0)');
             expect(elementStyle.borderRightColor).toBe('rgb(0, 217, 0)');
@@ -1201,7 +1201,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
         await timeout(50);
         const updatedStyle = getComputedStyle(container.querySelector('h1')!);
         expect(updatedStyle.backgroundColor).toBe('rgb(0, 102, 0)');
-        expect(updatedStyle.color).toBe('rgb(255, 26, 26)');
+        expect(updatedStyle.color).toBe('rgb(255, 0, 0)');
         if (isFirefox) {
             expect(updatedStyle.borderTopColor).toBe('rgb(0, 217, 0)');
             expect(updatedStyle.borderRightColor).toBe('rgb(0, 217, 0)');
@@ -1224,7 +1224,7 @@ describe('CSS VARIABLES OVERRIDE', () => {
         sheet.insertRule('h1 { color: var(--text);');
 
         await timeout(0);
-        expect(getComputedStyle(document.querySelector('h1')!).color).toBe('rgb(255, 26, 26)');
+        expect(getComputedStyle(document.querySelector('h1')!).color).toBe('rgb(255, 0, 0)');
     });
 
     it('should modify the caret-color property', async () => {

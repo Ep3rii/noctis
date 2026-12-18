@@ -61,7 +61,7 @@ describe('NOCTIS: modo Claro num site escuro', () => {
     it('no modo Escuro, o mesmo site fica no fundo calibrado #121212', () => {
         createOrUpdateDynamicTheme(DARK_THEME, null, false);
         expect(getComputedStyle(document.body).backgroundColor).toBe('rgb(18, 18, 18)');
-        expect(getComputedStyle(document.body).color).toBe('rgb(230, 230, 230)');
+        expect(getComputedStyle(document.body).color).toBe('rgb(241, 241, 241)');
         expect(getComputedStyle(document.documentElement).colorScheme).toBe('dark');
     });
 });

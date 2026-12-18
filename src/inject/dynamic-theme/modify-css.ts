@@ -12,7 +12,7 @@ import {logWarn, logInfo} from '../utils/log';
 
 import {cssURLRegex, getCSSURLValue, getCSSBaseBath, getRuleMediaText} from './css-rules';
 import type {ImageDetails} from './image';
-import {getImageDetails, getFilteredImageURL, getSolidColorImageURL, cleanImageProcessingCache, requestBlobURLCheck, isBlobURLCheckResultReady, tryConvertDataURLToBlobURL} from './image';
+import {getImageDetails, getFilteredImageURL, cleanImageProcessingCache, requestBlobURLCheck, isBlobURLCheckResultReady, tryConvertDataURLToBlobURL} from './image';
 import {modifyBackgroundColor, modifyBorderColor, modifyForegroundColor, modifyGradientColor, modifyShadowColor, clearColorModificationCache} from './modify-colors';
 import {getSheetScope} from './style-scope';
 import type {CSSVariableModifier, VariablesStore} from './variables';
@@ -605,10 +605,7 @@ export function getBgImageModifier(
                 isDark: imageDetails.isDark,
                 isLight: imageDetails.isLight,
                 isTransparent: imageDetails.isTransparent,
-                isLarge: imageDetails.isLarge,
                 width: imageDetails.width,
-                hasSolidColor: Boolean(imageDetails.solidColor),
-                hasDataURL: Boolean(imageDetails.dataURL),
             };
             const treatment = decideBackgroundImageTreatment(traits, theme.backgroundImages ?? 'smart', theme.mode);
             return applyBgImageTreatment(treatment, imageDetails, theme);
@@ -617,22 +614,15 @@ export function getBgImageModifier(
         const applyBgImageTreatment = (treatment: BackgroundImageTreatment, imageDetails: ImageDetails, theme: Theme): string | null => {
             const logSrc = imageDetails.src.startsWith('data:') ? 'data:' : imageDetails.src;
             logInfo(`Background image treatment "${treatment}" for ${logSrc}`);
-            if (treatment === 'hide') {
-                return 'none';
-            }
-            if (treatment === 'invert-dark' || treatment === 'invert-light') {
+            if (treatment === 'invert-icon') {
                 if (canFilterImage(imageDetails.src)) {
-                    const invertTheme = treatment === 'invert-dark' ? {...theme, sepia: clamp(theme.sepia + 10, 0, 100)} : theme;
-                    return `url("${getFilteredImageURL(imageDetails, invertTheme)}")`;
+                    // Inversão como no modo Escuro, nos dois modos: o ícone troca de tom.
+                    return `url("${getFilteredImageURL(imageDetails, {...theme, mode: 1})}")`;
                 }
                 if (isSafeToInvert()) {
                     pushFilter?.('invert');
                 }
                 return null;
-            }
-            if (treatment === 'solid-color') {
-                const darkColor = modifyBackgroundColor(imageDetails.solidColor!, theme, false);
-                return `url("${getSolidColorImageURL(imageDetails, darkColor)}")`;
             }
             if (treatment === 'dim-light') {
                 return applyDimTreatment(imageDetails, theme);
@@ -643,16 +633,14 @@ export function getBgImageModifier(
             return null;
         };
 
-        // Em modo escuro o filtro é calculado como tema claro (sem inverter) e
-        // mais escuro, para a imagem continuar reconhecível.
+        // "Escurecer" só age no modo Escuro: o filtro é calculado como tema
+        // claro (sem inverter) e mais escuro, para a imagem continuar reconhecível.
         const applyDimTreatment = (imageDetails: ImageDetails, theme: Theme): string | null => {
             if (!canFilterImage(imageDetails.src) || !imageDetails.dataURL) {
                 pushFilter?.('dim');
                 return null;
             }
-            const dimTheme = theme.mode === 1 ?
-                {...theme, mode: 0 as const, brightness: clamp(theme.brightness - 40, 5, 200)} :
-                {...theme, brightness: clamp(theme.brightness - 10, 5, 200), sepia: clamp(theme.sepia + 10, 0, 100)};
+            const dimTheme = {...theme, mode: 0 as const, brightness: clamp(theme.brightness - 40, 5, 200)};
             return `url("${getFilteredImageURL(imageDetails, dimTheme)}")`;
         };
 

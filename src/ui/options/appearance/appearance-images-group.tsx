@@ -3,9 +3,9 @@ import {m} from 'malevic';
 import type {Theme} from '../../../definitions';
 
 const BACKGROUND_IMAGE_MODE_OPTIONS: ReadonlyArray<{mode: Theme['backgroundImages']; label: string}> = [
-    {mode: 'smart', label: 'Inteligente: esconde, inverte ou recolore imagens claras (padrão)'},
-    {mode: 'dim', label: 'Escurecer: mantém as imagens, só que mais escuras'},
-    {mode: 'preserve', label: 'Preservar: não altera imagens de fundo'},
+    {mode: 'smart', label: 'Preservar, invertendo só ícones que sumiriam (padrão)'},
+    {mode: 'dim', label: 'Escurecer imagens claras no modo Escuro'},
+    {mode: 'preserve', label: 'Nunca alterar, nem ícones'},
 ];
 
 const PHOTO_DIMMING_MAX_PERCENT = 50;
@@ -45,7 +45,7 @@ export default function AppearanceImagesGroup({theme, change}: AppearanceImagesG
                     onchange={(event: Event & {target: HTMLInputElement}) => change({photoDimming: Number(event.target.value)})}
                 />
             </label>
-            <p class="appearance-field__note">Imagens valem no modo Equilibrado (dinâmico). Ícones em SVG não são escurecidos.</p>
+            <p class="appearance-field__note">Fotos, mapas e vídeos não são alterados. Ícones e logos transparentes da mesma cor do fundo são invertidos para não sumir. Vale no modo Equilibrado (dinâmico).</p>
         </div>
     );
 }

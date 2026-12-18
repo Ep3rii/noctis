@@ -2,7 +2,8 @@ import type {Theme} from '../../definitions';
 import {applyColorMatrix, createFilterMatrix} from '../../generators/utils/matrix';
 import {getRegisteredColor, registerColor} from '../../inject/dynamic-theme/palette';
 import type {RGBA, HSLA} from '../../utils/color';
-import {parseToHSLWithCache, rgbToHSL, hslToRGB, rgbToString, rgbToHexString} from '../../utils/color';
+import {parseColorWithCache, parseToHSLWithCache, rgbToHSL, hslToRGB, rgbToString, rgbToHexString} from '../../utils/color';
+import {isLegibleOn} from '../../utils/contrast';
 import {scale} from '../../utils/math';
 
 import {modifyLightBgHSL, modifyLightBorderHSL, modifyLightFgHSL, scaleGrayFromBlack, scaleGrayFromWhite} from './scheme-hsl';
@@ -199,7 +200,17 @@ function modifyFgHSL({h, s, l, a}: HSLA, pole: HSLA): HSLA {
     return {h: hx, s, l: lx, a};
 }
 
+// Texto que já é legível no fundo base do modo fica com a cor original (só
+// os ajustes de brilho, contraste etc. valem); o resto é recolorido.
+function isLegibleOnBase(rgb: RGBA, theme: Theme): boolean {
+    const base = parseColorWithCache(getBgPole(theme));
+    return base !== null && isLegibleOn(rgb, base);
+}
+
 function _modifyForegroundColor(rgb: RGBA, theme: Theme) {
+    if (isLegibleOnBase(rgb, theme)) {
+        return modifyColor(rgb, theme);
+    }
     const pole = getFgPole(theme);
     return modifyColorWithCache(rgb, theme, theme.mode === 0 ? modifyLightFgHSL : modifyFgHSL, pole);
 }

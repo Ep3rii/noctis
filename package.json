@@ -1,6 +1,6 @@
 {
   "name": "noctis",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Noctis: modo escuro para todos os sites (uso local)",
   "engines": {
     "node": ">=22.18"

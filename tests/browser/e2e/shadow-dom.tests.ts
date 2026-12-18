@@ -46,7 +46,7 @@ describe('Custom HTML elements', () => {
         });
 
         await expectStyles([
-            [['elem-with-async', 'p'], 'color', 'rgb(255, 26, 26)'],
+            [['elem-with-async', 'p'], 'color', 'rgb(255, 0, 0)'],
         ]);
 
         await devtoolsUtils.paste(multiline(

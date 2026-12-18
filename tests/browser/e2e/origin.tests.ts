@@ -69,13 +69,13 @@ describe('Different paths in URL patterns', () => {
             ['document', 'color', 'rgb(230, 230, 230)'],
             ['body', 'background-color', 'rgb(18, 18, 18)'],
             ['body', 'color', 'rgb(230, 230, 230)'],
-            ['h1', 'color', 'rgb(230, 230, 230)'],
+            ['h1', 'color', 'rgb(255, 255, 255)'],
 
             [['iframe#red', 'document'], 'background-color', 'rgba(0, 0, 0, 0)'],
             [['iframe#red', 'document'], 'color', 'rgb(230, 230, 230)'],
             [['iframe#red', 'body'], 'background-color', 'rgba(0, 0, 0, 0)'],
             [['iframe#red', 'body'], 'color', 'rgb(230, 230, 230)'],
-            [['iframe#red', 'h1'], 'color', 'rgb(255, 26, 26)'],
+            [['iframe#red', 'h1'], 'color', 'rgb(255, 0, 0)'],
 
             [['iframe#blue', 'document'], 'background-color', 'rgba(0, 0, 0, 0)'],
             [['iframe#blue', 'document'], 'color', 'rgb(230, 230, 230)'],
@@ -133,7 +133,7 @@ describe('Different paths in URL patterns', () => {
             ['document', 'color', 'rgb(230, 230, 230)'],
             ['body', 'background-color', 'rgb(18, 18, 18)'],
             ['body', 'color', 'rgb(230, 230, 230)'],
-            ['h1', 'color', 'rgb(230, 230, 230)'],
+            ['h1', 'color', 'rgb(255, 255, 255)'],
             ['h2', 'color', 'rgb(230, 230, 230)'],
 
             [['iframe#red', 'document'], 'background-color', 'rgba(0, 0, 0, 0)'],
@@ -162,13 +162,13 @@ describe('Different paths in URL patterns', () => {
             ['document', 'color', 'rgb(230, 230, 230)'],
             ['body', 'background-color', 'rgb(18, 18, 18)'],
             ['body', 'color', 'rgb(230, 230, 230)'],
-            ['h1', 'color', 'rgb(230, 230, 230)'],
+            ['h1', 'color', 'rgb(255, 255, 255)'],
 
             [['iframe#red', 'document'], 'background-color', 'rgba(0, 0, 0, 0)'],
             [['iframe#red', 'document'], 'color', 'rgb(230, 230, 230)'],
             [['iframe#red', 'body'], 'background-color', 'rgba(0, 0, 0, 0)'],
             [['iframe#red', 'body'], 'color', 'rgb(230, 230, 230)'],
-            [['iframe#red', 'h1'], 'color', 'rgb(255, 26, 26)'],
+            [['iframe#red', 'h1'], 'color', 'rgb(255, 0, 0)'],
 
             [['iframe#blue', 'document'], 'background-color', 'rgba(0, 0, 0, 0)'],
             [['iframe#blue', 'document'], 'color', 'rgb(230, 230, 230)'],

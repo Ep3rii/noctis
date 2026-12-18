@@ -3,6 +3,9 @@ import type {RGBA} from './color';
 // Fórmulas da WCAG 2.x: base dos limites de legibilidade (AA = 4,5:1).
 // https://www.w3.org/TR/WCAG21/#dfn-relative-luminance
 
+// Contraste mínimo AA para texto comum.
+export const MIN_LEGIBLE_CONTRAST = 4.5;
+
 function linearizeChannel(channel255: number): number {
     const channel = channel255 / 255;
     return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
@@ -18,4 +21,8 @@ export function getContrastRatio(first: RGBA, second: RGBA): number {
     const lighter = Math.max(firstLuminance, secondLuminance);
     const darker = Math.min(firstLuminance, secondLuminance);
     return (lighter + 0.05) / (darker + 0.05);
+}
+
+export function isLegibleOn(foreground: RGBA, background: RGBA): boolean {
+    return getContrastRatio(foreground, background) >= MIN_LEGIBLE_CONTRAST;
 }

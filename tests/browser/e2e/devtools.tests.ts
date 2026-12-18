@@ -34,7 +34,7 @@ describe('Modifying config via Developer tools', () => {
             ['document', 'color', 'rgb(230, 230, 230)'],
             ['body', 'background-color', 'rgb(18, 18, 18)'],
             ['body', 'color', 'rgb(230, 230, 230)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
+            ['h1', 'color', 'rgb(255, 0, 0)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
         ]);
 
@@ -75,7 +75,7 @@ describe('Modifying config via Developer tools', () => {
             ['document', 'color', 'rgb(230, 230, 230)'],
             ['body', 'background-color', 'rgb(18, 18, 18)'],
             ['body', 'color', 'rgb(230, 230, 230)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
+            ['h1', 'color', 'rgb(255, 0, 0)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
         ]);
     });

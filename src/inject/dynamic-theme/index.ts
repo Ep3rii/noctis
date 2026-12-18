@@ -16,6 +16,7 @@ import type {AdoptedStyleSheetManager} from './adopted-style-manger';
 import {createAdoptedStyleSheetOverride, canHaveAdoptedStyleSheets} from './adopted-style-manger';
 import {combineFixes, findRelevantFix} from './fixes';
 import {getStyleInjectionMode, injectStyleAway, removeStyleContainer} from './injection';
+import {isLegibilityInversion} from './media-inversion';
 import {overrideInlineStyle, getInlineOverrideStyle, watchForInlineStyles, stopWatchingForInlineStyles, INLINE_STYLE_SELECTOR} from './inline-style';
 import {changeMetaThemeColorWhenAvailable, restoreMetaThemeColor} from './meta-theme-color';
 import {modifyBackgroundColor, modifyBorderColor, modifyForegroundColor} from './modify-colors';
@@ -208,7 +209,7 @@ function getInversionStyleValue(): string {
 
     const buildGroupRules = (media: string): string[] => {
         const group: string[] = [];
-        const configSelectors = media === '' && fixes && Array.isArray(fixes.invert) ? fixes.invert : [];
+        const configSelectors = media === '' && fixes && Array.isArray(fixes.invert) ? fixes.invert.filter(isLegibilityInversion) : [];
         const filterSelectors = mediaFilterSelectors.get(media);
 
         if (configSelectors.length > 0 || (filterSelectors && filterSelectors.invert.size > 0)) {

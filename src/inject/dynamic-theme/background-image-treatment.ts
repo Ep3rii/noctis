@@ -4,10 +4,7 @@
 export type BackgroundImagesMode = 'smart' | 'preserve' | 'dim';
 
 export type BackgroundImageTreatment =
-    | 'hide'
-    | 'invert-dark'
-    | 'solid-color'
-    | 'invert-light'
+    | 'invert-icon'
     | 'dim-light'
     | 'keep';
 
@@ -15,42 +12,31 @@ export interface BackgroundImageTraits {
     isDark: boolean;
     isLight: boolean;
     isTransparent: boolean;
-    isLarge: boolean;
     width: number;
-    hasSolidColor: boolean;
-    hasDataURL: boolean;
 }
 
 const DARK_MODE = 1;
+const MIN_ICON_WIDTH = 3;
 
-// Ícones escuros com fundo transparente somem numa página escura; por isso
-// são invertidos também no modo "dim".
-function isDarkTransparentIcon(traits: BackgroundImageTraits): boolean {
-    return traits.isDark && traits.isTransparent && traits.width > 2;
+// Imagens não são alteradas. A exceção é o ícone transparente da mesma cor do
+// fundo do modo (escuro no Escuro, claro no Claro): ele funciona como texto e
+// sumiria; por isso é invertido. Fotos e imagens opacas ficam como estão.
+function isIconThatWouldVanish(traits: BackgroundImageTraits, themeMode: number): boolean {
+    if (!traits.isTransparent || traits.width < MIN_ICON_WIDTH) {
+        return false;
+    }
+    return themeMode === DARK_MODE ? traits.isDark : traits.isLight;
 }
 
 function decideSmartTreatment(traits: BackgroundImageTraits, themeMode: number): BackgroundImageTreatment {
-    if (themeMode !== DARK_MODE) {
-        return traits.isLight && traits.hasDataURL ? 'dim-light' : 'keep';
-    }
-    if (traits.isLarge && traits.isLight && !traits.isTransparent) {
-        return 'hide';
-    }
-    if (isDarkTransparentIcon(traits)) {
-        return 'invert-dark';
-    }
-    if (traits.isLight && !traits.isTransparent) {
-        return traits.hasSolidColor ? 'solid-color' : 'invert-light';
-    }
-    return 'keep';
+    return isIconThatWouldVanish(traits, themeMode) ? 'invert-icon' : 'keep';
 }
 
+// "Escurecer", escolhido pelo usuário: imagens claras opacas ficam mais
+// escuras no modo Escuro; no Claro, vale o mesmo que "smart".
 function decideDimTreatment(traits: BackgroundImageTraits, themeMode: number): BackgroundImageTreatment {
-    if (themeMode !== DARK_MODE) {
+    if (themeMode !== DARK_MODE || isIconThatWouldVanish(traits, themeMode)) {
         return decideSmartTreatment(traits, themeMode);
-    }
-    if (isDarkTransparentIcon(traits)) {
-        return 'invert-dark';
     }
     return traits.isLight && !traits.isTransparent ? 'dim-light' : 'keep';
 }

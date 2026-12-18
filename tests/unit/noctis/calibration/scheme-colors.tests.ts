@@ -78,14 +78,13 @@ describe('Modo Escuro calibrado', () => {
         expect(higher).toBeGreaterThan(raised);
     });
 
-    it('texto preto de site claro e texto branco de site escuro viram #e6e6e6', () => {
+    it('texto escuro de site claro, ilegível no fundo escuro, vira #e6e6e6', () => {
         expect(fg('#000000', DARK)).toBe('#e6e6e6');
-        expect(fg('#ffffff', DARK)).toBe('#e6e6e6');
-        expect(fg('#f1f1f1', DARK)).toBe('#e6e6e6');
+        expect(fg('#0f0f0f', DARK)).toBe('#e6e6e6');
     });
 
-    it('texto secundário continua distinguível do principal', () => {
-        expect(lightness(fg('#aaaaaa', DARK))).toBeLessThan(lightness(fg('#f1f1f1', DARK)));
+    it('texto escuro mais claro (secundário) fica mais apagado que o principal', () => {
+        expect(lightness(fg('#555555', DARK))).toBeLessThan(lightness(fg('#000000', DARK)));
     });
 });
 
@@ -129,10 +128,9 @@ describe('Modo Claro de verdade', () => {
         expect(result.l).toBeGreaterThan(0.6);
     });
 
-    it('texto branco de site escuro e texto preto de site claro viram #1f1f1f', () => {
+    it('texto claro de site escuro, ilegível no branco, vira #1f1f1f', () => {
         expect(fg('#ffffff', LIGHT)).toBe('#1f1f1f');
         expect(fg('#f1f1f1', LIGHT)).toBe('#1f1f1f');
-        expect(fg('#000000', LIGHT)).toBe('#1f1f1f');
     });
 
     it('texto secundário de site escuro fica mais claro que o principal, mas legível (AA)', () => {

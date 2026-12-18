@@ -4,7 +4,7 @@ Extensão do Chrome que aplica modo escuro a todos os sites. É uma releitura in
 
 - **Nome no Chrome:** Noctis
 - **ID fixo:** `knhbfkhkepphmoplahjlhlallggiipeb`
-- **Versão:** 1.6.0
+- **Versão:** 1.7.0
 - **Ícone:** lua crescente sobre um disco azul-noite
 
 ## Painel e configurações
@@ -15,6 +15,8 @@ Tudo no painel vale **só para o site atual** (todas as abas dele):
 - **Ligado / Automático / Desligado** é o modo do site. "Automático" segue a automação (sistema, horário ou localização). Sites sem escolha própria seguem o **modo padrão** das Configurações; escolher no painel o próprio padrão remove a escolha do site.
 - **Ajustes** (modo Escuro/Claro, geração, brilho, contraste, sépia, tons de cinza) criam o tema do site no primeiro ajuste. "Usar ajustes padrão" volta o site ao tema das Configurações.
 - **Modo Escuro:** fundo `#121212` e texto `#e6e6e6` (≈15,6:1), em cinzas puros. Sites que já são escuros também caem nessas cores.
+- **Texto:** só muda de cor se ficaria ilegível (contraste abaixo de 4,5:1, o AA da WCAG) no fundo do modo; texto já legível fica com a cor original.
+- **Imagens:** fotos, mapas, vídeos e canvas não são alterados, nem pelas correções embutidas por site; só ícones, logos e fórmulas transparentes da cor do fundo são invertidos.
 - **Modo Claro:** fundo branco `#ffffff` e texto `#1f1f1f` (≈16,1:1), sem sépia. Clareia também sites escuros: fundo escuro vira claro, texto claro vira escuro, controles e barras de rolagem ficam claros. Na geração Equilibrado (motor dinâmico); as gerações Rápido, Cores fiéis e Leve ainda não clareiam sites escuros.
 
 Uma mudança feita no painel atualiza só as abas daquele site ([settings-change-scope.ts](src/background/settings-change-scope.ts)). As regras de decisão ficam em [site-mode.ts](src/utils/site-mode.ts) e [site-darkness.ts](src/utils/site-darkness.ts), usadas pelo background e pelo painel.
@@ -26,7 +28,7 @@ As **Configurações** são uma página única em português, com índice latera
 - **Geral → Modo padrão para sites:** Ligado, Automático ou Desligado para sites sem escolha própria.
 - **Geral → "Respeitar sites que já são escuros":** sites com tema escuro próprio ficam como estão, a menos que o site esteja em Ligado por escolha própria.
 - **Sites:** a lista de sites com modo próprio, com troca de modo, remoção e inclusão.
-- **Aparência → Imagens e fundos:** imagens de fundo Inteligente (padrão), Escurecer (mantém as imagens, mais escuras) ou Preservar (não altera), e escurecer fotos e vídeos de 0 a 50%. Valem no modo Equilibrado. A decisão sobre imagens de fundo fica em [background-image-treatment.ts](src/inject/dynamic-theme/background-image-treatment.ts).
+- **Aparência → Imagens e fundos:** imagens não são alteradas; no padrão, só ícones e logos transparentes da cor do fundo são invertidos para não sumir. Outras opções: escurecer imagens claras no modo Escuro, ou nunca alterar nem ícones; e escurecer fotos e vídeos de 0 a 50%. Valem no modo Equilibrado. A decisão sobre imagens de fundo fica em [background-image-treatment.ts](src/inject/dynamic-theme/background-image-treatment.ts).
 
 As configurações ficam só neste computador por padrão. A sincronização com a conta Google pode ser ligada em Configurações → Avançado.
 
@@ -124,5 +126,6 @@ A cada melhoria, atualize `extensionVersion` e `versionName` em `src/noctis/noct
 | 1.2.0 | Lua com resposta imediata, estados explicados no painel, modo de geração por site com nomes simples, imagens de fundo e fotos configuráveis, Configurações em página única em português |
 | 1.3.0 | Lua só como indicador e interruptor "Escurecer este site", "Padrão" no lugar de "Automático" no modo de geração, ajustes recalculam só as abas visíveis, testes da página de Configurações, do modo por site e dos modos de imagem |
 | 1.4.0 | Tema provisório: a página escurece na hora ao ligar o Noctis, e o tema completo assume depois da próxima pintura |
+| 1.7.0 | Fase 2: imagens não são alteradas (sem esconder, inverter ou recolorir fotos; correções embutidas não invertem mapas, canvas, vídeos e fotos), só ícones transparentes que sumiriam são invertidos; texto só muda de cor se ficaria ilegível (AA 4,5:1) |
 | 1.6.0 | Modo Claro de verdade (clareia sites escuros, branco sem sépia, controles claros) e calibração: Escuro `#121212`/`#e6e6e6`, Claro `#ffffff`/`#1f1f1f`, cinzas puros; cores antigas salvas migradas; status "Claro neste site" |
 | 1.5.0 | Tudo por site: Ligado/Automático/Desligado do painel valem só para o site atual; ajustes sempre do site; sem o interruptor "Escurecer este site"; modo padrão e lista de sites nas Configurações; migração das listas antigas; mudança atualiza só as abas do site |

@@ -531,10 +531,8 @@ export function overrideInlineStyle(element: HTMLElement, theme: Theme, ignoreIn
                 svgString = svgString.replaceAll('<style class="darkreader darkreader--sync" media="screen"></style>', '');
                 const dataURL = `data:image/svg+xml;base64,${btoa(svgString)}`;
                 getImageDetails(dataURL).then((details) => {
-                    if (
-                        (details.isDark && details.isTransparent) ||
-                        (details.isLarge && details.isLight && !details.isTransparent)
-                    ) {
+                    // Só o logo escuro transparente, que sumiria, é invertido.
+                    if (details.isDark && details.isTransparent) {
                         svg.setAttribute('data-darkreader-inline-invert', '');
                     } else {
                         svg.removeAttribute('data-darkreader-inline-invert');

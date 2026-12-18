@@ -30,7 +30,7 @@ describe('Link override', () => {
             ['body', 'background-color', 'rgb(102, 102, 102)'],
             ['body', 'color', 'rgb(230, 230, 230)'],
             ['h1', 'color', 'rgb(230, 230, 230)'],
-            ['h1 strong', 'color', 'rgb(255, 26, 26)'],
+            ['h1 strong', 'color', 'rgb(255, 0, 0)'],
         ]);
     });
 
@@ -60,7 +60,7 @@ describe('Link override', () => {
             ['body', 'background-color', 'rgb(102, 102, 102)'],
             ['body', 'color', 'rgb(230, 230, 230)'],
             ['h1', 'color', 'rgb(230, 230, 230)'],
-            ['h1 strong', 'color', 'rgb(255, 26, 26)'],
+            ['h1 strong', 'color', 'rgb(255, 0, 0)'],
         ]);
     });
 
@@ -115,7 +115,7 @@ describe('Link override', () => {
             ['body', 'background-color', 'rgb(102, 102, 102)'],
             ['body', 'color', 'rgb(230, 230, 230)'],
             ['h1', 'color', 'rgb(230, 230, 230)'],
-            ['h1 strong', 'color', 'rgb(255, 26, 26)'],
+            ['h1 strong', 'color', 'rgb(255, 0, 0)'],
         ]);
     });
 });

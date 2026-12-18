@@ -216,7 +216,7 @@ describe('IMAGE ANALYSIS', () => {
         expect(info.lightness).toBe(0);
     });
 
-    it('should hide light backgrounds', async () => {
+    it('keeps large light backgrounds (images are not altered)', async () => {
         container.innerHTML = multiline(
             '<style>',
             getSVGImageCSS(images.largeLightImage, 320, 320, 'h1'),
@@ -226,7 +226,7 @@ describe('IMAGE ANALYSIS', () => {
         createOrUpdateDynamicTheme(theme, null, false);
         await waitForEvent('__darkreader__test__asyncQueueComplete');
         const bgImageValue = getComputedStyle(container.querySelector('h1')!).backgroundImage;
-        expect(bgImageValue).toBe('none');
+        expect(bgImageValue).toMatch(/^url\("blob:.*"\)$/);
     });
 
     it('should ignore image analysis', async () => {

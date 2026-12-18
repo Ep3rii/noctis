@@ -43,7 +43,7 @@ describe('Toggling the extension', () => {
             ['document', 'color', 'rgb(230, 230, 230)'],
             ['body', 'background-color', 'rgb(18, 18, 18)'],
             ['body', 'color', 'rgb(230, 230, 230)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
+            ['h1', 'color', 'rgb(255, 0, 0)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
         ]);
 
@@ -67,7 +67,7 @@ describe('Toggling the extension', () => {
             ['document', 'color', 'rgb(230, 230, 230)'],
             ['body', 'background-color', 'rgb(18, 18, 18)'],
             ['body', 'color', 'rgb(230, 230, 230)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
+            ['h1', 'color', 'rgb(255, 0, 0)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
         ]);
     });
@@ -84,7 +84,7 @@ describe('Toggling the extension', () => {
             ['document', 'color', 'rgb(230, 230, 230)'],
             ['body', 'background-color', 'rgb(18, 18, 18)'],
             ['body', 'color', 'rgb(230, 230, 230)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
+            ['h1', 'color', 'rgb(255, 0, 0)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
         ]);
 
@@ -111,7 +111,7 @@ describe('Toggling the extension', () => {
             ['document', 'color', 'rgb(230, 230, 230)'],
             ['body', 'background-color', 'rgb(18, 18, 18)'],
             ['body', 'color', 'rgb(230, 230, 230)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
+            ['h1', 'color', 'rgb(255, 0, 0)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
         ]);
 
@@ -133,7 +133,7 @@ describe('Toggling the extension', () => {
             ['document', 'color', 'rgb(230, 230, 230)'],
             ['body', 'background-color', 'rgb(18, 18, 18)'],
             ['body', 'color', 'rgb(230, 230, 230)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
+            ['h1', 'color', 'rgb(255, 0, 0)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
         ]);
 
@@ -147,7 +147,7 @@ describe('Toggling the extension', () => {
             ['document', 'color', 'rgb(230, 230, 230)'],
             ['body', 'background-color', 'rgb(18, 18, 18)'],
             ['body', 'color', 'rgb(230, 230, 230)'],
-            ['h1', 'color', 'rgb(255, 26, 26)'],
+            ['h1', 'color', 'rgb(255, 0, 0)'],
             ['a', 'color', 'rgb(51, 145, 255)'],
         ];
 
@@ -161,7 +161,7 @@ describe('Toggling the extension', () => {
         ];
 
         const darkSubframePageExpectations: StyleExpectations = [
-            [['iframe', 'h1'], 'color', 'rgb(255, 26, 26)'],
+            [['iframe', 'h1'], 'color', 'rgb(255, 0, 0)'],
             [['iframe', 'a'], 'color', 'rgb(51, 145, 255)'],
         ];
 
