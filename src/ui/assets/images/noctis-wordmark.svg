@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 128">
+    <defs>
+        <mask id="noctis-crescent-mask">
+            <rect width="128" height="128" fill="white"/>
+            <circle cx="88" cy="40" r="50" fill="black"/>
+        </mask>
+    </defs>
+    <circle cx="60" cy="64" r="56" fill="#F4E7B4" mask="url(#noctis-crescent-mask)"/>
+    <text x="160" y="110" textLength="1110" lengthAdjust="spacingAndGlyphs" fill="#F4E7B4" font-family="Segoe UI, Open Sans, Arial, sans-serif" font-size="124" font-weight="700" letter-spacing="40">NOCTIS</text>
+</svg>

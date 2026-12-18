@@ -1,0 +1,66 @@
+# Noctis
+
+Extensão do Chrome que aplica modo escuro a todos os sites. É uma releitura independente, para uso local, feita a partir do código aberto do Dark Reader 4.9.135 (licença MIT, veja [LICENSE](LICENSE)).
+
+- **Nome no Chrome:** Noctis
+- **ID fixo:** `knhbfkhkepphmoplahjlhlallggiipeb`
+- **Versão:** 1.0.0
+- **Ícone:** lua crescente sobre um disco azul-noite
+
+## Independência do projeto original
+
+O Noctis não faz contato com a infraestrutura do Dark Reader:
+
+- as correções de sites (`src/config/`) vêm embutidas e não são sincronizadas;
+- não há notícias, página de desinstalação, página de ajuda aberta na instalação, ativação paga nem links de doação;
+- a CSP das páginas da extensão só permite navegação interna (`navigate-to 'self'`);
+- o git não tem remote do projeto original.
+
+O teste [tests/unit/noctis/noctis-independence.tests.ts](tests/unit/noctis/noctis-independence.tests.ts) falha se algum endereço do projeto original ou a marca "Dark Reader" voltar ao código ou às mensagens exibidas.
+
+Os identificadores técnicos herdados (`--darkreader-*`, `data-darkreader-*`, os arquivos `dr_*.png`) foram mantidos de propósito: as correções de sites dependem deles.
+
+## Build e instalação
+
+```sh
+npm ci
+npm run build -- --chrome-mv3   # gera build/release/chrome-mv3/
+```
+
+1. Abra `chrome://extensions` e ative o **Modo do desenvolvedor**.
+2. Desative outras extensões de modo escuro, porque duas ativas escurecem a página duas vezes.
+3. Clique em **Carregar sem compactação** e escolha a pasta `build/release/chrome-mv3`.
+4. Depois de um novo build, clique em ↻ no cartão da extensão.
+
+## Estrutura do que é próprio do Noctis
+
+| Caminho | Papel |
+| --- | --- |
+| `src/noctis/noctis-identity.json` | Nome, descrição, versão, chave pública e ID esperado |
+| `tasks/noctis/` | Build da identidade (validação, cálculo do ID, patch do manifest) e gerador de ícones |
+| `tests/unit/noctis/` | Testes da identidade e da independência |
+| `src/icons/*.png`, `src/ui/assets/images/noctis-*` | Ícones e logotipo do Noctis |
+
+Para gerar os ícones de novo:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tasks/noctis/generate-noctis-icons.ps1
+```
+
+## Testes e qualidade
+
+```sh
+npx jest --config=tests/unit/jest.config.mjs   # testes unitários
+npx tsc -p src/tsconfig.json --noEmit          # tipos
+npx eslint src tasks tests/unit                # lint
+```
+
+Todo código novo ou alterado segue a [política de Clean Code](../CLEAN_CODE.md), com TDD.
+
+## Versões
+
+A cada melhoria, atualize `extensionVersion` e `versionName` em `src/noctis/noctis-identity.json`.
+
+| Versão | Mudança |
+| --- | --- |
+| 1.0.0 | Releitura inicial: identidade Noctis, ícones próprios, sem dependência do projeto original |
